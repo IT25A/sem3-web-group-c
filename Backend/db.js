@@ -1,5 +1,5 @@
-const Database = require('better-sqlite3');
-const crypto = require('crypto');
+const Database = require("better-sqlite3");
+const crypto = require("crypto");
 
 /**
  * Wandelt ein Klartext-Passwort in einen SHA-256-Hash um.
@@ -7,21 +7,21 @@ const crypto = require('crypto');
  * @returns {string} Der gehashte Passwort-String.
  */
 function hashPassword(password) {
-    return crypto.createHash('sha256').update(password).digest('hex');
+  return crypto.createHash("sha256").update(password).digest("hex");
 }
 
 // Datenbank-Datei im Backend-Ordner erstellen bzw. öffnen
-const db = new Database('database.sqlite');
+const db = new Database("database.sqlite");
 
 // Fremdschlüssel-Prüfung in SQLite aktivieren (aus der Vorlage übernommen)
-db.pragma('foreign_keys = ON');
+db.pragma("foreign_keys = ON");
 
 /**
  * Erstellt alle benötigten Datenbank-Tabellen, falls sie noch nicht existieren.
  */
 function initDatabase() {
-    // 1. Tabelle: users (kombiniert Login-Daten mit den Liner-Profilfeldern)
-    db.exec(`
+  // 1. Tabelle: users (kombiniert Login-Daten mit den Liner-Profilfeldern)
+  db.exec(`
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
@@ -38,8 +38,8 @@ function initDatabase() {
     )
   `);
 
-    // 2. Tabelle: bookings (Ansteh-Aufträge)
-    db.exec(`
+  // 2. Tabelle: bookings (Ansteh-Aufträge)
+  db.exec(`
     CREATE TABLE IF NOT EXISTS bookings (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       customer_id INTEGER NOT NULL,
@@ -57,8 +57,8 @@ function initDatabase() {
     )
   `);
 
-    // 3. Tabelle: reviews (Einzelne Bewertungen zu abgeschlossenen Aufträgen)
-    db.exec(`
+  // 3. Tabelle: reviews (Einzelne Bewertungen zu abgeschlossenen Aufträgen)
+  db.exec(`
     CREATE TABLE IF NOT EXISTS reviews (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       booking_id INTEGER NOT NULL,
@@ -73,17 +73,32 @@ function initDatabase() {
     )
   `);
 
-    seedInitialData();
+  // 4. Tabelle: events (Konzerte & Veranstaltungen)
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS events (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      artist TEXT NOT NULL,
+      venue TEXT NOT NULL,
+      city TEXT NOT NULL,
+      genre TEXT NOT NULL,
+      event_date TEXT NOT NULL,
+      theme TEXT NOT NULL DEFAULT 'green'
+    )
+  `);
+
+  seedInitialData();
 }
 
 /**
  * Fügt einmalig Beispieldaten ein, solange die Datenbank noch leer ist.
  */
 function seedInitialData() {
-    const userCount = db.prepare('SELECT COUNT(*) AS count FROM users').get().count;
+  const userCount = db
+    .prepare("SELECT COUNT(*) AS count FROM users")
+    .get().count;
 
-    if (userCount === 0) {
-        const insertUser = db.prepare(`
+  if (userCount === 0) {
+    const insertUser = db.prepare(`
       INSERT INTO users (
         name, email, password_hash, initials, avatar_theme,
         verified, city, rating, bio, jobs_count, hourly_rate
@@ -91,30 +106,51 @@ function seedInitialData() {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
-        // Die drei Liner aus der SQL-Vorlage (mit Dummy-Logins zum Testen)
-        insertUser.run(
-            'Aylin S.', 'aylin@example.de', hashPassword('demo1234'), 'AS', 'as',
-            1, 'Köln', 5.0,
-            'Ruhig, organisiert und mit Powerbank, Decke und guter Laune für lange Warteschlangen gerüstet.',
-            76, 19.00
-        );
+    // Die drei Liner aus der SQL-Vorlage (mit Dummy-Logins zum Testen)
+    insertUser.run(
+      "Aylin S.",
+      "aylin@example.de",
+      hashPassword("demo1234"),
+      "AS",
+      "as",
+      1,
+      "Köln",
+      5.0,
+      "Ruhig, organisiert und mit Powerbank, Decke und guter Laune für lange Warteschlangen gerüstet.",
+      76,
+      19.0,
+    );
 
-        insertUser.run(
-            'Mila K.', 'mila@example.de', hashPassword('demo1234'), 'MK', 'mk',
-            1, 'Berlin', 4.9,
-            'Konzertfan, immer pünktlich. Hält dich per Live-Update auf dem Laufenden.',
-            28, 18.00
-        );
+    insertUser.run(
+      "Mila K.",
+      "mila@example.de",
+      hashPassword("demo1234"),
+      "MK",
+      "mk",
+      1,
+      "Berlin",
+      4.9,
+      "Konzertfan, immer pünktlich. Hält dich per Live-Update auf dem Laufenden.",
+      28,
+      18.0,
+    );
 
-        insertUser.run(
-            'Jonas R.', 'jonas@example.de', hashPassword('demo1234'), 'JR', 'jr',
-            1, 'Hamburg', 4.0,
-            'Festival-erfahren und zuverlässig. Kennt die großen Venues im Norden wie seine Westentasche.',
-            94, 17.00
-        );
+    insertUser.run(
+      "Jonas R.",
+      "jonas@example.de",
+      hashPassword("demo1234"),
+      "JR",
+      "jr",
+      1,
+      "Hamburg",
+      4.0,
+      "Festival-erfahren und zuverlässig. Kennt die großen Venues im Norden wie seine Westentasche.",
+      94,
+      17.0,
+    );
 
-        // Zwei Beispiel-Aufträge, damit GET /api/bookings direkt Daten liefert
-        const insertBooking = db.prepare(`
+    // Zwei Beispiel-Aufträge, damit GET /api/bookings direkt Daten liefert
+    const insertBooking = db.prepare(`
       INSERT INTO bookings (
         customer_id, waiter_id, title, description, city,
         category, date, duration_hours, offered_price, status
@@ -122,31 +158,100 @@ function seedInitialData() {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
-        insertBooking.run(
-            1, null,
-            'VVK-Schlange vor der Uber Arena',
-            'Bitte ab 07:30 Uhr vorne anstellen, ich löse dich um 10:30 Uhr ab.',
-            'Berlin', 'Konzert', '2026-12-15 07:30', 3, 54.00, 'open'
-        );
+    insertBooking.run(
+      1,
+      null,
+      "VVK-Schlange vor der Uber Arena",
+      "Bitte ab 07:30 Uhr vorne anstellen, ich löse dich um 10:30 Uhr ab.",
+      "Berlin",
+      "Konzert",
+      "2026-12-15 07:30",
+      3,
+      54.0,
+      "open",
+    );
 
-        insertBooking.run(
-            3, 2,
-            'Bürgeramt Mitte – Wartemarke ziehen',
-            'Früh morgens vor Öffnung anstellen für spontane Terminvergabe.',
-            'Berlin', 'Behörde', '2026-12-10 07:00', 2, 36.00, 'completed'
-        );
+    insertBooking.run(
+      3,
+      2,
+      "Bürgeramt Mitte – Wartemarke ziehen",
+      "Früh morgens vor Öffnung anstellen für spontane Terminvergabe.",
+      "Berlin",
+      "Behörde",
+      "2026-12-10 07:00",
+      2,
+      36.0,
+      "completed",
+    );
 
-        // Eine Beispiel-Bewertung für Mila (User 2)
-        const insertReview = db.prepare(`
+    // Eine Beispiel-Bewertung für Mila (User 2)
+    const insertReview = db.prepare(`
       INSERT INTO reviews (booking_id, reviewer_id, reviewee_id, rating, comment)
       VALUES (?, ?, ?, ?, ?)
     `);
 
-        insertReview.run(
-            2, 3, 2, 5,
-            'Super zuverlässig! Mila war schon 15 Minuten vorher da und hat mich durchgehend informiert.'
-        );
-    }
+    insertReview.run(
+      2,
+      3,
+      2,
+      5,
+      "Super zuverlässig! Mila war schon 15 Minuten vorher da und hat mich durchgehend informiert.",
+    );
+    // Beispiel-Events für den Live Event Feed
+    const insertEvent = db.prepare(`
+      INSERT INTO events (artist, venue, city, genre, event_date, theme)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `);
+
+    insertEvent.run(
+      "The Weeknd",
+      "OLYMPIASTADION BERLIN",
+      "Berlin",
+      "Pop / R&B",
+      "2027-02-20",
+      "green",
+    );
+    insertEvent.run(
+      "Nina Chuba",
+      "BARCLAYS ARENA",
+      "Hamburg",
+      "Pop",
+      "2026-12-15",
+      "purple",
+    );
+    insertEvent.run(
+      "Apache 207",
+      "LANXESS ARENA",
+      "Köln",
+      "Hip-Hop",
+      "2026-12-18",
+      "peach",
+    );
+    insertEvent.run(
+      "Deichkind",
+      "MAX-SCHMELING-HALLE",
+      "Berlin",
+      "Electronic / Hip-Hop",
+      "2026-12-21",
+      "green",
+    );
+    insertEvent.run(
+      "Cro",
+      "HANNOVER ZAG ARENA",
+      "Hannover",
+      "Pop / Rap",
+      "2027-01-14",
+      "purple",
+    );
+    insertEvent.run(
+      "Kontra K",
+      "UBER ARENA",
+      "Berlin",
+      "Hip-Hop",
+      "2027-02-05",
+      "peach",
+    );
+  }
 }
 
 initDatabase();
