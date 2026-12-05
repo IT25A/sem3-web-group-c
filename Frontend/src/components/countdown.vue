@@ -17,10 +17,10 @@ onMounted(() => {
   // Sobald die Seite geladen ist, initialisieren wir den Countdown
   if (countdownDiv.value) {
     simplyCountdown(countdownDiv.value, {
-      year: 2026, // Dein Ziel-Jahr
-      month: 12, // Dein Ziel-Monat (z.B. August)
+      year: 2027, // Dein Ziel-Jahr
+      month: 2, // Dein Ziel-Monat (z.B. August)
       day: 20, // Dein Ziel-Tag
-      hours: 24, // Ziel-Uhrzeit (optional)
+      hours: 18, // Ziel-Uhrzeit (optional)
 
       // Deutsche Wörter für den Countdown
       words: {

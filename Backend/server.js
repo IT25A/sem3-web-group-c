@@ -1,7 +1,7 @@
-const express = require('express');
-const cors = require('cors');
-const crypto = require('crypto');
-const db = require('./db');
+const express = require("express");
+const cors = require("cors");
+const crypto = require("crypto");
+const db = require("./db");
 
 const app = express();
 const PORT = 3000;
@@ -19,7 +19,7 @@ app.use(express.json());
  * @returns {string} Der verschlüsselte Passwort-Hash.
  */
 function hashPassword(password) {
-    return crypto.createHash('sha256').update(password).digest('hex');
+  return crypto.createHash("sha256").update(password).digest("hex");
 }
 
 /**
@@ -31,32 +31,38 @@ function hashPassword(password) {
  * @returns {void}
  */
 function requireBasicAuth(req, res, next) {
-    const authHeader = req.headers.authorization;
+  const authHeader = req.headers.authorization;
 
-    if (!authHeader || !authHeader.startsWith('Basic ')) {
-        res.setHeader('WWW-Authenticate', 'Basic realm="ByeByeLine"');
-        return res.status(401).json({ error: 'Authentifizierung erforderlich (Basic Auth).' });
-    }
+  if (!authHeader || !authHeader.startsWith("Basic ")) {
+    res.setHeader("WWW-Authenticate", 'Basic realm="ByeByeLine"');
+    return res
+      .status(401)
+      .json({ error: "Authentifizierung erforderlich (Basic Auth)." });
+  }
 
-    const base64Credentials = authHeader.split(' ')[1];
-    const decodedCredentials = Buffer.from(base64Credentials, 'base64').toString('utf-8');
-    const separatorIndex = decodedCredentials.indexOf(':');
+  const base64Credentials = authHeader.split(" ")[1];
+  const decodedCredentials = Buffer.from(base64Credentials, "base64").toString(
+    "utf-8",
+  );
+  const separatorIndex = decodedCredentials.indexOf(":");
 
-    if (separatorIndex === -1) {
-        return res.status(401).json({ error: 'Ungültiges Authentifizierungsformat.' });
-    }
+  if (separatorIndex === -1) {
+    return res
+      .status(401)
+      .json({ error: "Ungültiges Authentifizierungsformat." });
+  }
 
-    const email = decodedCredentials.slice(0, separatorIndex);
-    const password = decodedCredentials.slice(separatorIndex + 1);
+  const email = decodedCredentials.slice(0, separatorIndex);
+  const password = decodedCredentials.slice(separatorIndex + 1);
 
-    const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+  const user = db.prepare("SELECT * FROM users WHERE email = ?").get(email);
 
-    if (!user || user.password_hash !== hashPassword(password)) {
-        return res.status(401).json({ error: 'E-Mail oder Passwort falsch.' });
-    }
+  if (!user || user.password_hash !== hashPassword(password)) {
+    return res.status(401).json({ error: "E-Mail oder Passwort falsch." });
+  }
 
-    req.user = user;
-    next();
+  req.user = user;
+  next();
 }
 
 // ============================================================================
@@ -70,51 +76,59 @@ function requireBasicAuth(req, res, next) {
  * @returns {void}
  */
 function registerUser(req, res) {
-    const { name, email, password, city, bio, hourly_rate } = req.body;
+  const { name, email, password, city, bio, hourly_rate } = req.body;
 
-    if (!name || !email || !password || !city) {
-        return res.status(400).json({
-            error: 'Name, E-Mail, Passwort und Stadt sind Pflichtfelder.'
-        });
-    }
+  if (!name || !email || !password || !city) {
+    return res.status(400).json({
+      error: "Name, E-Mail, Passwort und Stadt sind Pflichtfelder.",
+    });
+  }
 
-    const existingUser = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
-    if (existingUser) {
-        return res.status(409).json({ error: 'Diese E-Mail-Adresse ist bereits registriert.' });
-    }
+  const existingUser = db
+    .prepare("SELECT id FROM users WHERE email = ?")
+    .get(email);
+  if (existingUser) {
+    return res
+      .status(409)
+      .json({ error: "Diese E-Mail-Adresse ist bereits registriert." });
+  }
 
-    // Initialen automatisch aus dem Namen bilden (z. B. "Max Mustermann" -> "MM")
-    const nameParts = name.trim().split(' ');
-    let initials = nameParts[0].charAt(0).toUpperCase();
-    if (nameParts.length > 1) {
-        initials += nameParts[nameParts.length - 1].charAt(0).toUpperCase();
-    }
+  // Initialen automatisch aus dem Namen bilden (z. B. "Max Mustermann" -> "MM")
+  const nameParts = name.trim().split(" ");
+  let initials = nameParts[0].charAt(0).toUpperCase();
+  if (nameParts.length > 1) {
+    initials += nameParts[nameParts.length - 1].charAt(0).toUpperCase();
+  }
 
-    const rate = hourly_rate ? Number(hourly_rate) : 15.00;
-    const userBio = bio || '';
+  const rate = hourly_rate ? Number(hourly_rate) : 15.0;
+  const userBio = bio || "";
 
-    const stmt = db.prepare(`
+  const stmt = db.prepare(`
     INSERT INTO users (name, email, password_hash, initials, avatar_theme, verified, city, bio, hourly_rate)
     VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?)
   `);
 
-    const result = stmt.run(
-        name.trim(),
-        email.trim().toLowerCase(),
-        hashPassword(password),
-        initials,
-        initials.toLowerCase(),
-        city.trim(),
-        userBio,
-        rate
-    );
+  const result = stmt.run(
+    name.trim(),
+    email.trim().toLowerCase(),
+    hashPassword(password),
+    initials,
+    initials.toLowerCase(),
+    city.trim(),
+    userBio,
+    rate,
+  );
 
-    const newUser = db.prepare(`
+  const newUser = db
+    .prepare(
+      `
     SELECT id, name, email, initials, avatar_theme, verified, city, rating, bio, jobs_count, hourly_rate
     FROM users WHERE id = ?
-  `).get(Number(result.lastInsertRowid));
+  `,
+    )
+    .get(Number(result.lastInsertRowid));
 
-    res.status(201).json(newUser);
+  res.status(201).json(newUser);
 }
 
 /**
@@ -124,20 +138,24 @@ function registerUser(req, res) {
  * @returns {void}
  */
 function loginUser(req, res) {
-    const { email, password } = req.body;
+  const { email, password } = req.body;
 
-    if (!email || !password) {
-        return res.status(400).json({ error: 'Bitte E-Mail und Passwort angeben.' });
-    }
+  if (!email || !password) {
+    return res
+      .status(400)
+      .json({ error: "Bitte E-Mail und Passwort angeben." });
+  }
 
-    const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email.trim().toLowerCase());
+  const user = db
+    .prepare("SELECT * FROM users WHERE email = ?")
+    .get(email.trim().toLowerCase());
 
-    if (!user || user.password_hash !== hashPassword(password)) {
-        return res.status(401).json({ error: 'E-Mail oder Passwort ungültig.' });
-    }
+  if (!user || user.password_hash !== hashPassword(password)) {
+    return res.status(401).json({ error: "E-Mail oder Passwort ungültig." });
+  }
 
-    const { password_hash, ...safeUser } = user;
-    res.status(200).json(safeUser);
+  const { password_hash, ...safeUser } = user;
+  res.status(200).json(safeUser);
 }
 
 /**
@@ -147,22 +165,30 @@ function loginUser(req, res) {
  * @returns {void}
  */
 function getAllUsers(req, res) {
-    const { city } = req.query;
+  const { city } = req.query;
 
-    if (city) {
-        const users = db.prepare(`
+  if (city) {
+    const users = db
+      .prepare(
+        `
       SELECT id, name, initials, avatar_theme, verified, city, rating, bio, jobs_count, hourly_rate
       FROM users WHERE LOWER(city) = LOWER(?)
-    `).all(city);
-        return res.status(200).json(users);
-    }
+    `,
+      )
+      .all(city);
+    return res.status(200).json(users);
+  }
 
-    const users = db.prepare(`
+  const users = db
+    .prepare(
+      `
     SELECT id, name, initials, avatar_theme, verified, city, rating, bio, jobs_count, hourly_rate
     FROM users
-  `).all();
+  `,
+    )
+    .all();
 
-    res.status(200).json(users);
+  res.status(200).json(users);
 }
 
 /**
@@ -172,16 +198,20 @@ function getAllUsers(req, res) {
  * @returns {void}
  */
 function getUserById(req, res) {
-    const user = db.prepare(`
+  const user = db
+    .prepare(
+      `
     SELECT id, name, initials, avatar_theme, verified, city, rating, bio, jobs_count, hourly_rate
     FROM users WHERE id = ?
-  `).get(req.params.id);
+  `,
+    )
+    .get(req.params.id);
 
-    if (!user) {
-        return res.status(404).json({ error: 'Nutzer nicht gefunden.' });
-    }
+  if (!user) {
+    return res.status(404).json({ error: "Nutzer nicht gefunden." });
+  }
 
-    res.status(200).json(user);
+  res.status(200).json(user);
 }
 
 // ============================================================================
@@ -195,44 +225,44 @@ function getUserById(req, res) {
  * @returns {void}
  */
 function getAllBookings(req, res) {
-    const { city, category, status, maxPrice } = req.query;
-    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-    const limit = Math.max(1, parseInt(req.query.limit, 10) || 6);
-    const offset = (page - 1) * limit;
+  const { city, category, status, maxPrice } = req.query;
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const limit = Math.max(1, parseInt(req.query.limit, 10) || 6);
+  const offset = (page - 1) * limit;
 
-    const conditions = [];
-    const params = [];
+  const conditions = [];
+  const params = [];
 
-    if (city) {
-        conditions.push('LOWER(b.city) = LOWER(?)');
-        params.push(city);
-    }
+  if (city) {
+    conditions.push("LOWER(b.city) = LOWER(?)");
+    params.push(city);
+  }
 
-    if (category) {
-        conditions.push('LOWER(b.category) = LOWER(?)');
-        params.push(category);
-    }
+  if (category) {
+    conditions.push("LOWER(b.category) = LOWER(?)");
+    params.push(category);
+  }
 
-    if (status) {
-        conditions.push('LOWER(b.status) = LOWER(?)');
-        params.push(status);
-    }
+  if (status) {
+    conditions.push("LOWER(b.status) = LOWER(?)");
+    params.push(status);
+  }
 
-    if (maxPrice) {
-        conditions.push('b.offered_price <= ?');
-        params.push(Number(maxPrice));
-    }
+  if (maxPrice) {
+    conditions.push("b.offered_price <= ?");
+    params.push(Number(maxPrice));
+  }
 
-    let whereClause = '';
-    if (conditions.length > 0) {
-        whereClause = 'WHERE ' + conditions.join(' AND ');
-    }
+  let whereClause = "";
+  if (conditions.length > 0) {
+    whereClause = "WHERE " + conditions.join(" AND ");
+  }
 
-    const countQuery = `SELECT COUNT(*) AS total FROM bookings b ${whereClause}`;
-    const totalItems = db.prepare(countQuery).get(...params).total;
-    const totalPages = Math.ceil(totalItems / limit);
+  const countQuery = `SELECT COUNT(*) AS total FROM bookings b ${whereClause}`;
+  const totalItems = db.prepare(countQuery).get(...params).total;
+  const totalPages = Math.ceil(totalItems / limit);
 
-    const dataQuery = `
+  const dataQuery = `
     SELECT
       b.*,
       c.name AS customer_name,
@@ -245,17 +275,17 @@ function getAllBookings(req, res) {
     LIMIT ? OFFSET ?
   `;
 
-    const bookings = db.prepare(dataQuery).all(...params, limit, offset);
+  const bookings = db.prepare(dataQuery).all(...params, limit, offset);
 
-    res.status(200).json({
-        data: bookings,
-        pagination: {
-            page,
-            limit,
-            totalItems,
-            totalPages
-        }
-    });
+  res.status(200).json({
+    data: bookings,
+    pagination: {
+      page,
+      limit,
+      totalItems,
+      totalPages,
+    },
+  });
 }
 
 /**
@@ -265,7 +295,9 @@ function getAllBookings(req, res) {
  * @returns {void}
  */
 function getBookingById(req, res) {
-    const booking = db.prepare(`
+  const booking = db
+    .prepare(
+      `
     SELECT
       b.*,
       c.name AS customer_name,
@@ -274,13 +306,15 @@ function getBookingById(req, res) {
     JOIN users c ON b.customer_id = c.id
     LEFT JOIN users w ON b.waiter_id = w.id
     WHERE b.id = ?
-  `).get(req.params.id);
+  `,
+    )
+    .get(req.params.id);
 
-    if (!booking) {
-        return res.status(404).json({ error: 'Auftrag nicht gefunden.' });
-    }
+  if (!booking) {
+    return res.status(404).json({ error: "Auftrag nicht gefunden." });
+  }
 
-    res.status(200).json(booking);
+  res.status(200).json(booking);
 }
 
 /**
@@ -290,13 +324,31 @@ function getBookingById(req, res) {
  * @returns {void}
  */
 function createBooking(req, res) {
-    const { title, description, city, category, date, duration_hours, offered_price } = req.body;
+  const {
+    title,
+    description,
+    city,
+    category,
+    date,
+    duration_hours,
+    offered_price,
+  } = req.body;
 
-    if (!title || !description || !city || !category || !date || !duration_hours || !offered_price) {
-        return res.status(400).json({ error: 'Bitte alle Auftragsfelder vollständig ausfüllen.' });
-    }
+  if (
+    !title ||
+    !description ||
+    !city ||
+    !category ||
+    !date ||
+    !duration_hours ||
+    !offered_price
+  ) {
+    return res
+      .status(400)
+      .json({ error: "Bitte alle Auftragsfelder vollständig ausfüllen." });
+  }
 
-    const stmt = db.prepare(`
+  const stmt = db.prepare(`
     INSERT INTO bookings (
       customer_id, waiter_id, title, description, city,
       category, date, duration_hours, offered_price, status
@@ -304,19 +356,21 @@ function createBooking(req, res) {
     VALUES (?, NULL, ?, ?, ?, ?, ?, ?, ?, 'open')
   `);
 
-    const result = stmt.run(
-        req.user.id,
-        title.trim(),
-        description.trim(),
-        city.trim(),
-        category.trim(),
-        date,
-        Number(duration_hours),
-        Number(offered_price)
-    );
+  const result = stmt.run(
+    req.user.id,
+    title.trim(),
+    description.trim(),
+    city.trim(),
+    category.trim(),
+    date,
+    Number(duration_hours),
+    Number(offered_price),
+  );
 
-    const createdBooking = db.prepare('SELECT * FROM bookings WHERE id = ?').get(Number(result.lastInsertRowid));
-    res.status(201).json(createdBooking);
+  const createdBooking = db
+    .prepare("SELECT * FROM bookings WHERE id = ?")
+    .get(Number(result.lastInsertRowid));
+  res.status(201).json(createdBooking);
 }
 
 /**
@@ -326,48 +380,64 @@ function createBooking(req, res) {
  * @returns {void}
  */
 function updateBooking(req, res) {
-    const booking = db.prepare('SELECT * FROM bookings WHERE id = ?').get(req.params.id);
+  const booking = db
+    .prepare("SELECT * FROM bookings WHERE id = ?")
+    .get(req.params.id);
 
-    if (!booking) {
-        return res.status(404).json({ error: 'Auftrag nicht gefunden.' });
+  if (!booking) {
+    return res.status(404).json({ error: "Auftrag nicht gefunden." });
+  }
+
+  const {
+    title,
+    description,
+    city,
+    category,
+    date,
+    duration_hours,
+    offered_price,
+    status,
+    accept_job,
+  } = req.body;
+
+  // Wenn ein Liner den Auftrag übernimmt ("accept_job: true"), wird er als waiter_id eingetragen
+  let updatedWaiterId = booking.waiter_id;
+  let updatedStatus = status || booking.status;
+
+  if (accept_job === true) {
+    if (booking.customer_id === req.user.id) {
+      return res.status(400).json({
+        error: "Du kannst deinen eigenen Auftrag nicht selbst annehmen.",
+      });
     }
+    updatedWaiterId = req.user.id;
+    updatedStatus = "booked";
+  }
 
-    const { title, description, city, category, date, duration_hours, offered_price, status, accept_job } = req.body;
-
-    // Wenn ein Liner den Auftrag übernimmt ("accept_job: true"), wird er als waiter_id eingetragen
-    let updatedWaiterId = booking.waiter_id;
-    let updatedStatus = status || booking.status;
-
-    if (accept_job === true) {
-        if (booking.customer_id === req.user.id) {
-            return res.status(400).json({ error: 'Du kannst deinen eigenen Auftrag nicht selbst annehmen.' });
-        }
-        updatedWaiterId = req.user.id;
-        updatedStatus = 'booked';
-    }
-
-    const stmt = db.prepare(`
+  const stmt = db.prepare(`
     UPDATE bookings
     SET title = ?, description = ?, city = ?, category = ?, date = ?,
         duration_hours = ?, offered_price = ?, status = ?, waiter_id = ?
     WHERE id = ?
   `);
 
-    stmt.run(
-        title || booking.title,
-        description || booking.description,
-        city || booking.city,
-        category || booking.category,
-        date || booking.date,
-        duration_hours ? Number(duration_hours) : booking.duration_hours,
-        offered_price ? Number(offered_price) : booking.offered_price,
-        updatedStatus,
-        updatedWaiterId,
-        booking.id
-    );
+  stmt.run(
+    title || booking.title,
+    description || booking.description,
+    city || booking.city,
+    category || booking.category,
+    date || booking.date,
+    duration_hours ? Number(duration_hours) : booking.duration_hours,
+    offered_price ? Number(offered_price) : booking.offered_price,
+    updatedStatus,
+    updatedWaiterId,
+    booking.id,
+  );
 
-    const updatedBooking = db.prepare('SELECT * FROM bookings WHERE id = ?').get(booking.id);
-    res.status(200).json(updatedBooking);
+  const updatedBooking = db
+    .prepare("SELECT * FROM bookings WHERE id = ?")
+    .get(booking.id);
+  res.status(200).json(updatedBooking);
 }
 
 /**
@@ -377,18 +447,22 @@ function updateBooking(req, res) {
  * @returns {void}
  */
 function deleteBooking(req, res) {
-    const booking = db.prepare('SELECT * FROM bookings WHERE id = ?').get(req.params.id);
+  const booking = db
+    .prepare("SELECT * FROM bookings WHERE id = ?")
+    .get(req.params.id);
 
-    if (!booking) {
-        return res.status(404).json({ error: 'Auftrag nicht gefunden.' });
-    }
+  if (!booking) {
+    return res.status(404).json({ error: "Auftrag nicht gefunden." });
+  }
 
-    if (booking.customer_id !== req.user.id) {
-        return res.status(403).json({ error: 'Du darfst nur deine eigenen Aufträge löschen.' });
-    }
+  if (booking.customer_id !== req.user.id) {
+    return res
+      .status(403)
+      .json({ error: "Du darfst nur deine eigenen Aufträge löschen." });
+  }
 
-    db.prepare('DELETE FROM bookings WHERE id = ?').run(booking.id);
-    res.status(200).json({ message: 'Auftrag erfolgreich gelöscht.' });
+  db.prepare("DELETE FROM bookings WHERE id = ?").run(booking.id);
+  res.status(200).json({ message: "Auftrag erfolgreich gelöscht." });
 }
 
 // ============================================================================
@@ -402,7 +476,9 @@ function deleteBooking(req, res) {
  * @returns {void}
  */
 function getReviewsForUser(req, res) {
-    const reviews = db.prepare(`
+  const reviews = db
+    .prepare(
+      `
     SELECT
       r.*,
       u.name AS reviewer_name,
@@ -411,9 +487,11 @@ function getReviewsForUser(req, res) {
     JOIN users u ON r.reviewer_id = u.id
     WHERE r.reviewee_id = ?
     ORDER BY r.created_at DESC
-  `).all(req.params.id);
+  `,
+    )
+    .all(req.params.id);
 
-    res.status(200).json(reviews);
+  res.status(200).json(reviews);
 }
 
 /**
@@ -423,59 +501,256 @@ function getReviewsForUser(req, res) {
  * @returns {void}
  */
 function createReview(req, res) {
-    const { booking_id, reviewee_id, rating, comment } = req.body;
+  const { booking_id, reviewee_id, rating, comment } = req.body;
 
-    if (!booking_id || !reviewee_id || !rating || !comment) {
-        return res.status(400).json({ error: 'Alle Bewertungsfelder sind erforderlich.' });
-    }
+  if (!booking_id || !reviewee_id || !rating || !comment) {
+    return res
+      .status(400)
+      .json({ error: "Alle Bewertungsfelder sind erforderlich." });
+  }
 
-    const numericRating = Number(rating);
-    if (numericRating < 1 || numericRating > 5) {
-        return res.status(400).json({ error: 'Die Bewertung muss zwischen 1 und 5 Sternen liegen.' });
-    }
+  const numericRating = Number(rating);
+  if (numericRating < 1 || numericRating > 5) {
+    return res
+      .status(400)
+      .json({ error: "Die Bewertung muss zwischen 1 und 5 Sternen liegen." });
+  }
 
-    const stmt = db.prepare(`
+  const stmt = db.prepare(`
     INSERT INTO reviews (booking_id, reviewer_id, reviewee_id, rating, comment)
     VALUES (?, ?, ?, ?, ?)
   `);
 
-    const result = stmt.run(
-        Number(booking_id),
-        req.user.id,
-        Number(reviewee_id),
-        numericRating,
-        comment.trim()
+  const result = stmt.run(
+    Number(booking_id),
+    req.user.id,
+    Number(reviewee_id),
+    numericRating,
+    comment.trim(),
+  );
+
+  // Durchschnittsbewertung des bewerteten Nutzers neu berechnen
+  const avgData = db
+    .prepare(
+      "SELECT AVG(rating) AS avgRating FROM reviews WHERE reviewee_id = ?",
+    )
+    .get(Number(reviewee_id));
+  if (avgData && avgData.avgRating !== null) {
+    const roundedRating = Math.round(avgData.avgRating * 10) / 10;
+    db.prepare("UPDATE users SET rating = ? WHERE id = ?").run(
+      roundedRating,
+      Number(reviewee_id),
     );
+  }
 
-    // Durchschnittsbewertung des bewerteten Nutzers neu berechnen
-    const avgData = db.prepare('SELECT AVG(rating) AS avgRating FROM reviews WHERE reviewee_id = ?').get(Number(reviewee_id));
-    if (avgData && avgData.avgRating !== null) {
-        const roundedRating = Math.round(avgData.avgRating * 10) / 10;
-        db.prepare('UPDATE users SET rating = ? WHERE id = ?').run(roundedRating, Number(reviewee_id));
-    }
+  const createdReview = db
+    .prepare("SELECT * FROM reviews WHERE id = ?")
+    .get(Number(result.lastInsertRowid));
+  res.status(201).json(createdReview);
+}
+// ============================================================================
+// 4. EVENTS (4 Endpoints: Filter + Pagination, Detail, Create, Delete)
+// ============================================================================
 
-    const createdReview = db.prepare('SELECT * FROM reviews WHERE id = ?').get(Number(result.lastInsertRowid));
-    res.status(201).json(createdReview);
+const EVENT_THEMES = ["green", "purple", "peach"];
+
+/**
+ * Formatiert ein ISO-Datum (YYYY-MM-DD) in ein kurzes deutsches Format (z. B. "12. Dez.").
+ *
+ * @param {string} isoDate - Das Datum als ISO-String.
+ * @returns {string} Formatiertes Kurzdatum für die Kartenanzeige.
+ */
+function formatEventDate(isoDate) {
+  if (!isoDate) return "Demnächst";
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return isoDate;
+  return parsed.toLocaleDateString("de-DE", {
+    day: "2-digit",
+    month: "short",
+  });
+}
+
+/**
+ * Ruft Events mit Pagination (page, limit) und 3 Filtern (city, genre, search) aus SQLite ab.
+ *
+ * @param {import('express').Request} req - Express Request-Objekt mit Query-Parametern.
+ * @param {import('express').Response} res - Sendet paginierte Events inkl. Metadaten.
+ * @returns {void}
+ */
+function getAllEvents(req, res) {
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const limit = Math.min(50, Math.max(1, parseInt(req.query.limit, 10) || 3));
+  const offset = (page - 1) * limit;
+
+  const { city, genre, search } = req.query;
+  const conditions = [];
+  const params = [];
+
+  if (city) {
+    conditions.push("LOWER(city) LIKE LOWER(?)");
+    params.push(`%${String(city).trim()}%`);
+  }
+
+  if (genre) {
+    conditions.push("LOWER(genre) LIKE LOWER(?)");
+    params.push(`%${String(genre).trim()}%`);
+  }
+
+  if (search) {
+    conditions.push(
+      "(LOWER(artist) LIKE LOWER(?) OR LOWER(venue) LIKE LOWER(?))",
+    );
+    params.push(`%${String(search).trim()}%`, `%${String(search).trim()}%`);
+  }
+
+  const whereClause =
+    conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+
+  const totalItems = db
+    .prepare(`SELECT COUNT(*) AS total FROM events ${whereClause}`)
+    .get(...params).total;
+  const totalPages = Math.max(1, Math.ceil(totalItems / limit));
+
+  const rows = db
+    .prepare(
+      `
+    SELECT id, artist, venue, city, genre, event_date, theme
+    FROM events
+    ${whereClause}
+    ORDER BY event_date ASC
+    LIMIT ? OFFSET ?
+  `,
+    )
+    .all(...params, limit, offset)
+    .map((row) => ({
+      ...row,
+      dateLabel: formatEventDate(row.event_date),
+    }));
+
+  res.status(200).json({
+    data: rows,
+    pagination: {
+      page,
+      limit,
+      totalItems,
+      totalPages,
+    },
+  });
+}
+
+/**
+ * Ruft ein einzelnes Event anhand seiner ID ab.
+ *
+ * @param {import('express').Request} req - Enthält :id als URL-Parameter.
+ * @param {import('express').Response} res - Event-Objekt oder 404.
+ * @returns {void}
+ */
+function getEventById(req, res) {
+  const event = db
+    .prepare(
+      `
+    SELECT id, artist, venue, city, genre, event_date, theme
+    FROM events WHERE id = ?
+  `,
+    )
+    .get(req.params.id);
+
+  if (!event) {
+    return res.status(404).json({ error: "Event nicht gefunden." });
+  }
+
+  res.status(200).json({
+    ...event,
+    dateLabel: formatEventDate(event.event_date),
+  });
+}
+
+/**
+ * Erstellt ein neues Event in der Datenbank (Basic-Auth geschützt).
+ *
+ * @param {import('express').Request} req - Enthält artist, venue, city, genre, event_date, theme.
+ * @param {import('express').Response} res - Sendet das neu angelegte Event mit Status 201.
+ * @returns {void}
+ */
+function createEvent(req, res) {
+  const { artist, venue, city, genre, event_date, theme } = req.body;
+
+  if (!artist || !venue || !city || !genre || !event_date) {
+    return res.status(400).json({
+      error: "Artist, Venue, Stadt, Genre und Datum sind Pflichtfelder.",
+    });
+  }
+
+  const selectedTheme = EVENT_THEMES.includes(theme)
+    ? theme
+    : EVENT_THEMES[Math.floor(Math.random() * EVENT_THEMES.length)];
+
+  const stmt = db.prepare(`
+    INSERT INTO events (artist, venue, city, genre, event_date, theme)
+    VALUES (?, ?, ?, ?, ?, ?)
+  `);
+
+  const result = stmt.run(
+    artist.trim(),
+    venue.trim().toUpperCase(),
+    city.trim(),
+    genre.trim(),
+    event_date,
+    selectedTheme,
+  );
+
+  const created = db
+    .prepare("SELECT * FROM events WHERE id = ?")
+    .get(Number(result.lastInsertRowid));
+  res.status(201).json({
+    ...created,
+    dateLabel: formatEventDate(created.event_date),
+  });
+}
+
+/**
+ * Löscht ein Event anhand seiner ID (Basic-Auth geschützt).
+ *
+ * @param {import('express').Request} req - Enthält :id als URL-Parameter.
+ * @param {import('express').Response} res - Bestätigungsmeldung oder 404.
+ * @returns {void}
+ */
+function deleteEvent(req, res) {
+  const existing = db
+    .prepare("SELECT id FROM events WHERE id = ?")
+    .get(req.params.id);
+
+  if (!existing) {
+    return res.status(404).json({ error: "Event nicht gefunden." });
+  }
+
+  db.prepare("DELETE FROM events WHERE id = ?").run(req.params.id);
+  res.status(200).json({ message: "Event erfolgreich gelöscht." });
 }
 
 // ============================================================================
 // ROUTEN-REGISTRIERUNG
 // ============================================================================
 
-app.post('/api/auth/register', registerUser);
-app.post('/api/auth/login', loginUser);
-app.get('/api/users', getAllUsers);
-app.get('/api/users/:id', getUserById);
+app.post("/api/auth/register", registerUser);
+app.post("/api/auth/login", loginUser);
+app.get("/api/users", getAllUsers);
+app.get("/api/users/:id", getUserById);
 
-app.get('/api/bookings', getAllBookings);
-app.get('/api/bookings/:id', getBookingById);
-app.post('/api/bookings', requireBasicAuth, createBooking);
-app.put('/api/bookings/:id', requireBasicAuth, updateBooking);
-app.delete('/api/bookings/:id', requireBasicAuth, deleteBooking);
+app.get("/api/bookings", getAllBookings);
+app.get("/api/bookings/:id", getBookingById);
+app.post("/api/bookings", requireBasicAuth, createBooking);
+app.put("/api/bookings/:id", requireBasicAuth, updateBooking);
+app.delete("/api/bookings/:id", requireBasicAuth, deleteBooking);
 
-app.get('/api/users/:id/reviews', getReviewsForUser);
-app.post('/api/reviews', requireBasicAuth, createReview);
+app.get("/api/users/:id/reviews", getReviewsForUser);
+app.post("/api/reviews", requireBasicAuth, createReview);
+
+app.get("/api/events", getAllEvents);
+app.get("/api/events/:id", getEventById);
+app.post("/api/events", requireBasicAuth, createEvent);
+app.delete("/api/events/:id", requireBasicAuth, deleteEvent);
 
 app.listen(PORT, () => {
-    console.log(`ByeByeLine Backend läuft auf http://localhost:${PORT}`);
+  console.log(`ByeByeLine Backend läuft auf http://localhost:${PORT}`);
 });
