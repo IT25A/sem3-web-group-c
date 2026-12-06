@@ -1,12 +1,7 @@
 <template>
-  <div class="page-container">
-    <!-- Hier kommt der Inhalt der Seite hin -->
-    <h1>Reviews</h1>
-    <p>Was andere über uns denken.
-      <br>
-      P.S. negatives Feedback wird entfernt...
-    </p>
-  </div>
+  <section>
+    <LinerSection />
+  </section>
 </template>
 
 <script setup lang="ts">
@@ -56,6 +51,7 @@ async function handleReviewSubmit() {
     }
   }
 }
+import LinerSection from "@/components/reviews.vue";
 </script>
 
 <style scoped>
