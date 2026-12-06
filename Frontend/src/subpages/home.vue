@@ -284,7 +284,7 @@
     </div>
   </section>
   <section>
-    <ReviewsSection :limit="3"/>
+    <ReviewsSection :limit="3" compact reviews-route="/subpages/reviews" />
   </section>
 </template>
 

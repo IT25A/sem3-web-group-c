@@ -3,51 +3,162 @@
     <div class="reviews-container">
       <div class="reviews-header">
         <span class="reviews-badge-top">ECHTE ERFAHRUNGEN</span>
-        <h2 v-if="compact" class="reviews-headline">Das sagen unsere Kunden.</h2>
-        <h1 v-else class="reviews-headline">Das sagen unsere Kunden.</h1>
+        <h1 class="reviews-headline">Das sagen unsere Kunden.</h1>
       </div>
 
       <div v-if="!compact" class="reviews-toolbar">
-        <div class="rating-overview">
-          <span class="rating-score">4.9</span>
-          <span class="rating-scale">/ 5.0</span>
-          <span class="rating-total">({{ allReviews.length }} Bewertungen)</span>
-        </div>
-
-        <div class="filter-pills" role="tablist" aria-label="Bewertungen filtern">
+        <div class="filter-bar">
           <button
-            v-for="filter in filters"
-            :key="filter"
             type="button"
-            class="filter-pill"
-            :class="{ active: activeFilter === filter }"
-            @click="selectFilter(filter)"
+            class="filter-main-btn"
+            :class="{ 'has-active': activeFilterCount > 0 }"
+            @click="openFilterDrawer('menu')"
           >
-            {{ filter }}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <circle cx="9" cy="6" r="2" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <circle cx="15" cy="12" r="2" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+              <circle cx="11" cy="18" r="2" />
+            </svg>
+            <span>Filter</span>
+            <span v-if="activeFilterCount > 0" class="filter-count-pill">
+              {{ activeFilterCount }}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="quick-filter-btn"
+            :class="{ active: !!selectedCategory }"
+            @click="openFilterDrawer('category')"
+          >
+            <span>{{ selectedCategory || 'Kategorie' }}</span>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="quick-filter-btn"
+            :class="{ active: !!selectedCity }"
+            @click="openFilterDrawer('city')"
+          >
+            <span>{{ selectedCity || 'Stadt' }}</span>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="quick-filter-btn"
+            :class="{ active: !!selectedLiner }"
+            @click="openFilterDrawer('liner')"
+          >
+            <span>{{ selectedLiner || 'Liner' }}</span>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="quick-filter-btn"
+            :class="{ active: minRating > 0 }"
+            @click="openFilterDrawer('rating')"
+          >
+            <span>{{ minRating > 0 ? `Ab ${minRating.toFixed(1)}` : 'Bewertung' }}</span>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
           </button>
         </div>
 
-        <button
-          type="button"
-          class="write-review-btn"
-          @click="$emit('open-review-form')"
-        >
-          <span>Bewertung schreiben</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+        <div class="toolbar-right">
+          <div class="sort-control">
+            <label for="reviews-sort" class="sort-label">Sortieren nach:</label>
+            <select id="reviews-sort" v-model="sortBy" class="sort-select">
+              <option value="popular">Beliebtheit</option>
+              <option value="rating-desc">Beste Bewertung</option>
+              <option value="newest">Neueste zuerst</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            class="write-review-btn"
+            @click="$emit('open-review-form')"
           >
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-        </button>
+            <span>Bewertung schreiben</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div class="reviews-grid">
@@ -111,7 +222,27 @@
         </article>
       </div>
 
-      <div v-if="!compact && remainingCount > 0" class="load-more-wrapper">
+      <div v-if="compact" class="load-more-wrapper">
+        <RouterLink :to="reviewsRoute" class="load-more-btn">
+          <span>Mehr Reviews lesen</span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </RouterLink>
+      </div>
+
+      <div v-else-if="remainingCount > 0" class="load-more-wrapper">
         <button type="button" class="load-more-btn" @click="loadMore">
           <span>Weitere Bewertungen laden ({{ remainingCount }} verbleibend)</span>
           <svg
@@ -130,6 +261,255 @@
           </svg>
         </button>
       </div>
+
+      <div
+        v-if="drawerOpen"
+        class="filter-backdrop"
+        @click.self="closeDrawer"
+      >
+        <aside class="filter-drawer" aria-label="Filteroptionen">
+          <div class="drawer-header">
+            <button
+              v-if="drawerStep !== 'menu'"
+              type="button"
+              class="drawer-back-btn"
+              aria-label="Zurück"
+              @click="drawerStep = 'menu'"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <span v-else class="drawer-spacer" />
+
+            <span class="drawer-title">
+              {{ drawerTitle }}
+            </span>
+
+            <button
+              type="button"
+              class="drawer-close-btn"
+              aria-label="Schließen"
+              @click="closeDrawer"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+
+          <div v-if="drawerStep === 'menu'" class="drawer-list">
+            <button type="button" class="drawer-row" @click="drawerStep = 'category'">
+              <span class="drawer-row-main">
+                <span class="drawer-row-label">Kategorie</span>
+                <span class="drawer-row-value">{{ selectedCategory || 'Alle' }}</span>
+              </span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+
+            <button type="button" class="drawer-row" @click="drawerStep = 'city'">
+              <span class="drawer-row-main">
+                <span class="drawer-row-label">Stadt</span>
+                <span class="drawer-row-value">{{ selectedCity || 'Alle Städte' }}</span>
+              </span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+
+            <button type="button" class="drawer-row" @click="drawerStep = 'venue'">
+              <span class="drawer-row-main">
+                <span class="drawer-row-label">Veranstaltungsort</span>
+                <span class="drawer-row-value">{{ selectedVenue || 'Alle Orte' }}</span>
+              </span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+
+            <button type="button" class="drawer-row" @click="drawerStep = 'liner'">
+              <span class="drawer-row-main">
+                <span class="drawer-row-label">Liner</span>
+                <span class="drawer-row-value">{{ selectedLiner || 'Alle Liner' }}</span>
+              </span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+
+            <button type="button" class="drawer-row" @click="drawerStep = 'rating'">
+              <span class="drawer-row-main">
+                <span class="drawer-row-label">Bewertung</span>
+                <span class="drawer-row-value">
+                  {{ minRating > 0 ? `Ab ${minRating.toFixed(1)} / 5.0` : 'Alle Werte' }}
+                </span>
+              </span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+
+            <label class="drawer-row drawer-toggle-row">
+              <span class="drawer-row-main">
+                <span class="drawer-row-label">Nur verifizierte Buchungen</span>
+              </span>
+              <input v-model="onlyVerified" type="checkbox" class="drawer-checkbox" />
+            </label>
+          </div>
+
+          <div v-else-if="drawerStep === 'category'" class="drawer-options">
+            <button
+              v-for="cat in categoryOptions"
+              :key="cat"
+              type="button"
+              class="drawer-option-btn"
+              :class="{ selected: selectedCategory === (cat === 'Alle' ? '' : cat) }"
+              @click="pickCategory(cat === 'Alle' ? '' : cat)"
+            >
+              <span>{{ cat }}</span>
+            </button>
+          </div>
+
+          <div v-else-if="drawerStep === 'city'" class="drawer-options">
+            <button
+              v-for="city in cityOptions"
+              :key="city"
+              type="button"
+              class="drawer-option-btn"
+              :class="{ selected: selectedCity === (city === 'Alle' ? '' : city) }"
+              @click="pickCity(city === 'Alle' ? '' : city)"
+            >
+              <span>{{ city }}</span>
+            </button>
+          </div>
+
+          <div v-else-if="drawerStep === 'venue'" class="drawer-options">
+            <button
+              v-for="venue in venueOptions"
+              :key="venue"
+              type="button"
+              class="drawer-option-btn"
+              :class="{ selected: selectedVenue === (venue === 'Alle' ? '' : venue) }"
+              @click="pickVenue(venue === 'Alle' ? '' : venue)"
+            >
+              <span>{{ venue }}</span>
+            </button>
+          </div>
+
+          <div v-else-if="drawerStep === 'liner'" class="drawer-options">
+            <button
+              v-for="liner in linerOptions"
+              :key="liner"
+              type="button"
+              class="drawer-option-btn"
+              :class="{ selected: selectedLiner === (liner === 'Alle' ? '' : liner) }"
+              @click="pickLiner(liner === 'Alle' ? '' : liner)"
+            >
+              <span>{{ liner }}</span>
+            </button>
+          </div>
+
+          <div v-else-if="drawerStep === 'rating'" class="drawer-options">
+            <button
+              v-for="opt in ratingOptions"
+              :key="opt.value"
+              type="button"
+              class="drawer-option-btn"
+              :class="{ selected: minRating === opt.value }"
+              @click="pickRating(opt.value)"
+            >
+              <span>{{ opt.label }}</span>
+            </button>
+          </div>
+
+          <div class="drawer-footer">
+            <button
+              v-if="activeFilterCount > 0"
+              type="button"
+              class="drawer-reset-btn"
+              @click="resetFilters"
+            >
+              Zurücksetzen
+            </button>
+            <button type="button" class="drawer-apply-btn" @click="closeDrawer">
+              {{ filteredReviews.length }} Bewertungen anzeigen
+            </button>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 </template>
@@ -140,11 +520,13 @@ import { ref, computed, watch } from 'vue'
 interface Props {
   limit?: number
   compact?: boolean
+  reviewsRoute?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
   limit: 6,
-  compact: false
+  compact: false,
+  reviewsRoute: '/subpages/reviews'
 })
 
 defineEmits<{
@@ -164,8 +546,18 @@ interface ReviewItem {
   comment: string
 }
 
-const filters = ['Alle', 'Konzerte', 'Festivals', 'Köln', 'Berlin'] as const
-const activeFilter = ref<string>('Alle')
+type DrawerStep = 'menu' | 'category' | 'city' | 'venue' | 'liner' | 'rating'
+
+const selectedCategory = ref<string>('')
+const selectedCity = ref<string>('')
+const selectedVenue = ref<string>('')
+const selectedLiner = ref<string>('')
+const minRating = ref<number>(0)
+const onlyVerified = ref<boolean>(false)
+const sortBy = ref<'popular' | 'rating-desc' | 'newest'>('popular')
+
+const drawerOpen = ref<boolean>(false)
+const drawerStep = ref<DrawerStep>('menu')
 const visibleLimit = ref<number>(props.limit)
 
 watch(
@@ -295,12 +687,72 @@ const allReviews = ref<ReviewItem[]>([
   }
 ])
 
+const categoryOptions = ['Alle', 'Konzerte', 'Festivals', 'Show']
+const cityOptions = computed(() => [
+  'Alle',
+  ...Array.from(new Set(allReviews.value.map((r) => r.city)))
+])
+const venueOptions = computed(() => [
+  'Alle',
+  ...Array.from(new Set(allReviews.value.map((r) => r.venue)))
+])
+const linerOptions = computed(() => [
+  'Alle',
+  ...Array.from(new Set(allReviews.value.map((r) => r.liner)))
+])
+const ratingOptions = [
+  { label: 'Alle Bewertungen', value: 0 },
+  { label: 'Ab 4.8 / 5.0', value: 4.8 },
+  { label: 'Ab 4.9 / 5.0', value: 4.9 },
+  { label: 'Nur 5.0 / 5.0', value: 5.0 }
+]
+
+const activeFilterCount = computed(() => {
+  let count = 0
+  if (selectedCategory.value) count++
+  if (selectedCity.value) count++
+  if (selectedVenue.value) count++
+  if (selectedLiner.value) count++
+  if (minRating.value > 0) count++
+  if (onlyVerified.value) count++
+  return count
+})
+
+const drawerTitle = computed(() => {
+  switch (drawerStep.value) {
+    case 'category':
+      return 'Kategorie'
+    case 'city':
+      return 'Stadt'
+    case 'venue':
+      return 'Veranstaltungsort'
+    case 'liner':
+      return 'Liner'
+    case 'rating':
+      return 'Bewertung'
+    default:
+      return 'Filter'
+  }
+})
+
 const filteredReviews = computed(() => {
-  if (activeFilter.value === 'Alle') return allReviews.value
-  return allReviews.value.filter(
-    (r) =>
-      r.category === activeFilter.value || r.city === activeFilter.value
-  )
+  const list = allReviews.value.filter((r) => {
+    if (selectedCategory.value && r.category !== selectedCategory.value) return false
+    if (selectedCity.value && r.city !== selectedCity.value) return false
+    if (selectedVenue.value && r.venue !== selectedVenue.value) return false
+    if (selectedLiner.value && r.liner !== selectedLiner.value) return false
+    if (minRating.value > 0 && r.rating < minRating.value) return false
+    if (onlyVerified.value && !r.verified) return false
+    return true
+  })
+
+  if (sortBy.value === 'rating-desc') {
+    return [...list].sort((a, b) => b.rating - a.rating)
+  }
+  if (sortBy.value === 'newest') {
+    return [...list].sort((a, b) => b.id - a.id)
+  }
+  return list
 })
 
 const visibleReviews = computed(() =>
@@ -311,8 +763,49 @@ const remainingCount = computed(() =>
   Math.max(0, filteredReviews.value.length - visibleLimit.value)
 )
 
-function selectFilter(filter: string) {
-  activeFilter.value = filter
+function openFilterDrawer(step: DrawerStep) {
+  drawerStep.value = step
+  drawerOpen.value = true
+}
+
+function closeDrawer() {
+  drawerOpen.value = false
+  drawerStep.value = 'menu'
+  visibleLimit.value = props.limit
+}
+
+function pickCategory(val: string) {
+  selectedCategory.value = val
+  drawerStep.value = 'menu'
+}
+
+function pickCity(val: string) {
+  selectedCity.value = val
+  drawerStep.value = 'menu'
+}
+
+function pickVenue(val: string) {
+  selectedVenue.value = val
+  drawerStep.value = 'menu'
+}
+
+function pickLiner(val: string) {
+  selectedLiner.value = val
+  drawerStep.value = 'menu'
+}
+
+function pickRating(val: number) {
+  minRating.value = val
+  drawerStep.value = 'menu'
+}
+
+function resetFilters() {
+  selectedCategory.value = ''
+  selectedCity.value = ''
+  selectedVenue.value = ''
+  selectedLiner.value = ''
+  minRating.value = 0
+  onlyVerified.value = false
   visibleLimit.value = props.limit
 }
 
@@ -334,7 +827,7 @@ function loadMore() {
   flex-direction: column;
   width: 100%;
   max-width: 1200px;
-  gap: 36px;
+  gap: 32px;
 }
 
 .reviews-header {
@@ -369,65 +862,84 @@ function loadMore() {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border-subtle);
+  gap: 12px;
 }
 
-.rating-overview {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 4px;
-  font-size: 15px;
-  color: var(--text-primary);
-}
-
-.rating-score {
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.rating-scale {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-right: 4px;
-}
-
-.rating-total {
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-.filter-pills {
+.filter-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
-.filter-pill {
+.filter-main-btn,
+.quick-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   background-color: var(--bg-surface);
   color: var(--text-primary);
   border: 1.5px solid var(--border-subtle);
   border-radius: 999px;
-  padding: 7px 16px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filter-main-btn:hover,
+.quick-filter-btn:hover {
+  border-color: var(--accent-purple-deep, #7c3aed);
+}
+
+.filter-main-btn.has-active,
+.quick-filter-btn.active {
+  border-color: var(--accent-purple-deep, #7c3aed);
+  background-color: var(--avatar-mk-bg, #ede9fe);
+  color: var(--accent-purple-deep, #5b21b6);
+}
+
+.filter-count-pill {
+  background-color: var(--accent-purple-deep, #5b21b6);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.sort-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sort-select {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.filter-pill:hover {
-  border-color: var(--accent-purple-deep);
-  transform: translateY(-1px);
-}
-
-.filter-pill.active {
-  background-color: var(--accent-purple-deep);
-  color: #ffffff;
-  border-color: var(--accent-purple-deep);
-  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28);
+  outline: none;
 }
 
 .write-review-btn {
@@ -440,7 +952,7 @@ function loadMore() {
   border-radius: 999px;
   padding: 8px 18px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -624,6 +1136,7 @@ function loadMore() {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  text-decoration: none;
   background-color: var(--bg-surface);
   color: var(--text-primary);
   border: 1.5px solid var(--text-primary);
@@ -639,6 +1152,149 @@ function loadMore() {
   background-color: var(--text-primary);
   color: var(--bg-surface);
   transform: translateY(-2px);
+}
+
+.filter-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.35);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 999;
+}
+
+.filter-drawer {
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  background-color: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #111827);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.drawer-header {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle, #e5e7eb);
+}
+
+.drawer-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.drawer-back-btn,
+.drawer-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.drawer-list,
+.drawer-options {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle, #e5e7eb);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.drawer-row:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.drawer-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drawer-row-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.drawer-row-value {
+  font-size: 12px;
+  color: var(--text-muted, #6b7280);
+}
+
+.drawer-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.drawer-option-btn {
+  width: 100%;
+  padding: 16px 22px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle, #e5e7eb);
+  text-align: left;
+  font-size: 15px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.drawer-option-btn.selected {
+  font-weight: 700;
+  background-color: var(--avatar-mk-bg, #ede9fe);
+  color: var(--accent-purple-deep, #5b21b6);
+}
+
+.drawer-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-subtle, #e5e7eb);
+  display: flex;
+  gap: 10px;
+}
+
+.drawer-reset-btn {
+  padding: 14px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--text-primary);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.drawer-apply-btn {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 6px;
+  border: none;
+  background-color: #111827;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 @media (max-width: 960px) {
