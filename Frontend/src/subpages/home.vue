@@ -284,7 +284,7 @@
     </div>
   </section>
   <section>
-    <LinerSection :limit="3"/>
+    <ReviewsSection :limit="3"/>
   </section>
 </template>
 
@@ -292,7 +292,7 @@
 import "@/assets/main.css";
 import buttonBookLiner from "@/components/button_bookLiner.vue";
 import countdown from "@/components/countdown.vue";
-import LinerSection from "@/components/reviews.vue";
+import ReviewsSection from "@/components/reviews.vue";
 </script>
 
 <style scoped>

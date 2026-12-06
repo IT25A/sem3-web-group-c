@@ -1,7 +1,10 @@
 <template>
-  <section>
-    <LinerSection />
-  </section>
+  <main class="reviews-page">
+    <section>
+      <LinerSection />
+    </section>
+  </main>
+
 </template>
 
 <script setup lang="ts">
@@ -9,6 +12,7 @@ import '@/assets/main.css'
 import { ref, onMounted } from 'vue';
 import { fetchReviewsForUser, createReview, type Review } from '@/services/reviewApi';
 import { useAuthStore } from '@/stores/authStore';
+import LinerSection from "@/components/reviews.vue";
 
 const authStore = useAuthStore();
 const reviews = ref<Review[]>([]);
@@ -51,7 +55,7 @@ async function handleReviewSubmit() {
     }
   }
 }
-import LinerSection from "@/components/reviews.vue";
+
 </script>
 
 <style scoped>
