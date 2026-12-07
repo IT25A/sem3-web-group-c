@@ -1,39 +1,91 @@
 <template>
-  <div class="page-container">
-    <div class="services-header">
-      <h1>Unsere Services</h1>
-      <h2>Du feierst. Wir übernehmen das Warten</h2>
-    </div>
-    <div class="services-info">
-      <h2>Was bieten wir an?</h2>
-      <p>BYEBYELINE bietet einen Warteservice für Konzerte und Events an. Unsere Kunden können einen Jobber buchen, der für sie ansteht und ihnen so Zeit und Aufwand erspart. Dadurch können sie ihren Tag flexibler gestalten und müssen nicht selbst stundenlang in der Schlange stehen.</p>
-      <p>Wir kümmern uns um das Anstehen, damit unsere Kunden sich auf das Event freuen können.</p>
-    </div>
-    <div class="services-howdoes">
-      <h2>Wie funktioniert unser Service?</h2>
-      <div class="howdoes-card">
-        <h3>01 Event auswählen</h3>
-        <p>Wähle das gewünschte Konzert oder Event aus.</p>
+  <section class="services-section">
+    <div class="services-container">
+      <div class="services-header">
+        <h1>Unsere Services</h1>
+        <h2>Du feierst. Wir übernehmen das Warten</h2>
       </div>
-      <div class="howdoes-card">
-        <h3>02 Daten angeben und buchen</h3>
-        <p>Gib deine Kontaktdaten an und buche deinen Warteservice.</p>
+      <div class="services-info">
+        <h2>Was bieten wir an?</h2>
+        <p>BYEBYELINE bietet einen Warteservice für Konzerte und Events an. Unsere Kunden können einen Jobber buchen, der für sie ansteht und ihnen so Zeit und Aufwand erspart. Dadurch können sie ihren Tag flexibler gestalten und müssen nicht selbst stundenlang in der Schlange stehen.</p>
+        <p>Wir kümmern uns um das Anstehen, damit unsere Kunden sich auf das Event freuen können.</p>
       </div>
-      <div class="howdoes-card">
-        <h3>03 Zurücklehnen und genießen</h3>
-        <p>Unser Warteservice nimmt dir das Anstehen ab, damit du deine Zeit flexibel nutzen kannst.“</p>
+      <div class="services-howdoes">
+        <h2>Wie funktioniert unser Service?</h2>
+        <div class="howdoes-card">
+          <h3>01 Event auswählen</h3>
+          <p>Wähle das gewünschte Konzert oder Event aus.</p>
+        </div>
+        <div class="howdoes-card">
+          <h3>02 Daten angeben und buchen</h3>
+          <p>Gib deine Kontaktdaten an und buche deinen Warteservice.</p>
+        </div>
+        <div class="howdoes-card">
+          <h3>03 Zurücklehnen und genießen</h3>
+          <p>Unser Warteservice nimmt dir das Anstehen ab, damit du deine Zeit flexibel nutzen kannst.“</p>
+        </div>
+      </div>
+      <div class="book-service">
+        <h2>Bereit für dein nächstes Event?</h2>
+        <p>Spare Zeit und überlasse uns das Anstehen.</p>
+        <ButtonBookLiner>Jetzt Service buchen</ButtonBookLiner>
       </div>
     </div>
-    <div class="book-service">
-      <h2>Bereit für dein nächstes Event?</h2>
-      <p>Spare Zeit und überlasse uns das Anstehen.</p>
-      <ButtonBookLiner>Jetzt Service buchen</ButtonBookLiner>
-    </div>
-     
+  </section>
 
+  <section class="prices-section">
+    <div class="prices-container">
+      <div class="prices-header">
+        <span class="badge-prices">PREISE & PAKETE</span>
+        <h2 class="prices-title">Transparente Preise für dein Event</h2>
+        <p class="prices-subtitle">Wähle das passende Zeitpaket für dein Konzert oder Event. Klare Konditionen ohne versteckte Gebühren.</p>
+      </div>
+      <div class="prices-package">
+        <div class="package">
+          <h2 class="package-title">Quick Spot</h2>
+          <span class="duration">Bis zu 2 Stunden</span>
+          <p class="package-description">Für kürzere Wartezeiten und entspannten Einlass.</p>
+          <span class="price">19,90 € (inkl. MwSt.)</span>
+          <h3 class="benefits">Vorteile:</h3>
+          <ul class="benefits-list">
+            <li class="benefits-item">Verifizierter Jobber vor Ort</li>
+            <li class="benefits-item">Pünktliche Platzübergabe am Eingang</li>
+            <li class="benefits-item">Kostenlose Stornierung bis 48 Std. vorher</li>
+          </ul>
+          <ButtonBookLiner class="package-btn">Paket wählen</ButtonBookLiner>
+        </div>
+        <div class="package">
+          <h2 class="package-title">Fan-Pass</h2>
+          <span class="duration">Bis zu 5 Stunden</span>
+          <p class="package-description">Ideal für gefragte Konzerte und gute Stehplätze.</p>
+          <span class="price">39,90 € (inkl. MwSt.)</span>
+          <h3 class="benefits">Vorteile:</h3>
+          <ul class="benefits-list">
+            <li class="benefits-item">Alle Leistungen aus Quick Spot</li>
+            <li class="benefits-item">Regelmäßige Status-Updates vor Ort</li>
+            <li class="benefits-item">Priorisierte Jobber-Zuweisung</li>
+          </ul>
+          <ButtonBookLiner class="package-btn">Paket wählen</ButtonBookLiner>
+        </div>
+        <div class="package">
+          <h2 class="package-title">First-Row Pro</h2>
+          <span class="duration">Bis zu 9 Stunden</span>
+          <p class="package-description">Für große Arena-Konzerte und frühes Anstehen.</p>
+          <span class="price">69,90 € (inkl. MwSt.)</span>
+          <h3 class="benefits">Vorteile:</h3>
+          <ul class="benefits-list">
+            <li class="benefits-item">Alle Leistungen aus Fan-Pass</li>
+            <li class="benefits-item">Früher Start ab Einlassbereich-Öffnung</li>
+            <li class="benefits-item">Abstimmung des genauen Eingangs vorab</li>
+          </ul>
+          <ButtonBookLiner class="package-btn">Paket wählen</ButtonBookLiner>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  
-  </div>
+  <section class="options-section">
+  </section>
 </template>
 
 <script setup lang="ts">
@@ -44,12 +96,30 @@
 </script>
 
 <style scoped>
-.page-container {
+.services-section,
+.prices-section,
+.options-section {
   background-color: #ffffff;
   color: #000000;
-  min-height: 100vh;
-  padding: 4rem 1.5rem 6rem;
+  padding: 4rem 1.5rem;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.services-section {
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+.prices-section {
+  padding-top: 2rem;
+  padding-bottom: 6rem;
+}
+
+.services-container,
+.prices-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 4.5rem;
@@ -58,9 +128,10 @@
 .services-header,
 .services-info,
 .services-howdoes,
-.book-service {
+.book-service,
+.prices-header,
+.prices-package {
   width: 100%;
-  max-width: 1100px;
   margin: 0 auto;
 }
 
@@ -79,6 +150,7 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   padding: 0.45rem 1rem;
+  border: 2px solid #000000;
   border-radius: 999px;
   margin-bottom: 1.25rem;
 }
@@ -216,14 +288,158 @@
   transform: scale(1.03);
 }
 
+/* PRICES SECTION */
+.prices-container {
+  gap: 3rem;
+}
+
+.prices-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.badge-prices {
+  display: inline-block;
+  background-color: #e3ff54;
+  color: #000000;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.45rem 1rem;
+  border: 2px solid #000000;
+  border-radius: 999px;
+}
+
+.prices-title {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #000000;
+  margin: 0;
+}
+
+.prices-subtitle {
+  color: #333333;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 60ch;
+  margin: 0;
+}
+
+.prices-package {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.package {
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 6px 6px 0px #000000;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.package:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0px #5f36b0;
+}
+
+.package-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #000000;
+  margin: 0;
+}
+
+.duration {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: #f3eeff;
+  color: #5f36b0;
+  border: 1.5px solid #000000;
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.package-description {
+  color: #333333;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.price {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #000000;
+  background-color: #e3ff54;
+  border: 2px solid #000000;
+  border-radius: 12px;
+  padding: 0.65rem 1rem;
+  margin: 0.35rem 0;
+}
+
+.benefits {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #000000;
+  margin: 0.25rem 0 0;
+}
+
+.benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.benefits-item {
+  font-size: 0.95rem;
+  color: #222222;
+  line-height: 1.45;
+  padding-left: 1.4rem;
+  position: relative;
+}
+
+.benefits-item::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #5f36b0;
+  font-weight: 900;
+}
+
+.package-btn {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
 /* RESPONSIVE */
 @media (max-width: 860px) {
-  .services-howdoes {
+  .services-howdoes,
+  .prices-package {
     grid-template-columns: 1fr;
   }
 
   .services-info,
-  .book-service {
+  .book-service,
+  .package {
     padding: 2rem 1.5rem;
   }
 }
