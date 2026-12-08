@@ -29,15 +29,17 @@
       <p>Spare Zeit und überlasse uns das Anstehen.</p>
       <ButtonBookLiner>Jetzt Service buchen</ButtonBookLiner>
     </div>
-  </div>
+     
+
+
   
+  </div>
 </template>
 
 <script setup lang="ts">
   import ButtonBookLiner from '@/components/button_bookLiner.vue'
   import '@/assets/main.css'
   import { ref, onMounted } from 'vue'
-  
   // Reaktive Variablen oder Logik hier einfügen
 </script>
 
