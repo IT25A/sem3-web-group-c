@@ -150,7 +150,7 @@
             <p class="date">{{ event.dateLabel }}</p>
           </div>
           <div class="card-actions">
-            <button type="button" class="book-btn">Liner buchen</button>
+            <button type="button" class="book-btn">Buchen</button>
             <button
               type="button"
               class="secondary-btn"
@@ -237,7 +237,7 @@
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="book-btn">Liner buchen</button>
+          <button type="button" class="book-btn">Buchen</button>
           <button
             type="button"
             class="secondary-btn"
@@ -603,7 +603,7 @@ async function loadLiners(): Promise<void> {
   linersError.value = null;
 
   try {
-    const res = await fetch(`${API_BASE}/api/users`);
+    const res = await fetch(`${API_BASE}/api/users?role=liner`);
     if (!res.ok) {
       throw new Error(`Liner konnten nicht geladen werden (${res.status})`);
     }

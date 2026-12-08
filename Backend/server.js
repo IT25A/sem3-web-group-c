@@ -77,6 +77,8 @@ function requireBasicAuth(req, res, next) {
  */
 function registerUser(req, res) {
   const { name, email, password, city, bio, hourly_rate } = req.body;
+  //Optional role aus req.body erlauben (falls jemand 'liner' mitgibt, sonst 'customer')
+  const userRole = req.body.role === "liner" ? "liner" : "customer";
 
   if (!name || !email || !password || !city) {
     return res.status(400).json({
@@ -104,8 +106,8 @@ function registerUser(req, res) {
   const userBio = bio || "";
 
   const stmt = db.prepare(`
-    INSERT INTO users (name, email, password_hash, initials, avatar_theme, verified, city, bio, hourly_rate)
-    VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?)
+    INSERT INTO users (name, email, password_hash, initials, avatar_theme, verified, city, bio, hourly_rate, role)
+    VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?)
   `);
 
   const result = stmt.run(
@@ -117,6 +119,7 @@ function registerUser(req, res) {
     city.trim(),
     userBio,
     rate,
+    userRole,
   );
 
   const newUser = db
@@ -165,7 +168,7 @@ function loginUser(req, res) {
  * @returns {void}
  */
 function getAllUsers(req, res) {
-  const { city } = req.query;
+  const { city, role } = req.query;
 
   if (city) {
     const users = db
@@ -178,11 +181,21 @@ function getAllUsers(req, res) {
       .all(city);
     return res.status(200).json(users);
   }
-
+  if (role) {
+    const users = db
+      .prepare(
+        `
+        SELECT id, name, initials, avatar_theme, verified, city, rating, bio, jobs_count, hourly_rate, role
+        FROM users WHERE LOWER(role) = LOWER(?)
+      `,
+      )
+      .all(role);
+    return res.status(200).json(users);
+  }
   const users = db
     .prepare(
       `
-    SELECT id, name, initials, avatar_theme, verified, city, rating, bio, jobs_count, hourly_rate
+    SELECT id, name, initials, avatar_theme, verified, city, rating, bio, jobs_count, hourly_rate, role
     FROM users
   `,
     )

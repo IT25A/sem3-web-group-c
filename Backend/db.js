@@ -34,7 +34,8 @@ function initDatabase() {
       rating REAL NOT NULL DEFAULT 5.0,
       bio TEXT NOT NULL DEFAULT '',
       jobs_count INTEGER NOT NULL DEFAULT 0,
-      hourly_rate REAL NOT NULL DEFAULT 15.00
+      hourly_rate REAL NOT NULL DEFAULT 15.00,
+      role TEXT NOT NULL DEFAULT 'customer'
     )
   `);
 
@@ -101,9 +102,9 @@ function seedInitialData() {
     const insertUser = db.prepare(`
       INSERT INTO users (
         name, email, password_hash, initials, avatar_theme,
-        verified, city, rating, bio, jobs_count, hourly_rate
+        verified, city, rating, bio, jobs_count, hourly_rate,role
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?)
     `);
 
     // Die drei Liner aus der SQL-Vorlage (mit Dummy-Logins zum Testen)
@@ -119,6 +120,7 @@ function seedInitialData() {
       "Ruhig, organisiert und mit Powerbank, Decke und guter Laune für lange Warteschlangen gerüstet.",
       76,
       19.0,
+      "liner",
     );
 
     insertUser.run(
@@ -133,6 +135,7 @@ function seedInitialData() {
       "Konzertfan, immer pünktlich. Hält dich per Live-Update auf dem Laufenden.",
       28,
       18.0,
+      "liner",
     );
 
     insertUser.run(
@@ -147,6 +150,7 @@ function seedInitialData() {
       "Festival-erfahren und zuverlässig. Kennt die großen Venues im Norden wie seine Westentasche.",
       94,
       17.0,
+      "liner",
     );
 
     // Zwei Beispiel-Aufträge, damit GET /api/bookings direkt Daten liefert
