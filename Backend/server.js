@@ -549,10 +549,8 @@ function createReview(req, res) {
   res.status(201).json(createdReview);
 }
 // ============================================================================
-// 4. EVENTS (4 Endpoints: Filter + Pagination, Detail, Create, Delete)
+// 4. EVENTS Filter, Pagination, Data Fetching
 // ============================================================================
-
-const EVENT_THEMES = ["green", "purple", "peach"];
 
 /**
  * Formatiert ein ISO-Datum (YYYY-MM-DD) in ein kurzes deutsches Format (z. B. "12. Dez.").
@@ -665,69 +663,6 @@ function getEventById(req, res) {
   });
 }
 
-/**
- * Erstellt ein neues Event in der Datenbank (Basic-Auth geschützt).
- *
- * @param {import('express').Request} req - Enthält artist, venue, city, genre, event_date, theme.
- * @param {import('express').Response} res - Sendet das neu angelegte Event mit Status 201.
- * @returns {void}
- */
-function createEvent(req, res) {
-  const { artist, venue, city, genre, event_date, theme } = req.body;
-
-  if (!artist || !venue || !city || !genre || !event_date) {
-    return res.status(400).json({
-      error: "Artist, Venue, Stadt, Genre und Datum sind Pflichtfelder.",
-    });
-  }
-
-  const selectedTheme = EVENT_THEMES.includes(theme)
-    ? theme
-    : EVENT_THEMES[Math.floor(Math.random() * EVENT_THEMES.length)];
-
-  const stmt = db.prepare(`
-    INSERT INTO events (artist, venue, city, genre, event_date, theme)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `);
-
-  const result = stmt.run(
-    artist.trim(),
-    venue.trim().toUpperCase(),
-    city.trim(),
-    genre.trim(),
-    event_date,
-    selectedTheme,
-  );
-
-  const created = db
-    .prepare("SELECT * FROM events WHERE id = ?")
-    .get(Number(result.lastInsertRowid));
-  res.status(201).json({
-    ...created,
-    dateLabel: formatEventDate(created.event_date),
-  });
-}
-
-/**
- * Löscht ein Event anhand seiner ID (Basic-Auth geschützt).
- *
- * @param {import('express').Request} req - Enthält :id als URL-Parameter.
- * @param {import('express').Response} res - Bestätigungsmeldung oder 404.
- * @returns {void}
- */
-function deleteEvent(req, res) {
-  const existing = db
-    .prepare("SELECT id FROM events WHERE id = ?")
-    .get(req.params.id);
-
-  if (!existing) {
-    return res.status(404).json({ error: "Event nicht gefunden." });
-  }
-
-  db.prepare("DELETE FROM events WHERE id = ?").run(req.params.id);
-  res.status(200).json({ message: "Event erfolgreich gelöscht." });
-}
-
 // ============================================================================
 // ROUTEN-REGISTRIERUNG
 // ============================================================================
@@ -748,8 +683,6 @@ app.post("/api/reviews", requireBasicAuth, createReview);
 
 app.get("/api/events", getAllEvents);
 app.get("/api/events/:id", getEventById);
-app.post("/api/events", requireBasicAuth, createEvent);
-app.delete("/api/events/:id", requireBasicAuth, deleteEvent);
 
 app.listen(PORT, () => {
   console.log(`ByeByeLine Backend läuft auf http://localhost:${PORT}`);
