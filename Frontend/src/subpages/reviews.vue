@@ -1,12 +1,10 @@
 <template>
-  <div class="page-container">
-    <!-- Hier kommt der Inhalt der Seite hin -->
-    <h1>Reviews</h1>
-    <p>Was andere über uns denken.
-      <br>
-      P.S. negatives Feedback wird entfernt...
-    </p>
-  </div>
+  <main class="reviews-page">
+    <section>
+      <LinerSection />
+    </section>
+  </main>
+
 </template>
 
 <script setup lang="ts">
@@ -14,6 +12,7 @@ import '@/assets/main.css'
 import { ref, onMounted } from 'vue';
 import { fetchReviewsForUser, createReview, type Review } from '@/services/reviewApi';
 import { useAuthStore } from '@/stores/authStore';
+import LinerSection from "@/components/reviews.vue";
 
 const authStore = useAuthStore();
 const reviews = ref<Review[]>([]);
@@ -56,6 +55,7 @@ async function handleReviewSubmit() {
     }
   }
 }
+
 </script>
 
 <style scoped>

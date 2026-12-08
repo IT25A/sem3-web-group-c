@@ -56,7 +56,7 @@
             <div class="step-number">1</div>
             <div class="step-text">
               <h3>Event wählen</h3>
-              <p>Aus dem Live Event Feed.</p>
+              <p>Aus Ticketmaster.</p>
             </div>
           </div>
           <div class="step">
@@ -99,152 +99,46 @@
         <div class="header-right">
           <div class="feed-badge">
             <span class="green-dot"></span>
-            Live Event Feed
+            Ticketmaster Event Feed
           </div>
         </div>
       </div>
 
-      <!-- 3 Filter (GET /api/events?search=...&city=...&genre=...) -->
-      <form class="feed-filters" @submit.prevent="applyFilters">
-        <input
-          v-model="search"
-          type="text"
-          placeholder="Artist oder Venue suchen..."
-          class="filter-input"
-        />
-        <input
-          v-model="city"
-          type="text"
-          placeholder="Stadt (z. B. Berlin)"
-          class="filter-input"
-        />
-        <input
-          v-model="genre"
-          type="text"
-          placeholder="Genre (z. B. Pop)"
-          class="filter-input"
-        />
-        <button type="submit" class="book-btn">Filtern</button>
-        <button type="button" class="secondary-btn" @click="resetFilters">
-          Zurücksetzen
-        </button>
-      </form>
-
-      <p v-if="errorMessage" class="feed-error">{{ errorMessage }}</p>
-      <p v-else-if="loading" class="feed-loading">Lade Events...</p>
-      <p v-else-if="events.length === 0" class="feed-empty">
-        Keine passenden Events gefunden.
-      </p>
-
-      <div v-else class="cards-container">
-        <div
-          v-for="(event, index) in events"
-          :key="event.id"
-          class="event-card"
-          :class="`bg-${event.theme}`"
-        >
-          <div class="provider-badge">{{ event.genre }}</div>
+      <div class="cards-container">
+        <!-- Karte 1 -->
+        <div class="event-card bg-green">
+          <div class="provider-badge">TICKETMASTER</div>
           <div class="card-content">
-            <p class="venue">{{ event.venue }} · {{ event.city }}</p>
-            <h3 class="artist">{{ event.artist }}</h3>
-            <p class="date">{{ event.dateLabel }}</p>
+            <p class="venue">ARENA BERLIN</p>
+            <h3 class="artist">Beispiel-Band</h3>
+            <p class="date">19. Nov.</p>
           </div>
-          <div class="card-actions">
-            <button type="button" class="book-btn">Liner buchen</button>
-            <button
-              type="button"
-              class="secondary-btn"
-              @click="openEventDetail(event.id)"
-            >
-              Details
-            </button>
-          </div>
-          <div class="watermark">
-            {{ String((page - 1) * limit + index + 1).padStart(2, "0") }}
-          </div>
-        </div>
-      </div>
-
-      <!-- Pagination -->
-      <div class="feed-pagination">
-        <button
-          type="button"
-          class="secondary-btn"
-          :disabled="page <= 1"
-          @click="changePage(-1)"
-        >
-          Zurück
-        </button>
-        <span class="page-info">Seite {{ page }} von {{ totalPages }}</span>
-        <button
-          type="button"
-          class="secondary-btn"
-          :disabled="page >= totalPages"
-          @click="changePage(1)"
-        >
-          Weiter
-        </button>
-      </div>
-    </div>
-
-    <!-- Popup-Fenster für Event-Details (GET /api/events/:id) -->
-    <div
-      v-if="selectedEvent"
-      class="modal-backdrop"
-      @click.self="selectedEvent = null"
-    >
-      <div class="modal-card" role="dialog" aria-modal="true">
-        <div class="modal-top">
-          <span class="provider-badge modal-badge">{{
-            selectedEvent.genre
-          }}</span>
-          <button
-            type="button"
-            class="modal-close-icon"
-            aria-label="Popup schließen"
-            @click="selectedEvent = null"
-          >
-            ×
-          </button>
+          <button class="book-btn">Liner buchen</button>
+          <div class="watermark">01</div>
         </div>
 
-        <h3 class="modal-title">{{ selectedEvent.artist }}</h3>
-        <p class="modal-venue">
-          {{ selectedEvent.venue }} · {{ selectedEvent.city }}
-        </p>
-
-        <div class="modal-info-list">
-          <div class="modal-info-row">
-            <span class="modal-label">Datum</span>
-            <strong
-              >{{ selectedEvent.dateLabel }} ({{
-                selectedEvent.event_date
-              }})</strong
-            >
+        <!-- Karte 2 -->
+        <div class="event-card bg-purple">
+          <div class="provider-badge">TICKETMASTER</div>
+          <div class="card-content">
+            <p class="venue">HALLE HAMBURG</p>
+            <h3 class="artist">DJ Beispiel</h3>
+            <p class="date">28. Nov.</p>
           </div>
-          <div class="modal-info-row">
-            <span class="modal-label">Location</span>
-            <strong>{{ selectedEvent.venue }}</strong>
-          </div>
-          <div class="modal-info-row">
-            <span class="modal-label">Stadt</span>
-            <strong>{{ selectedEvent.city }}</strong>
-          </div>
-          <div class="modal-info-row">
-            <span class="modal-label">Genre</span>
-            <strong>{{ selectedEvent.genre }}</strong>
-          </div>
+          <button class="book-btn">Liner buchen</button>
+          <div class="watermark">02</div>
         </div>
 
-        <div class="modal-actions">
-          <button type="button" class="book-btn">Liner buchen</button>
-          <button
-            type="button"
-            class="secondary-btn"
-            @click="selectedEvent = null"
-          >
-            Schließen
-          </button>
+        <!-- Karte 3 -->
+        <div class="event-card bg-peach">
+          <div class="provider-badge">TICKETMASTER</div>
+          <div class="card-content">
+            <p class="venue">OLYMPIASTADION BERLIN</p>
+            <h3 class="artist">Sängerin Beispiel</h3>
+            <p class="date">06. Dez.</p>
+          </div>
+          <button class="book-btn">Liner buchen</button>
+          <div class="watermark">03</div>
         </div>
       </div>
     </div>
@@ -389,242 +283,18 @@
       </div>
     </div>
   </section>
-
-  <!-- 5. GEPRÜFT & BEWERTET / LINER SECTION -->
-  <section class="verified-liners-section">
-    <div class="liners-container">
-      <div class="liners-header">
-        <p class="liners-subtitle">GEPRÜFT &amp; BEWERTET</p>
-        <h2 class="liners-headline">Dein Platz ist in guten Händen.</h2>
-      </div>
-
-      <p v-if="linersError" class="feed-error">{{ linersError }}</p>
-      <p v-else-if="linersLoading">Lade Liner...</p>
-
-      <div v-else class="liners-grid">
-        <article v-for="liner in liners" :key="liner.id" class="liner-card">
-          <div class="liner-card-top">
-            <div class="liner-avatar" :class="`avatar-${liner.avatar_theme}`">
-              {{ liner.initials }}
-            </div>
-            <span v-if="liner.verified" class="verified-badge">
-              ✓ Verifiziert
-            </span>
-          </div>
-
-          <div class="liner-identity">
-            <h3 class="liner-name">{{ liner.name }}</h3>
-            <div class="liner-meta">
-              <span class="liner-city">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
-                  ></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                {{ liner.city }}
-              </span>
-              <span class="liner-rating">
-                <span class="star" aria-hidden="true">★</span>
-                <strong>{{ Number(liner.rating).toFixed(1) }}</strong>
-              </span>
-            </div>
-          </div>
-
-          <p class="liner-bio">{{ liner.bio }}</p>
-
-          <div class="liner-card-footer">
-            <span class="liner-jobs">{{ liner.jobs_count }} Jobs</span>
-            <span class="liner-rate"
-              >{{
-                Number(liner.hourly_rate).toFixed(2).replace(".", ",")
-              }}
-              €/Std.</span
-            >
-          </div>
-        </article>
-      </div>
-    </div>
+  <section>
+    <ReviewsSection :limit="3" compact reviews-route="/subpages/reviews" />
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
 import "@/assets/main.css";
 import buttonBookLiner from "@/components/button_bookLiner.vue";
 import countdown from "@/components/countdown.vue";
-
-interface ConcertEvent {
-  id: number;
-  artist: string;
-  venue: string;
-  city: string;
-  genre: string;
-  event_date: string;
-  dateLabel: string;
-  theme: "green" | "purple" | "peach";
-}
-
-interface LinerUser {
-  id: number;
-  name: string;
-  initials: string;
-  avatar_theme: "as" | "mk" | "jr" | string;
-  verified: number;
-  city: string;
-  rating: number;
-  bio: string;
-  jobs_count: number;
-  hourly_rate: number;
-}
-
-const API_BASE = "http://localhost:3000";
-
-const events = ref<ConcertEvent[]>([]);
-const loading = ref(false);
-const errorMessage = ref<string | null>(null);
-const selectedEvent = ref<ConcertEvent | null>(null);
-
-const page = ref(1);
-const limit = ref(3);
-const totalPages = ref(1);
-
-// 3 Filter für GET /api/events
-const search = ref("");
-const city = ref("");
-const genre = ref("");
-
-const liners = ref<LinerUser[]>([]);
-const linersLoading = ref(false);
-const linersError = ref<string | null>(null);
-
-/**
- * Lädt Events mit Pagination und 3 Filtern über GET /api/events.
- *
- * @returns {Promise<void>}
- */
-async function loadEvents(): Promise<void> {
-  loading.value = true;
-  errorMessage.value = null;
-
-  try {
-    const url = new URL(`${API_BASE}/api/events`);
-    url.searchParams.set("page", String(page.value));
-    url.searchParams.set("limit", String(limit.value));
-
-    if (search.value.trim())
-      url.searchParams.set("search", search.value.trim());
-    if (city.value.trim()) url.searchParams.set("city", city.value.trim());
-    if (genre.value.trim()) url.searchParams.set("genre", genre.value.trim());
-
-    const res = await fetch(url.toString());
-    if (!res.ok) {
-      throw new Error(`Events konnten nicht geladen werden (${res.status})`);
-    }
-
-    const payload = await res.json();
-    events.value = payload.data ?? [];
-    totalPages.value = payload.pagination?.totalPages ?? 1;
-  } catch (err) {
-    errorMessage.value =
-      err instanceof Error ? err.message : "Unbekannter Fehler beim Laden.";
-  } finally {
-    loading.value = false;
-  }
-}
-
-/**
- * Ruft die Details eines Events über GET /api/events/:id ab und öffnet das Popup.
- *
- * @param {number} id - ID des Events.
- * @returns {Promise<void>}
- */
-async function openEventDetail(id: number): Promise<void> {
-  errorMessage.value = null;
-  const res = await fetch(`${API_BASE}/api/events/${id}`);
-  if (res.ok) {
-    selectedEvent.value = await res.json();
-  }
-}
-
-/**
- * Wendet die Filter ab Seite 1 an.
- *
- * @returns {Promise<void>}
- */
-async function applyFilters(): Promise<void> {
-  page.value = 1;
-  await loadEvents();
-}
-
-/**
- * Setzt alle Filter zurück und lädt Seite 1.
- *
- * @returns {Promise<void>}
- */
-async function resetFilters(): Promise<void> {
-  search.value = "";
-  city.value = "";
-  genre.value = "";
-  page.value = 1;
-  await loadEvents();
-}
-
-/**
- * Blättert eine Seite vor oder zurück.
- *
- * @param {number} step - Schrittweite (-1 oder +1).
- * @returns {Promise<void>}
- */
-async function changePage(step: number): Promise<void> {
-  const nextPage = page.value + step;
-  if (nextPage < 1 || nextPage > totalPages.value) return;
-  page.value = nextPage;
-  await loadEvents();
-}
-
-/**
- * Lädt alle Liner aus dem Backend über GET /api/users.
- *
- * @returns {Promise<void>}
- */
-async function loadLiners(): Promise<void> {
-  linersLoading.value = true;
-  linersError.value = null;
-
-  try {
-    const res = await fetch(`${API_BASE}/api/users`);
-    if (!res.ok) {
-      throw new Error(`Liner konnten nicht geladen werden (${res.status})`);
-    }
-
-    const payload = await res.json();
-    liners.value = Array.isArray(payload) ? payload : (payload.data ?? []);
-  } catch (err) {
-    linersError.value =
-      err instanceof Error
-        ? err.message
-        : "Unbekannter Fehler beim Laden der Liner.";
-  } finally {
-    linersLoading.value = false;
-  }
-}
-
-onMounted(() => {
-  loadEvents();
-  loadLiners();
-});
+import ReviewsSection from "@/components/reviews.vue";
 </script>
+
 <style scoped>
 /* --- HERO SECTION & GRUND-LAYOUT --- */
 .hero-section {
@@ -866,7 +536,7 @@ span {
   flex-direction: column;
   width: 100%;
   max-width: 1200px;
-  gap: 32px;
+  gap: 40px;
 }
 
 .feed-header {
@@ -921,23 +591,6 @@ span {
   display: inline-block;
 }
 
-.feed-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-}
-
-.filter-input {
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  font-size: 14px;
-  min-width: 180px;
-}
-
 .cards-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -977,7 +630,7 @@ span {
   border-radius: 20px;
   align-self: flex-start;
   letter-spacing: 0.5px;
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 .card-content {
@@ -986,7 +639,7 @@ span {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 .venue {
@@ -1013,144 +666,23 @@ span {
   margin: 0;
 }
 
-.card-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: auto;
-  z-index: 2;
-}
-
 .book-btn {
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   border: none;
   border-radius: 12px;
-  padding: 12px 20px;
-  font-size: 14px;
+  padding: 14px 24px;
+  font-size: 15px;
   font-weight: 600;
+  align-self: flex-start;
   cursor: pointer;
+  margin-top: auto;
+  z-index: 2;
   transition: opacity 0.2s ease;
 }
 
 .book-btn:hover {
   opacity: 0.85;
-}
-
-.secondary-btn {
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 12px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.secondary-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.feed-pagination {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.feed-error {
-  color: #b91c1c;
-  font-weight: 600;
-}
-
-/* --- POPUP-FENSTER (EVENT DETAILS MODAL) --- */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(17, 17, 17, 0.55);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  z-index: 1000;
-}
-
-.modal-card {
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 24px;
-  padding: 28px;
-  width: 100%;
-  max-width: 480px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.modal-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.modal-badge {
-  margin-bottom: 0;
-  background-color: var(--bg-card-muted);
-}
-
-.modal-close-icon {
-  background: transparent;
-  border: none;
-  font-size: 26px;
-  line-height: 1;
-  color: var(--text-secondary);
-  cursor: pointer;
-  padding: 4px 8px;
-}
-
-.modal-title {
-  font-size: 28px;
-  margin: 0;
-  font-family: "Playfair Display", serif;
-}
-
-.modal-venue {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-}
-
-.modal-info-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 16px;
-  border-radius: 16px;
-  background-color: var(--bg-card-muted);
-}
-
-.modal-info-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-}
-
-.modal-label {
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 8px;
 }
 
 .watermark {
@@ -1324,191 +856,6 @@ span {
   letter-spacing: 0.8px;
 }
 
-/* --- GEPRÜFT & BEWERTET / LINER SECTION --- */
-.verified-liners-section {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  padding: 64px 20px;
-}
-
-.liners-container {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1200px;
-  gap: 40px;
-}
-
-.liners-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
-}
-
-.liners-subtitle {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--accent-purple-deep);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  margin: 0;
-}
-
-.liners-headline {
-  font-size: 44px;
-  font-weight: 800;
-  color: var(--text-primary);
-  margin: 0;
-  line-height: 1.1;
-}
-
-.liners-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  width: 100%;
-}
-
-.liner-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 24px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  text-align: left;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
-}
-
-.liner-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.liner-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--avatar-ink);
-  flex-shrink: 0;
-}
-
-.avatar-as {
-  background-color: var(--avatar-as-bg);
-}
-
-.avatar-mk {
-  background-color: var(--avatar-mk-bg);
-}
-
-.avatar-jr {
-  background-color: var(--avatar-jr-bg);
-}
-
-.verified-badge {
-  background-color: var(--badge-verified-bg);
-  color: var(--badge-verified-text);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.liner-identity {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.liner-name {
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.liner-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-.liner-city {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.liner-rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--text-primary);
-}
-
-.star {
-  color: var(--badge-star);
-}
-
-.liner-bio {
-  font-size: 14px;
-  color: var(--text-secondary);
-  line-height: 1.55;
-  margin: 0;
-  flex: 1;
-}
-
-.liner-card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.liner-jobs {
-  font-size: 13px;
-  color: var(--text-muted);
-  font-weight: 600;
-}
-
-.liner-rate {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--text-primary);
-}
-.review-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.review-item:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.review-comment {
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-primary);
-}
 /* --- RESPONSIVE DESIGN (HANDY & TABLET) --- */
 @media (max-width: 1000px) {
   .cards-container {
@@ -1525,14 +872,6 @@ span {
   .services-left {
     flex: none;
     max-width: 100%;
-  }
-
-  .liners-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .liners-headline {
-    font-size: 34px;
   }
 }
 
