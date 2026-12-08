@@ -64,8 +64,8 @@ a,
   --text-navbar-hover: #0c0c0c;
 
   --border-subtle: #e7e7e2;
-  --btn-primary-bg: #0b0d14;
-  --btn-primary-text: #ffffff;
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #0b0d14;
 
   --accent-purple: #8c52ff;
   --accent-purple-deep: #5b42d5;
@@ -116,6 +116,8 @@ a,
   --card-purple: #2c2642;
   --card-peach: #3d281e;
 
+  --icon-lime: #adc95f;
+
   --badge-verified-bg: #2c381d;
   --badge-verified-text: #c8eb88;
   --badge-star: #f2b705;
@@ -131,7 +133,9 @@ a,
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color: #ffffff;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* App-Container nimmt die volle Mindesthöhe ein */
@@ -147,48 +151,6 @@ body {
   flex-direction: column;
   min-height: 100vh;
   width: 100%;
-}
-
-/* Horizontale Navigationbar */
-.navbar {
-  width: 100%;
-  background-color: rgb(206, 206, 206);
-  padding: 10px 24px;
-  display: flex;
-  align-items: center;
-}
-
-/* Menüeinträge horizontal nebeneinander anordnen */
-.navbar ul {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.navbar li {
-  margin: 0;
-  padding: 0;
-}
-
-.navbar li a {
-  display: block;
-  padding: 10px 14px;
-  color: #080808;
-  text-decoration: none;
-  font-weight: 500;
-  border-radius: 6px;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.navbar li a:hover {
-  background-color: rgb(179, 179, 179);
-  color: #0c0c0c;
 }
 
 /* Inhaltsbereich füllt den verbleibenden vertikalen Raum */

@@ -6,7 +6,9 @@
     </div>
     <div class="services-info">
       <h2>Was bieten wir an?</h2>
-      <p>BYEBYELINE bietet einen Warteservice für Konzerte und Events an. Unsere Kunden können einen Jobber buchen, der für sie ansteht und ihnen so Zeit und Aufwand erspart. Dadurch können sie ihren Tag flexibler gestalten und müssen nicht selbst stundenlang in der Schlange stehen.</p>
+      <p>BYEBYELINE bietet einen Warteservice für Konzerte und Events an. Unsere Kunden können einen Jobber buchen, der
+        für sie ansteht und ihnen so Zeit und Aufwand erspart. Dadurch können sie ihren Tag flexibler gestalten und
+        müssen nicht selbst stundenlang in der Schlange stehen.</p>
       <p>Wir kümmern uns um das Anstehen, damit unsere Kunden sich auf das Event freuen können.</p>
     </div>
     <div class="services-howdoes">
@@ -29,24 +31,24 @@
       <p>Spare Zeit und überlasse uns das Anstehen.</p>
       <ButtonBookLiner>Jetzt Service buchen</ButtonBookLiner>
     </div>
-     
 
 
-  
+
+
   </div>
 </template>
 
 <script setup lang="ts">
-  import ButtonBookLiner from '@/components/button_bookLiner.vue'
-  import '@/assets/main.css'
-  import { ref, onMounted } from 'vue'
-  // Reaktive Variablen oder Logik hier einfügen
+import ButtonBookLiner from '@/components/ButtonBookLiner.vue'
+import '@/assets/main.css'
+import { ref, onMounted } from 'vue'
+// Reaktive Variablen oder Logik hier einfügen
 </script>
 
 <style scoped>
 .page-container {
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   min-height: 100vh;
   padding: 4rem 1.5rem 6rem;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -72,8 +74,8 @@
 
 .services-header h1 {
   display: inline-block;
-  background-color: #e3ff54;
-  color: #000000;
+  background-color: var(--icon-lime);
+  color: var(--text-primary);
   font-size: 0.85rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -87,19 +89,19 @@
   font-size: clamp(2.1rem, 5vw, 3.5rem);
   font-weight: 800;
   line-height: 1.1;
-  color: #000000;
+  color: var(--text-primary);
   margin: 0 auto;
   max-width: 18ch;
 }
 
 /* INFO SECTION */
 .services-info {
-  background-color: #ffffff;
-  border: 2px solid #000000;
-  border-left: 6px solid #5f36b0;
+  background-color: var(--bg-page);
+  border: 2px solid var(--shadow-brutal);
+  border-left: 6px solid var(--accent-purple-deep);
   border-radius: 20px;
   padding: 2.5rem;
-  box-shadow: 6px 6px 0px #000000;
+  box-shadow: 6px 6px 0px var(--shadow-brutal);
 }
 
 .services-info h2 {
@@ -107,11 +109,11 @@
   font-weight: 800;
   margin-top: 0;
   margin-bottom: 1rem;
-  color: #000000;
+  color: var(--text-primary);
 }
 
 .services-info p {
-  color: #222222;
+  color: var(--text-primary);
   font-size: 1.05rem;
   line-height: 1.65;
   max-width: 75ch;
@@ -121,7 +123,7 @@
 
 .services-info p:last-child {
   margin-bottom: 0;
-  color: #5f36b0;
+  color: var(--accent-purple-deep);
   font-weight: 700;
 }
 
@@ -132,21 +134,21 @@
   gap: 1.5rem;
 }
 
-.services-howdoes > h2 {
+.services-howdoes>h2 {
   grid-column: 1 / -1;
   font-size: 2rem;
   font-weight: 800;
   margin: 0 0 0.5rem;
   text-align: center;
-  color: #000000;
+  color: var(--text-primary);
 }
 
 .howdoes-card {
-  background-color: #ffffff;
-  border: 2px solid #000000;
+  background-color: var(--bg-page);
+  border: 2px solid var(--shadow-brutal);
   border-radius: 20px;
   padding: 2rem;
-  box-shadow: 5px 5px 0px #5f36b0;
+  box-shadow: 5px 5px 0px var(--accent-purple-deep);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   flex-direction: column;
@@ -155,19 +157,19 @@
 
 .howdoes-card:hover {
   transform: translateY(-4px);
-  box-shadow: 7px 7px 0px #e3ff54;
+  box-shadow: 7px 7px 0px var(--icon-lime);
 }
 
 .howdoes-card h3 {
   font-size: 1.2rem;
   font-weight: 800;
   line-height: 1.3;
-  color: #000000;
+  color: var(--text-primary);
   margin: 0;
 }
 
 .howdoes-card p {
-  color: #333333;
+  color: var(--text-secondary);
   font-size: 0.98rem;
   line-height: 1.6;
   margin: 0;
@@ -175,13 +177,13 @@
 
 /* ENDE */
 .book-service {
-  background-color: #5f36b0;
-  color: #ffffff;
-  border: 2px solid #000000;
+  background-color: var(--accent-purple-deep);
+  color: var(--bg-page);
+  border: 2px solid var(--shadow-brutal);
   border-radius: 24px;
   padding: 3.25rem 2rem;
   text-align: center;
-  box-shadow: 8px 8px 0px #000000;
+  box-shadow: 8px 8px 0px var(--shadow-brutal);
 }
 
 .book-service h2 {
@@ -189,11 +191,11 @@
   font-weight: 800;
   margin-top: 0;
   margin-bottom: 0.75rem;
-  color: #ffffff;
+  color: var(--bg-page);
 }
 
 .book-service p {
-  color: #ffffff;
+  color: var(--bg-page);
   font-size: 1.1rem;
   margin-top: 0;
   margin-bottom: 2rem;
@@ -201,12 +203,12 @@
 
 .book-service :deep(button),
 .book-service :deep(a) {
-  background-color: #e3ff54;
-  color: #000000;
+  background-color: var(--icon-lime);
+  color: var(--text-primary);
   font-weight: 800;
   padding: 0.95rem 2rem;
   border-radius: 12px;
-  border: 2px solid #000000;
+  border: 2px solid var(--shadow-brutal);
   cursor: pointer;
   transition: transform 0.2s ease;
 }

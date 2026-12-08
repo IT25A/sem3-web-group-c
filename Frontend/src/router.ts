@@ -6,6 +6,7 @@ import Reviews from "./subpages/reviews.vue";
 import Contact from "./subpages/contact.vue";
 import Jobs from "./subpages/jobs.vue";
 import FAQ from "./subpages/faq.vue";
+import Login from "./subpages/login.vue";
 
 const routes = [
   {
@@ -46,6 +47,11 @@ const routes = [
     path: "/subpages/faq",
     name: "faq",
     component: FAQ,
+  },
+  {
+    path: "/subpages/login",
+    name: "login",
+    component: Login,
   },
 ];
 

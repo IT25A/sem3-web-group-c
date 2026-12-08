@@ -1,26 +1,34 @@
 <template>
-  <button class="liner-btn">
+  <button class="liner-btn" @click="LinerClick">
     <slot />
   </button>
 </template>
 
 <script setup lang="ts">
 import "@/assets/main.css";
+import { useRouter } from 'vue-router';
 
+const router = useRouter()
+const LinerClick = () => {
+  router.push({
+    path: "/subpages/jobs"
+  })
+}
 // Reaktive Variablen oder Logik hier einfügen
 </script>
 
 <style scoped>
 .liner-btn {
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   font-weight: 700;
   font-family: sans-serif;
   padding: 12px 24px;
-  border: 2px solid #000000;
-  border-radius: 9999px; /* Macht die Form pillenartig */
+  border: 2px solid var(--shadow-brutal);
+  border-radius: 9999px;
+  /* Macht die Form pillenartig */
 
-  box-shadow: 4px 4px 0px #000000;
+  box-shadow: 4px 4px 0px var(--shadow-brutal);
 
   cursor: pointer;
   transition:
@@ -30,7 +38,7 @@ import "@/assets/main.css";
 
 /* Klick-Effekt: Der Button drückt sich nach unten */
 .liner-btn:active {
-  box-shadow: 0px 0px 0px #000000;
+  box-shadow: 0px 0px 0px var(--shadow-brutal);
   transform: translate(4px, 4px);
 }
 </style>

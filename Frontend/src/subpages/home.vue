@@ -79,11 +79,7 @@
       </div>
 
       <div class="how-it-works-image">
-        <img
-          src="@/assets/concert.png"
-          alt="Ein belebtes Konzert"
-          class="concert-image"
-        />
+        <img src="@/assets/concert.png" alt="Ein belebtes Konzert" class="concert-image" />
       </div>
     </div>
   </section>
@@ -106,24 +102,9 @@
 
       <!-- 3 Filter (GET /api/events?search=...&city=...&genre=...) -->
       <form class="feed-filters" @submit.prevent="applyFilters">
-        <input
-          v-model="search"
-          type="text"
-          placeholder="Artist oder Venue suchen..."
-          class="filter-input"
-        />
-        <input
-          v-model="city"
-          type="text"
-          placeholder="Stadt (z. B. Berlin)"
-          class="filter-input"
-        />
-        <input
-          v-model="genre"
-          type="text"
-          placeholder="Genre (z. B. Pop)"
-          class="filter-input"
-        />
+        <input v-model="search" type="text" placeholder="Artist oder Venue suchen..." class="filter-input" />
+        <input v-model="city" type="text" placeholder="Stadt (z. B. Berlin)" class="filter-input" />
+        <input v-model="genre" type="text" placeholder="Genre (z. B. Pop)" class="filter-input" />
         <button type="submit" class="book-btn">Filtern</button>
         <button type="button" class="secondary-btn" @click="resetFilters">
           Zurücksetzen
@@ -137,12 +118,7 @@
       </p>
 
       <div v-else class="cards-container">
-        <div
-          v-for="(event, index) in events"
-          :key="event.id"
-          class="event-card"
-          :class="`bg-${event.theme}`"
-        >
+        <div v-for="(event, index) in events" :key="event.id" class="event-card" :class="`bg-${event.theme}`">
           <div class="provider-badge">{{ event.genre }}</div>
           <div class="card-content">
             <p class="venue">{{ event.venue }} · {{ event.city }}</p>
@@ -151,11 +127,7 @@
           </div>
           <div class="card-actions">
             <button type="button" class="book-btn">Buchen</button>
-            <button
-              type="button"
-              class="secondary-btn"
-              @click="openEventDetail(event.id)"
-            >
+            <button type="button" class="secondary-btn" @click="openEventDetail(event.id)">
               Details
             </button>
           </div>
@@ -167,43 +139,24 @@
 
       <!-- Pagination -->
       <div class="feed-pagination">
-        <button
-          type="button"
-          class="secondary-btn"
-          :disabled="page <= 1"
-          @click="changePage(-1)"
-        >
+        <button type="button" class="secondary-btn" :disabled="page <= 1" @click="changePage(-1)">
           Zurück
         </button>
         <span class="page-info">Seite {{ page }} von {{ totalPages }}</span>
-        <button
-          type="button"
-          class="secondary-btn"
-          :disabled="page >= totalPages"
-          @click="changePage(1)"
-        >
+        <button type="button" class="secondary-btn" :disabled="page >= totalPages" @click="changePage(1)">
           Weiter
         </button>
       </div>
     </div>
 
     <!-- Popup-Fenster für Event-Details (GET /api/events/:id) -->
-    <div
-      v-if="selectedEvent"
-      class="modal-backdrop"
-      @click.self="selectedEvent = null"
-    >
+    <div v-if="selectedEvent" class="modal-backdrop" @click.self="selectedEvent = null">
       <div class="modal-card" role="dialog" aria-modal="true">
         <div class="modal-top">
           <span class="provider-badge modal-badge">{{
             selectedEvent.genre
           }}</span>
-          <button
-            type="button"
-            class="modal-close-icon"
-            aria-label="Popup schließen"
-            @click="selectedEvent = null"
-          >
+          <button type="button" class="modal-close-icon" aria-label="Popup schließen" @click="selectedEvent = null">
             ×
           </button>
         </div>
@@ -216,11 +169,9 @@
         <div class="modal-info-list">
           <div class="modal-info-row">
             <span class="modal-label">Datum</span>
-            <strong
-              >{{ selectedEvent.dateLabel }} ({{
-                selectedEvent.event_date
-              }})</strong
-            >
+            <strong>{{ selectedEvent.dateLabel }} ({{
+              selectedEvent.event_date
+            }})</strong>
           </div>
           <div class="modal-info-row">
             <span class="modal-label">Location</span>
@@ -238,11 +189,7 @@
 
         <div class="modal-actions">
           <button type="button" class="book-btn">Buchen</button>
-          <button
-            type="button"
-            class="secondary-btn"
-            @click="selectedEvent = null"
-          >
+          <button type="button" class="secondary-btn" @click="selectedEvent = null">
             Schließen
           </button>
         </div>
@@ -272,16 +219,8 @@
         <div class="service-card">
           <div class="service-card-top">
             <div class="service-icon-box icon-green">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                 <polyline points="9 12 11 14 15 10"></polyline>
               </svg>
@@ -301,16 +240,8 @@
         <div class="service-card">
           <div class="service-card-top">
             <div class="service-icon-box icon-purple">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
             </div>
@@ -330,16 +261,8 @@
         <div class="service-card">
           <div class="service-card-top">
             <div class="service-icon-box icon-peach">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
             </div>
@@ -358,21 +281,11 @@
         <div class="service-card">
           <div class="service-card-top">
             <div class="service-icon-box icon-lime">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
                 <path d="M7 2v20"></path>
-                <path
-                  d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"
-                ></path>
+                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
               </svg>
             </div>
             <span class="service-price">14,90 €</span>
@@ -416,20 +329,9 @@
             <h3 class="liner-name">{{ liner.name }}</h3>
             <div class="liner-meta">
               <span class="liner-city">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
-                  ></path>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                   <circle cx="12" cy="10" r="3"></circle>
                 </svg>
                 {{ liner.city }}
@@ -445,12 +347,10 @@
 
           <div class="liner-card-footer">
             <span class="liner-jobs">{{ liner.jobs_count }} Jobs</span>
-            <span class="liner-rate"
-              >{{
-                Number(liner.hourly_rate).toFixed(2).replace(".", ",")
-              }}
-              €/Std.</span
-            >
+            <span class="liner-rate">{{
+              Number(liner.hourly_rate).toFixed(2).replace(".", ",")
+            }}
+              €/Std.</span>
           </div>
         </article>
       </div>
@@ -461,7 +361,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 import "@/assets/main.css";
-import buttonBookLiner from "@/components/button_bookLiner.vue";
+import buttonBookLiner from "@/components/ButtonBookLiner.vue";
 import countdown from "@/components/countdown.vue";
 
 interface ConcertEvent {
@@ -1491,6 +1391,7 @@ span {
   font-weight: 800;
   color: var(--text-primary);
 }
+
 .review-item {
   display: flex;
   flex-direction: column;
@@ -1509,6 +1410,7 @@ span {
   font-size: 14px;
   color: var(--text-primary);
 }
+
 /* --- RESPONSIVE DESIGN (HANDY & TABLET) --- */
 @media (max-width: 1000px) {
   .cards-container {
