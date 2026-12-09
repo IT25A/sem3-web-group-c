@@ -157,4 +157,5 @@ body {
 main,
 .content-area {
   flex: 1;
+  padding-top: 68px;
 }
