@@ -21,7 +21,7 @@ const rating = ref<number>(5);
 const comment = ref<string>('');
 const errorMessage = ref<string>('');
 
-// Beim Öffnen der Seite alle Reviews für Nutzer #2 (Mila) laden
+// Beim Öffnen der Seite alle Reviews für Nutzer #2 laden
 onMounted(async () => {
   try {
     reviews.value = await fetchReviewsForUser(2);
