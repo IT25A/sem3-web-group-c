@@ -44,7 +44,7 @@
             :class="{ active: !!selectedCategory }"
             @click="openFilterDrawer('category')"
           >
-            <span>{{ selectedCategory || 'Kategorie' }}</span>
+            <span>{{ selectedCategory || "Kategorie" }}</span>
             <svg
               width="14"
               height="14"
@@ -66,7 +66,7 @@
             :class="{ active: !!selectedCity }"
             @click="openFilterDrawer('city')"
           >
-            <span>{{ selectedCity || 'Stadt' }}</span>
+            <span>{{ selectedCity || "Stadt" }}</span>
             <svg
               width="14"
               height="14"
@@ -88,7 +88,7 @@
             :class="{ active: !!selectedLiner }"
             @click="openFilterDrawer('liner')"
           >
-            <span>{{ selectedLiner || 'Liner' }}</span>
+            <span>{{ selectedLiner || "Liner" }}</span>
             <svg
               width="14"
               height="14"
@@ -110,7 +110,9 @@
             :class="{ active: minRating > 0 }"
             @click="openFilterDrawer('rating')"
           >
-            <span>{{ minRating > 0 ? `Ab ${minRating.toFixed(1)}` : 'Bewertung' }}</span>
+            <span>{{
+              minRating > 0 ? `Ab ${minRating.toFixed(1)}` : "Bewertung"
+            }}</span>
             <svg
               width="14"
               height="14"
@@ -169,8 +171,12 @@
           :class="`accent-${index % 3}`"
         >
           <div class="review-card-top">
-            <span class="review-rating" :aria-label="`${review.rating} von 5 Punkten`">
-              <span class="review-score">{{ review.rating.toFixed(1) }}</span> / 5.0
+            <span
+              class="review-rating"
+              :aria-label="`${review.rating} von 5 Punkten`"
+            >
+              <span class="review-score">{{ review.rating.toFixed(1) }}</span> /
+              5.0
             </span>
 
             <span v-if="review.verified" class="verified-badge">
@@ -200,7 +206,9 @@
               fill="currentColor"
               aria-hidden="true"
             >
-              <path d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v7c0 2.21-1.79 4-4 4v-2c1.1 0 2-.9 2-2v-3zm9 0h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v7c0 2.21-1.79 4-4 4v-2c1.1 0 2-.9 2-2v-3z" />
+              <path
+                d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v7c0 2.21-1.79 4-4 4v-2c1.1 0 2-.9 2-2v-3zm9 0h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v7c0 2.21-1.79 4-4 4v-2c1.1 0 2-.9 2-2v-3z"
+              />
             </svg>
             <p>„{{ review.comment }}“</p>
           </blockquote>
@@ -244,7 +252,9 @@
 
       <div v-else-if="remainingCount > 0" class="load-more-wrapper">
         <button type="button" class="load-more-btn" @click="loadMore">
-          <span>Weitere Bewertungen laden ({{ remainingCount }} verbleibend)</span>
+          <span
+            >Weitere Bewertungen laden ({{ remainingCount }} verbleibend)</span
+          >
           <svg
             width="16"
             height="16"
@@ -262,11 +272,7 @@
         </button>
       </div>
 
-      <div
-        v-if="drawerOpen"
-        class="filter-backdrop"
-        @click.self="closeDrawer"
-      >
+      <div v-if="drawerOpen" class="filter-backdrop" @click.self="closeDrawer">
         <aside class="filter-drawer" aria-label="Filteroptionen">
           <div class="drawer-header">
             <button
@@ -320,10 +326,16 @@
           </div>
 
           <div v-if="drawerStep === 'menu'" class="drawer-list">
-            <button type="button" class="drawer-row" @click="drawerStep = 'category'">
+            <button
+              type="button"
+              class="drawer-row"
+              @click="drawerStep = 'category'"
+            >
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Kategorie</span>
-                <span class="drawer-row-value">{{ selectedCategory || 'Alle' }}</span>
+                <span class="drawer-row-value">{{
+                  selectedCategory || "Alle"
+                }}</span>
               </span>
               <svg
                 width="16"
@@ -340,10 +352,16 @@
               </svg>
             </button>
 
-            <button type="button" class="drawer-row" @click="drawerStep = 'city'">
+            <button
+              type="button"
+              class="drawer-row"
+              @click="drawerStep = 'city'"
+            >
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Stadt</span>
-                <span class="drawer-row-value">{{ selectedCity || 'Alle Städte' }}</span>
+                <span class="drawer-row-value">{{
+                  selectedCity || "Alle Städte"
+                }}</span>
               </span>
               <svg
                 width="16"
@@ -360,10 +378,16 @@
               </svg>
             </button>
 
-            <button type="button" class="drawer-row" @click="drawerStep = 'venue'">
+            <button
+              type="button"
+              class="drawer-row"
+              @click="drawerStep = 'venue'"
+            >
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Veranstaltungsort</span>
-                <span class="drawer-row-value">{{ selectedVenue || 'Alle Orte' }}</span>
+                <span class="drawer-row-value">{{
+                  selectedVenue || "Alle Orte"
+                }}</span>
               </span>
               <svg
                 width="16"
@@ -380,10 +404,16 @@
               </svg>
             </button>
 
-            <button type="button" class="drawer-row" @click="drawerStep = 'liner'">
+            <button
+              type="button"
+              class="drawer-row"
+              @click="drawerStep = 'liner'"
+            >
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Liner</span>
-                <span class="drawer-row-value">{{ selectedLiner || 'Alle Liner' }}</span>
+                <span class="drawer-row-value">{{
+                  selectedLiner || "Alle Liner"
+                }}</span>
               </span>
               <svg
                 width="16"
@@ -400,11 +430,19 @@
               </svg>
             </button>
 
-            <button type="button" class="drawer-row" @click="drawerStep = 'rating'">
+            <button
+              type="button"
+              class="drawer-row"
+              @click="drawerStep = 'rating'"
+            >
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Bewertung</span>
                 <span class="drawer-row-value">
-                  {{ minRating > 0 ? `Ab ${minRating.toFixed(1)} / 5.0` : 'Alle Werte' }}
+                  {{
+                    minRating > 0
+                      ? `Ab ${minRating.toFixed(1)} / 5.0`
+                      : "Alle Werte"
+                  }}
                 </span>
               </span>
               <svg
@@ -426,7 +464,11 @@
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Nur verifizierte Buchungen</span>
               </span>
-              <input v-model="onlyVerified" type="checkbox" class="drawer-checkbox" />
+              <input
+                v-model="onlyVerified"
+                type="checkbox"
+                class="drawer-checkbox"
+              />
             </label>
           </div>
 
@@ -436,7 +478,9 @@
               :key="cat"
               type="button"
               class="drawer-option-btn"
-              :class="{ selected: selectedCategory === (cat === 'Alle' ? '' : cat) }"
+              :class="{
+                selected: selectedCategory === (cat === 'Alle' ? '' : cat),
+              }"
               @click="pickCategory(cat === 'Alle' ? '' : cat)"
             >
               <span>{{ cat }}</span>
@@ -449,7 +493,9 @@
               :key="city"
               type="button"
               class="drawer-option-btn"
-              :class="{ selected: selectedCity === (city === 'Alle' ? '' : city) }"
+              :class="{
+                selected: selectedCity === (city === 'Alle' ? '' : city),
+              }"
               @click="pickCity(city === 'Alle' ? '' : city)"
             >
               <span>{{ city }}</span>
@@ -462,7 +508,9 @@
               :key="venue"
               type="button"
               class="drawer-option-btn"
-              :class="{ selected: selectedVenue === (venue === 'Alle' ? '' : venue) }"
+              :class="{
+                selected: selectedVenue === (venue === 'Alle' ? '' : venue),
+              }"
               @click="pickVenue(venue === 'Alle' ? '' : venue)"
             >
               <span>{{ venue }}</span>
@@ -475,7 +523,9 @@
               :key="liner"
               type="button"
               class="drawer-option-btn"
-              :class="{ selected: selectedLiner === (liner === 'Alle' ? '' : liner) }"
+              :class="{
+                selected: selectedLiner === (liner === 'Alle' ? '' : liner),
+              }"
               @click="pickLiner(liner === 'Alle' ? '' : liner)"
             >
               <span>{{ liner }}</span>
@@ -513,304 +563,207 @@
     </div>
   </section>
 </template>
-
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onMounted } from "vue";
 
 interface Props {
-  limit?: number
-  compact?: boolean
-  reviewsRoute?: string
+  limit?: number;
+  compact?: boolean;
+  reviewsRoute?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   limit: 6,
   compact: false,
-  reviewsRoute: '/subpages/reviews'
-})
+  reviewsRoute: "/subpages/reviews",
+});
 
 defineEmits<{
-  (e: 'open-review-form'): void
-}>()
+  (e: "open-review-form"): void;
+}>();
 
 interface ReviewItem {
-  id: number
-  author: string
-  initials: string
-  city: string
-  category: 'Konzerte' | 'Festivals' | 'Show'
-  venue: string
-  liner: string
-  rating: number
-  verified: boolean
-  comment: string
+  id: number;
+  author: string;
+  initials: string;
+  city: string;
+  category: "Konzerte" | "Festivals" | "Show";
+  venue: string;
+  liner: string;
+  rating: number;
+  verified: boolean;
+  comment: string;
 }
 
-type DrawerStep = 'menu' | 'category' | 'city' | 'venue' | 'liner' | 'rating'
+type DrawerStep = "menu" | "category" | "city" | "venue" | "liner" | "rating";
 
-const selectedCategory = ref<string>('')
-const selectedCity = ref<string>('')
-const selectedVenue = ref<string>('')
-const selectedLiner = ref<string>('')
-const minRating = ref<number>(0)
-const onlyVerified = ref<boolean>(false)
-const sortBy = ref<'popular' | 'rating-desc' | 'newest'>('popular')
+const API_BASE = "http://localhost:3000";
 
-const drawerOpen = ref<boolean>(false)
-const drawerStep = ref<DrawerStep>('menu')
-const visibleLimit = ref<number>(props.limit)
+const selectedCategory = ref<string>("");
+const selectedCity = ref<string>("");
+const selectedVenue = ref<string>("");
+const selectedLiner = ref<string>("");
+const minRating = ref<number>(0);
+const onlyVerified = ref<boolean>(false);
+const sortBy = ref<"popular" | "rating-desc" | "newest">("popular");
+
+const drawerOpen = ref<boolean>(false);
+const drawerStep = ref<DrawerStep>("menu");
+const visibleLimit = ref<number>(props.limit);
 
 watch(
   () => props.limit,
   (newLimit) => {
-    visibleLimit.value = newLimit
-  }
-)
+    visibleLimit.value = newLimit;
+  },
+);
 
-const allReviews = ref<ReviewItem[]>([
-  {
-    id: 1,
-    author: 'Lukas M.',
-    initials: 'LM',
-    city: 'Köln',
-    category: 'Konzerte',
-    venue: 'Lanxess Arena',
-    liner: 'Aylin S.',
-    rating: 5.0,
-    verified: true,
-    comment:
-      'Aylin hat mir den besten Platz in der Schlange gesichert! Sogar Powerbank und Decke dabei – super entspannt.'
-  },
-  {
-    id: 2,
-    author: 'Hannah W.',
-    initials: 'HW',
-    city: 'Berlin',
-    category: 'Show',
-    venue: 'Uber Arena',
-    liner: 'Mila K.',
-    rating: 4.9,
-    verified: true,
-    comment:
-      'Super lieb und mega pünktlich! Dank Mila und ihren Live-Updates war die Wartezeit komplett gerettet.'
-  },
-  {
-    id: 3,
-    author: 'Tim B.',
-    initials: 'TB',
-    city: 'Hamburg',
-    category: 'Festivals',
-    venue: 'Reeperbahn',
-    liner: 'Jonas R.',
-    rating: 4.8,
-    verified: true,
-    comment:
-      'Jonas war absolut verlässlich und hat mir stundenlang die Wartezeit gespart. Kennt die Eingänge in- und auswendig.'
-  },
-  {
-    id: 4,
-    author: 'Sophie K.',
-    initials: 'SK',
-    city: 'Berlin',
-    category: 'Konzerte',
-    venue: 'Velodrom',
-    liner: 'Mila K.',
-    rating: 5.0,
-    verified: true,
-    comment:
-      'Erste Reihe ohne stundenlang in der Kälte zu stehen. Die Übergabe lief auf die Minute genau ab!'
-  },
-  {
-    id: 5,
-    author: 'David R.',
-    initials: 'DR',
-    city: 'Köln',
-    category: 'Festivals',
-    venue: 'Tanzbrunnen',
-    liner: 'Aylin S.',
-    rating: 4.9,
-    verified: true,
-    comment:
-      'Mega unkomplizierte Kommunikation über die App. Würde ich beim nächsten großen Open-Air sofort wieder buchen.'
-  },
-  {
-    id: 6,
-    author: 'Clara N.',
-    initials: 'CN',
-    city: 'Berlin',
-    category: 'Festivals',
-    venue: 'Tempodrom',
-    liner: 'Jonas R.',
-    rating: 5.0,
-    verified: true,
-    comment:
-      'Alles wie besprochen und mega freundlich. Hat uns direkt am richtigen Eingang in Empfang genommen.'
-  },
-  {
-    id: 7,
-    author: 'Maximilian F.',
-    initials: 'MF',
-    city: 'Köln',
-    category: 'Konzerte',
-    venue: 'Palladium',
-    liner: 'Aylin S.',
-    rating: 4.9,
-    verified: true,
-    comment:
-      'Trotz Regen total gut gelaunt geblieben und den Spot gehalten. Absoluter Lebensretter nach der Arbeit!'
-  },
-  {
-    id: 8,
-    author: 'Lea S.',
-    initials: 'LS',
-    city: 'Berlin',
-    category: 'Konzerte',
-    venue: 'Waldbühne',
-    liner: 'Mila K.',
-    rating: 5.0,
-    verified: true,
-    comment:
-      'Perfektes Timing und super sympathisch. Konnten dadurch ganz entspannt anreisen und hatten top Plätze.'
-  },
-  {
-    id: 9,
-    author: 'Janis P.',
-    initials: 'JP',
-    city: 'Hamburg',
-    category: 'Festivals',
-    venue: 'Stadtpark',
-    liner: 'Jonas R.',
-    rating: 4.8,
-    verified: true,
-    comment:
-      'Klare Empfehlung! Kein Stress beim Einlass und ständig kurze Updates per Chat.'
-  }
-])
+const allReviews = ref<ReviewItem[]>([]);
 
-const categoryOptions = ['Alle', 'Konzerte', 'Festivals', 'Show']
+async function loadReviews(): Promise<void> {
+  try {
+    const res = await fetch(`${API_BASE}/api/reviews`);
+    if (!res.ok) return;
+    const rows = await res.json();
+    allReviews.value = rows.map((row: any) => ({
+      ...row,
+      rating: Number(row.rating),
+      verified: true,
+    }));
+  } catch (err) {
+    console.error("Reviews konnten nicht geladen werden:", err);
+  }
+}
+
+onMounted(() => {
+  loadReviews();
+});
+
+const categoryOptions = ["Alle", "Konzerte", "Festivals", "Show"];
 const cityOptions = computed(() => [
-  'Alle',
-  ...Array.from(new Set(allReviews.value.map((r) => r.city)))
-])
+  "Alle",
+  ...Array.from(new Set(allReviews.value.map((r) => r.city))),
+]);
 const venueOptions = computed(() => [
-  'Alle',
-  ...Array.from(new Set(allReviews.value.map((r) => r.venue)))
-])
+  "Alle",
+  ...Array.from(new Set(allReviews.value.map((r) => r.venue))),
+]);
 const linerOptions = computed(() => [
-  'Alle',
-  ...Array.from(new Set(allReviews.value.map((r) => r.liner)))
-])
+  "Alle",
+  ...Array.from(new Set(allReviews.value.map((r) => r.liner))),
+]);
 const ratingOptions = [
-  { label: 'Alle Bewertungen', value: 0 },
-  { label: 'Ab 4.8 / 5.0', value: 4.8 },
-  { label: 'Ab 4.9 / 5.0', value: 4.9 },
-  { label: 'Nur 5.0 / 5.0', value: 5.0 }
-]
+  { label: "Alle Bewertungen", value: 0 },
+  { label: "Ab 4.8 / 5.0", value: 4.8 },
+  { label: "Ab 4.9 / 5.0", value: 4.9 },
+  { label: "Nur 5.0 / 5.0", value: 5.0 },
+];
 
 const activeFilterCount = computed(() => {
-  let count = 0
-  if (selectedCategory.value) count++
-  if (selectedCity.value) count++
-  if (selectedVenue.value) count++
-  if (selectedLiner.value) count++
-  if (minRating.value > 0) count++
-  if (onlyVerified.value) count++
-  return count
-})
+  let count = 0;
+  if (selectedCategory.value) count++;
+  if (selectedCity.value) count++;
+  if (selectedVenue.value) count++;
+  if (selectedLiner.value) count++;
+  if (minRating.value > 0) count++;
+  if (onlyVerified.value) count++;
+  return count;
+});
 
 const drawerTitle = computed(() => {
   switch (drawerStep.value) {
-    case 'category':
-      return 'Kategorie'
-    case 'city':
-      return 'Stadt'
-    case 'venue':
-      return 'Veranstaltungsort'
-    case 'liner':
-      return 'Liner'
-    case 'rating':
-      return 'Bewertung'
+    case "category":
+      return "Kategorie";
+    case "city":
+      return "Stadt";
+    case "venue":
+      return "Veranstaltungsort";
+    case "liner":
+      return "Liner";
+    case "rating":
+      return "Bewertung";
     default:
-      return 'Filter'
+      return "Filter";
   }
-})
+});
 
 const filteredReviews = computed(() => {
   const list = allReviews.value.filter((r) => {
-    if (selectedCategory.value && r.category !== selectedCategory.value) return false
-    if (selectedCity.value && r.city !== selectedCity.value) return false
-    if (selectedVenue.value && r.venue !== selectedVenue.value) return false
-    if (selectedLiner.value && r.liner !== selectedLiner.value) return false
-    if (minRating.value > 0 && r.rating < minRating.value) return false
-    if (onlyVerified.value && !r.verified) return false
-    return true
-  })
+    if (selectedCategory.value && r.category !== selectedCategory.value)
+      return false;
+    if (selectedCity.value && r.city !== selectedCity.value) return false;
+    if (selectedVenue.value && r.venue !== selectedVenue.value) return false;
+    if (selectedLiner.value && r.liner !== selectedLiner.value) return false;
+    if (minRating.value > 0 && r.rating < minRating.value) return false;
+    if (onlyVerified.value && !r.verified) return false;
+    return true;
+  });
 
-  if (sortBy.value === 'rating-desc') {
-    return [...list].sort((a, b) => b.rating - a.rating)
+  if (sortBy.value === "rating-desc") {
+    return [...list].sort((a, b) => b.rating - a.rating);
   }
-  if (sortBy.value === 'newest') {
-    return [...list].sort((a, b) => b.id - a.id)
+  if (sortBy.value === "newest") {
+    return [...list].sort((a, b) => b.id - a.id);
   }
-  return list
-})
+  return list;
+});
 
 const visibleReviews = computed(() =>
-  filteredReviews.value.slice(0, visibleLimit.value)
-)
+  filteredReviews.value.slice(0, visibleLimit.value),
+);
 
 const remainingCount = computed(() =>
-  Math.max(0, filteredReviews.value.length - visibleLimit.value)
-)
+  Math.max(0, filteredReviews.value.length - visibleLimit.value),
+);
 
 function openFilterDrawer(step: DrawerStep) {
-  drawerStep.value = step
-  drawerOpen.value = true
+  drawerStep.value = step;
+  drawerOpen.value = true;
 }
 
 function closeDrawer() {
-  drawerOpen.value = false
-  drawerStep.value = 'menu'
-  visibleLimit.value = props.limit
+  drawerOpen.value = false;
+  drawerStep.value = "menu";
+  visibleLimit.value = props.limit;
 }
 
 function pickCategory(val: string) {
-  selectedCategory.value = val
-  drawerStep.value = 'menu'
+  selectedCategory.value = val;
+  drawerStep.value = "menu";
 }
 
 function pickCity(val: string) {
-  selectedCity.value = val
-  drawerStep.value = 'menu'
+  selectedCity.value = val;
+  drawerStep.value = "menu";
 }
 
 function pickVenue(val: string) {
-  selectedVenue.value = val
-  drawerStep.value = 'menu'
+  selectedVenue.value = val;
+  drawerStep.value = "menu";
 }
 
 function pickLiner(val: string) {
-  selectedLiner.value = val
-  drawerStep.value = 'menu'
+  selectedLiner.value = val;
+  drawerStep.value = "menu";
 }
 
 function pickRating(val: number) {
-  minRating.value = val
-  drawerStep.value = 'menu'
+  minRating.value = val;
+  drawerStep.value = "menu";
 }
 
 function resetFilters() {
-  selectedCategory.value = ''
-  selectedCity.value = ''
-  selectedVenue.value = ''
-  selectedLiner.value = ''
-  minRating.value = 0
-  onlyVerified.value = false
-  visibleLimit.value = props.limit
+  selectedCategory.value = "";
+  selectedCity.value = "";
+  selectedVenue.value = "";
+  selectedLiner.value = "";
+  minRating.value = 0;
+  onlyVerified.value = false;
+  visibleLimit.value = props.limit;
 }
 
 function loadMore() {
-  visibleLimit.value += 3
+  visibleLimit.value += 3;
 }
 </script>
 
@@ -979,7 +932,9 @@ function loadMore() {
   justify-content: space-between;
   gap: 20px;
   text-align: left;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .review-card.accent-0 {
