@@ -85,16 +85,13 @@
   </section>
 
   <section class="options-section">
-    <div options-container>
-      <div options-card>
-        
-      </div>
-    </div>
+    <Services_options />
   </section>
 </template>
 
 <script setup lang="ts">
   import ButtonBookLiner from '@/components/ButtonBookLiner.vue'
+  import Services_options from '@/components/services_options.vue';
   import '@/assets/main.css'
   import { ref, onMounted } from 'vue'
   // Reaktive Variablen oder Logik hier einfügen
