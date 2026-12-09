@@ -3,6 +3,14 @@
 //import HelloWorld from './components/HelloWorld.vue'
 import '@/assets/main.css'
 import Navbar from './components/navBar.vue';
+import { themeChangeStore } from '@/stores/themeChange'
+import { onMounted } from 'vue';
+
+const themeChange = themeChangeStore()
+
+onMounted(() => {
+  themeChange.initializeTheme()
+})
 
 </script>
 

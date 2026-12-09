@@ -48,10 +48,12 @@
   // Reaktive Variablen oder Logik hier einfügen
 </script>
 
+
 <style scoped>
+
 .page-container {
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--color-background);
+  color: var(--color-text);
   min-height: 100vh;
   padding: 4rem 1.5rem 6rem;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -93,7 +95,7 @@
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 800;
   line-height: 1.1;
-  color: #000000;
+  color: var(--color-heading);
   margin: 0 auto 1.25rem;
   max-width: 18ch;
 }
@@ -103,38 +105,38 @@
   margin: 0 auto;
   font-size: 1.1rem;
   line-height: 1.65;
-  color: #222222;
+  color: var(--color-text);
 }
 
-/* 2. WER WIR SIND (Estilo tarjeta con borde lateral morado como services-info) */
+/* 2. WER WIR SIND */
 .aboutus-content {
-  background-color: #ffffff;
-  border: 2px solid #000000;
+  background-color: var(--color-background-soft);
+  border: 2px solid var(--color-border-hover);
   border-left: 6px solid #5f36b0;
   border-radius: 20px;
   padding: 2.5rem;
-  box-shadow: 6px 6px 0px #000000;
+  box-shadow: 6px 6px 0px var(--color-border-hover);
 }
 
 .aboutus-content h2 {
   font-size: 1.75rem;
   font-weight: 800;
-  color: #000000;
+  color: var(--color-heading);
   margin: 0 0 1rem;
 }
 
 .aboutus-content p {
   font-size: 1.05rem;
   line-height: 1.65;
-  color: #222222;
+  color: var(--color-text);
   max-width: 75ch;
   margin: 0;
 }
 
-/* 3. UNSERE MISSION (Bloque destacado con acento lima) */
+/* 3. UNSERE MISSION */
 .aboutus-mission {
-  background-color: #ffffff;
-  border: 2px solid #000000;
+  background-color: var(--color-background-soft);
+  border: 2px solid var(--color-border-hover);
   border-left: 6px solid #e3ff54;
   border-radius: 20px;
   padding: 2.5rem;
@@ -144,23 +146,23 @@
 .aboutus-mission h2 {
   font-size: 1.75rem;
   font-weight: 800;
-  color: #000000;
+  color: var(--color-heading);
   margin: 0 0 1rem;
 }
 
 .aboutus-mission p {
   font-size: 1.05rem;
   line-height: 1.65;
-  color: #222222;
+  color: var(--color-text);
   max-width: 75ch;
   margin: 0;
 }
 
-/* 4. WARUM WIR? (Grid de tarjetas con sombra morada y hover lima) */
+/* 4. WARUM WIR? */
 .aboutus-why h2 {
   font-size: 2rem;
   font-weight: 800;
-  color: #000000;
+  color: var(--color-heading);
   margin: 0 0 1.75rem;
   text-align: center;
 }
@@ -172,8 +174,8 @@
 }
 
 .why-item {
-  background-color: #ffffff;
-  border: 2px solid #000000;
+  background-color: var(--color-background-soft);
+  border: 2px solid var(--color-border-hover);
   border-radius: 20px;
   padding: 2rem;
   box-shadow: 5px 5px 0px #5f36b0;
@@ -188,26 +190,26 @@
 .why-item h3 {
   font-size: 1.2rem;
   font-weight: 800;
-  color: #000000;
+  color: var(--color-heading);
   margin: 0 0 0.65rem;
 }
 
 .why-item p {
   font-size: 0.98rem;
   line-height: 1.6;
-  color: #333333;
+  color: var(--color-text);
   margin: 0;
 }
 
-/* 5. COMMUNITY (Bloque morado igual al CTA de book-service) */
+/* 5. COMMUNITY */
 .aboutus-community {
   background-color: #5f36b0;
   color: #ffffff;
-  border: 2px solid #000000;
+  border: 2px solid var(--color-border-hover);
   border-radius: 24px;
   padding: 3.25rem 2rem;
   text-align: center;
-  box-shadow: 8px 8px 0px #000000;
+  box-shadow: 8px 8px 0px var(--color-border-hover);
 }
 
 .aboutus-community h2 {
@@ -237,4 +239,5 @@
     padding: 2rem 1.5rem;
   }
 }
+
 </style>

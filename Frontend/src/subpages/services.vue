@@ -85,11 +85,16 @@
   </section>
 
   <section class="options-section">
+    <div options-container>
+      <div options-card>
+        
+      </div>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
-  import ButtonBookLiner from '@/components/button_bookLiner.vue'
+  import ButtonBookLiner from '@/components/ButtonBookLiner.vue'
   import '@/assets/main.css'
   import { ref, onMounted } from 'vue'
   // Reaktive Variablen oder Logik hier einfügen
@@ -99,8 +104,8 @@
 .services-section,
 .prices-section,
 .options-section {
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--color-background);
+  color: var(--color-text);
   padding: 4rem 1.5rem;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
@@ -150,7 +155,7 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   padding: 0.45rem 1rem;
-  border: 2px solid #000000;
+  border: 2px solid var(--color-border-hover);
   border-radius: 999px;
   margin-bottom: 1.25rem;
 }
@@ -159,19 +164,19 @@
   font-size: clamp(2.1rem, 5vw, 3.5rem);
   font-weight: 800;
   line-height: 1.1;
-  color: #000000;
+  color: var(--color-heading);
   margin: 0 auto;
   max-width: 18ch;
 }
 
 /* INFO SECTION */
 .services-info {
-  background-color: #ffffff;
-  border: 2px solid #000000;
+  background-color: var(--color-background-soft);
+  border: 2px solid var(--color-border-hover);
   border-left: 6px solid #5f36b0;
   border-radius: 20px;
   padding: 2.5rem;
-  box-shadow: 6px 6px 0px #000000;
+  box-shadow: 6px 6px 0px var(--color-border-hover);
 }
 
 .services-info h2 {
@@ -179,11 +184,11 @@
   font-weight: 800;
   margin-top: 0;
   margin-bottom: 1rem;
-  color: #000000;
+  color: var(--color-heading);
 }
 
 .services-info p {
-  color: #222222;
+  color: var(--color-text);
   font-size: 1.05rem;
   line-height: 1.65;
   max-width: 75ch;
@@ -210,12 +215,12 @@
   font-weight: 800;
   margin: 0 0 0.5rem;
   text-align: center;
-  color: #000000;
+  color: var(--color-heading);
 }
 
 .howdoes-card {
-  background-color: #ffffff;
-  border: 2px solid #000000;
+  background-color: var(--color-background-soft);
+  border: 2px solid var(--color-border-hover);
   border-radius: 20px;
   padding: 2rem;
   box-shadow: 5px 5px 0px #5f36b0;
@@ -234,12 +239,12 @@
   font-size: 1.2rem;
   font-weight: 800;
   line-height: 1.3;
-  color: #000000;
+  color: var(--color-heading);
   margin: 0;
 }
 
 .howdoes-card p {
-  color: #333333;
+  color: var(--color-text);
   font-size: 0.98rem;
   line-height: 1.6;
   margin: 0;
@@ -249,11 +254,11 @@
 .book-service {
   background-color: #5f36b0;
   color: #ffffff;
-  border: 2px solid #000000;
+  border: 2px solid var(--color-border-hover);
   border-radius: 24px;
   padding: 3.25rem 2rem;
   text-align: center;
-  box-shadow: 8px 8px 0px #000000;
+  box-shadow: 8px 8px 0px var(--color-border-hover);
 }
 
 .book-service h2 {
@@ -278,7 +283,7 @@
   font-weight: 800;
   padding: 0.95rem 2rem;
   border-radius: 12px;
-  border: 2px solid #000000;
+  border: 2px solid var(--color-border-hover);
   cursor: pointer;
   transition: transform 0.2s ease;
 }
@@ -310,7 +315,7 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   padding: 0.45rem 1rem;
-  border: 2px solid #000000;
+  border: 2px solid var(--color-border-hover);
   border-radius: 999px;
 }
 
@@ -318,12 +323,12 @@
   font-size: clamp(1.9rem, 4vw, 2.8rem);
   font-weight: 800;
   line-height: 1.15;
-  color: #000000;
+  color: var(--color-heading);
   margin: 0;
 }
 
 .prices-subtitle {
-  color: #333333;
+  color: var(--color-text);
   font-size: 1.05rem;
   line-height: 1.6;
   max-width: 60ch;
@@ -338,11 +343,11 @@
 }
 
 .package {
-  background-color: #ffffff;
-  border: 2px solid #000000;
+  background-color: var(--color-background-soft);
+  border: 2px solid var(--color-border-hover);
   border-radius: 20px;
   padding: 2rem;
-  box-shadow: 6px 6px 0px #000000;
+  box-shadow: 6px 6px 0px var(--color-border-hover);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   flex-direction: column;
@@ -357,7 +362,7 @@
 .package-title {
   font-size: 1.55rem;
   font-weight: 800;
-  color: #000000;
+  color: var(--color-heading);
   margin: 0;
 }
 
@@ -366,7 +371,7 @@
   align-self: flex-start;
   background-color: #f3eeff;
   color: #5f36b0;
-  border: 1.5px solid #000000;
+  border: 1.5px solid var(--color-border-hover);
   font-size: 0.85rem;
   font-weight: 800;
   padding: 0.3rem 0.75rem;
@@ -374,7 +379,7 @@
 }
 
 .package-description {
-  color: #333333;
+  color: var(--color-text);
   font-size: 0.98rem;
   line-height: 1.55;
   margin: 0;
@@ -386,7 +391,7 @@
   font-weight: 900;
   color: #000000;
   background-color: #e3ff54;
-  border: 2px solid #000000;
+  border: 2px solid var(--color-border-hover);
   border-radius: 12px;
   padding: 0.65rem 1rem;
   margin: 0.35rem 0;
@@ -395,7 +400,7 @@
 .benefits {
   font-size: 1rem;
   font-weight: 800;
-  color: #000000;
+  color: var(--color-heading);
   margin: 0.25rem 0 0;
 }
 
@@ -410,7 +415,7 @@
 
 .benefits-item {
   font-size: 0.95rem;
-  color: #222222;
+  color: var(--color-text);
   line-height: 1.45;
   padding-left: 1.4rem;
   position: relative;
