@@ -11,7 +11,7 @@ import Login from './subpages/login.vue'
 const routes = [
     {
         path: '/',
-        component: Home
+        redirect: '/subpages/home',
     },
     {
         path: '/subpages/home',
@@ -76,4 +76,8 @@ const router = createRouter({
     }
 })
 
-export default router
+return { top: 0 };
+  },
+});
+
+export default router;
