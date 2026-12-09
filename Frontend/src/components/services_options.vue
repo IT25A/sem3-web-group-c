@@ -13,73 +13,33 @@
 
       <!-- Grid de tarjetas (en compact muestra solo hasta `limit`, por defecto 4 en una fila o 2x2) -->
       <div class="services-grid">
-        <article
-          v-for="item in visibleOptions"
-          :key="item.id"
-          class="service-card"
-        >
+        <article v-for="item in visibleOptions" :key="item.id" class="service-card">
           <div class="service-card-top">
             <div class="service-icon-box" :class="item.iconClass">
               <!-- Live Updates -->
-              <svg
-                v-if="item.id === 'updates'"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg v-if="item.id === 'updates'" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <polyline points="9 12 11 14 15 10" />
               </svg>
 
               <!-- Regenschutz -->
-              <svg
-                v-else-if="item.id === 'rain'"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg v-else-if="item.id === 'rain'" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M23 12a11.05 11.05 0 0 0-22 0zm-5 7a3 3 0 0 1-6 0v-7" />
               </svg>
 
               <!-- Powerbank -->
-              <svg
-                v-else-if="item.id === 'powerbank'"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg v-else-if="item.id === 'powerbank'" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="7" width="16" height="10" rx="2" ry="2" />
                 <line x1="22" y1="11" x2="22" y2="13" />
                 <polyline points="11 10 9 12 12 12 10 14" />
               </svg>
 
               <!-- Snack Box -->
-              <svg
-                v-else
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
                 <path d="M7 2v20" />
                 <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
@@ -102,16 +62,8 @@
       <div v-if="compact" class="compact-more-wrapper">
         <RouterLink :to="servicesRoute" class="compact-more-btn">
           <span>Alle Services & Extras ansehen</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg>
@@ -192,8 +144,8 @@ const visibleOptions = computed(() =>
 
 <style scoped>
 .services-options {
-  background-color: var(--color-background);
-  color: var(--color-text);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   padding: 2rem 1.5rem 5rem;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
@@ -226,14 +178,14 @@ const visibleOptions = computed(() =>
 
 .badge-options {
   display: inline-block;
-  background-color: #e3ff54;
-  color: #000000;
+  background-color: var(--icon-lime);
+  color: var(--avatar-ink);
   font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   padding: 0.42rem 1rem;
-  border: 2px solid var(--color-border-hover);
+  border: 2px solid var(--shadow-brutal);
   border-radius: 999px;
 }
 
@@ -241,12 +193,12 @@ const visibleOptions = computed(() =>
   font-size: clamp(1.9rem, 4vw, 2.75rem);
   font-weight: 800;
   line-height: 1.15;
-  color: var(--color-heading);
+  color: var(--text-primary);
   margin: 0;
 }
 
 .options-subtitle {
-  color: var(--color-text);
+  color: var(--text-secondary);
   font-size: 1.02rem;
   line-height: 1.65;
   max-width: 58ch;
@@ -267,11 +219,11 @@ const visibleOptions = computed(() =>
 }
 
 .service-card {
-  background-color: var(--color-background-soft);
-  border: 2px solid var(--color-border-hover);
+  background-color: var(--bg-surface);
+  border: 2px solid var(--shadow-brutal);
   border-radius: 20px;
   padding: 1.85rem;
-  box-shadow: 5px 5px 0px var(--color-border-hover);
+  box-shadow: 5px 5px 0px var(--shadow-brutal);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   flex-direction: column;
@@ -286,7 +238,7 @@ const visibleOptions = computed(() =>
 
 .service-card:hover {
   transform: translateY(-3px);
-  box-shadow: 7px 7px 0px #5f36b0;
+  box-shadow: 7px 7px 0px var(--accent-purple-deep);
 }
 
 .service-card-top {
@@ -300,7 +252,7 @@ const visibleOptions = computed(() =>
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  border: 2px solid var(--color-border-hover);
+  border: 2px solid var(--shadow-brutal);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -314,31 +266,31 @@ const visibleOptions = computed(() =>
 }
 
 .icon-green {
-  background-color: #d7fbe8;
-  color: #0b5d3b;
+  background-color: var(--icon-green);
+  color: var(--badge-verified-text);
 }
 
 .icon-purple {
-  background-color: #f3eeff;
-  color: #5f36b0;
+  background-color: var(--icon-purple);
+  color: var(--accent-purple-deep);
 }
 
 .icon-peach {
-  background-color: #ffe8d6;
-  color: #9a3412;
+  background-color: var(--icon-peach);
+  color: var(--avatar-ink);
 }
 
 .icon-lime {
-  background-color: #e3ff54;
-  color: #000000;
+  background-color: var(--icon-lime);
+  color: var(--avatar-ink);
 }
 
 .service-price {
   font-size: 1.15rem;
   font-weight: 900;
-  color: #000000;
-  background-color: #e3ff54;
-  border: 2px solid var(--color-border-hover);
+  color: var(--avatar-ink);
+  background-color: var(--icon-lime);
+  border: 2px solid var(--shadow-brutal);
   border-radius: 10px;
   padding: 0.3rem 0.75rem;
 }
@@ -358,7 +310,7 @@ const visibleOptions = computed(() =>
   font-size: 1.3rem;
   font-weight: 800;
   line-height: 1.25;
-  color: var(--color-heading);
+  color: var(--text-primary);
   margin: 0;
 }
 
@@ -367,7 +319,7 @@ const visibleOptions = computed(() =>
 }
 
 .service-desc {
-  color: var(--color-text);
+  color: var(--text-secondary);
   font-size: 0.96rem;
   line-height: 1.6;
   margin: 0;
@@ -381,9 +333,9 @@ const visibleOptions = computed(() =>
 .service-tag {
   margin-top: auto;
   align-self: flex-start;
-  background-color: #f3eeff;
-  color: #5f36b0;
-  border: 1.5px solid var(--color-border-hover);
+  background-color: var(--bg-pill);
+  color: var(--accent-purple-deep);
+  border: 1.5px solid var(--shadow-brutal);
   font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -392,7 +344,7 @@ const visibleOptions = computed(() =>
   border-radius: 999px;
 }
 
-/* BOTÓN DE "VER MÁS" EN MODO COMPACT (Igual a .load-more-btn en Reviews) */
+/* BOTÓN DE "VER MÁS" EN MODO COMPACT */
 .compact-more-wrapper {
   display: flex;
   justify-content: center;
@@ -404,30 +356,30 @@ const visibleOptions = computed(() =>
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  background-color: var(--color-background-soft);
-  color: var(--color-heading);
-  border: 2px solid var(--color-border-hover);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 2px solid var(--shadow-brutal);
   border-radius: 999px;
   padding: 0.75rem 1.5rem;
   font-size: 0.92rem;
   font-weight: 800;
-  box-shadow: 4px 4px 0px var(--color-border-hover);
+  box-shadow: 4px 4px 0px var(--shadow-brutal);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .compact-more-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 6px 6px 0px #5f36b0;
+  box-shadow: 6px 6px 0px var(--accent-purple-deep);
 }
 
 /* CAJA INFERIOR EN MODO COMPLETO */
 .options-footer-box {
-  background-color: #5f36b0;
-  color: #ffffff;
-  border: 2px solid var(--color-border-hover);
+  background-color: var(--accent-purple-deep);
+  color: var(--text-on-dark);
+  border: 2px solid var(--shadow-brutal);
   border-radius: 20px;
   padding: 1.75rem 2rem;
-  box-shadow: 6px 6px 0px var(--color-border-hover);
+  box-shadow: 6px 6px 0px var(--shadow-brutal);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -437,33 +389,34 @@ const visibleOptions = computed(() =>
 .options-footer-text h3 {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-on-dark);
   margin: 0 0 0.3rem;
 }
 
 .options-footer-text p {
   font-size: 0.96rem;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--text-on-dark);
+  opacity: 0.92;
   margin: 0;
 }
 
 .services-cta-btn {
   flex-shrink: 0;
-  background-color: #e3ff54;
-  color: #000000;
+  background-color: var(--icon-lime);
+  color: var(--avatar-ink);
   font-weight: 800;
   font-size: 0.98rem;
   padding: 0.9rem 1.65rem;
   border-radius: 12px;
-  border: 2px solid var(--color-border-hover);
-  box-shadow: 4px 4px 0px var(--color-border-hover);
+  border: 2px solid var(--shadow-brutal);
+  box-shadow: 4px 4px 0px var(--shadow-brutal);
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .services-cta-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 6px 6px 0px var(--color-border-hover);
+  box-shadow: 6px 6px 0px var(--shadow-brutal);
 }
 
 /* RESPONSIVE */

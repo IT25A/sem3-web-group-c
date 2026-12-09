@@ -16,7 +16,7 @@
       <div class="navibar-right">
         <ul class="nav-Right">
           <li>
-            <ButtonBookLiner>Liner buchen</ButtonBookLiner>
+            <ButtonBookLiner to="/subpages/login">Liner buchen</ButtonBookLiner>
           </li>
           <li>
             <ButtonLogin>Login</ButtonLogin>
@@ -58,7 +58,7 @@
 import ButtonBookLiner from './ButtonBookLiner.vue'
 import ButtonLogin from './ButtonLogin.vue';
 import { storeToRefs } from 'pinia';
-import { themeChangeStore } from '@/stores/themeChange.ts';
+import { themeChangeStore } from '@/stores/themeStore.ts';
 
 const themeChange = themeChangeStore()
 const { isDark } = storeToRefs(themeChange)

@@ -17,7 +17,16 @@ export const themeChangeStore = defineStore('theme', () => {
     const toggleTheme = () => {
         const newTheme = !isDark.value;
         applyTheme(newTheme);
-        localStorage.setItem('theme', newTheme ? 'dark' : 'light');
+
+        const systemIsDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        if (newTheme === systemIsDark) {
+            // Entspricht wieder dem OS -> Override aufheben!
+            localStorage.removeItem('theme');
+        } else {
+            // Weicht bewusst vom OS ab -> Override merken
+            localStorage.setItem('theme', newTheme ? 'dark' : 'light');
+        }
     }
 
     const initializeTheme = () => {

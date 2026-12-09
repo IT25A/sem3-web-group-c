@@ -6,8 +6,13 @@ import Reviews from './subpages/reviews.vue'
 import Contact from './subpages/contact.vue'
 import Jobs from './subpages/jobs.vue'
 import FAQ from './subpages/faq.vue'
+import Login from './subpages/login.vue'
 
 const routes = [
+    {
+        path: '/',
+        component: Home
+    },
     {
         path: '/subpages/home',
         name: 'home',
@@ -17,7 +22,7 @@ const routes = [
         path: '/subpages/aboutus',
         name: 'aboutUs',
         component: AboutUs
-        
+
     },
     {
         path: '/subpages/services',
@@ -44,26 +49,31 @@ const routes = [
         name: 'faq',
         component: FAQ
     },
+    {
+        path: '/subpages/login',
+        name: 'login',
+        component: Login
+    }
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
-  routes,
+    history: createWebHistory(),
+    routes,
 
-  scrollBehavior(to, from, savedPosition) {
-    if (savedPosition) {
-      return savedPosition
+    scrollBehavior(to, from, savedPosition) {
+        if (savedPosition) {
+            return savedPosition
+        }
+
+        if (to.hash) {
+            return {
+                el: to.hash,
+                behavior: 'smooth',
+            }
+        }
+
+        return { top: 0 }
     }
-
-    if (to.hash) {
-      return {
-        el: to.hash,
-        behavior: 'smooth',
-      }
-    }
-
-    return { top: 0 }
-  }
 })
 
 export default router

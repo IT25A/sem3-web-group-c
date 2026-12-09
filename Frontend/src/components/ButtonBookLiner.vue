@@ -1,20 +1,23 @@
 <template>
-  <button class="liner-btn" @click="LinerClick">
+  <button class="liner-btn" @click="buttonClick">
     <slot />
   </button>
 </template>
 
 <script setup lang="ts">
-import "@/assets/main.css";
 import { useRouter } from 'vue-router';
 
-const router = useRouter()
-const LinerClick = () => {
-  router.push({
-    path: "/subpages/jobs"
-  })
-}
-// Reaktive Variablen oder Logik hier einfügen
+const props = defineProps<{
+  to?: string;
+}>();
+
+const router = useRouter();
+
+const buttonClick = () => {
+  if (props.to) {
+    router.push({ path: props.to });
+  }
+};
 </script>
 
 <style scoped>
