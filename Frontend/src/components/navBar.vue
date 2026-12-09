@@ -75,6 +75,10 @@ const { isDark } = storeToRefs(themeChange)
   padding: 10px 24px;
   display: flex;
   align-items: center;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+
 }
 
 .navibar-right {
