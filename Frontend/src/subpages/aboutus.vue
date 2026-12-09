@@ -55,6 +55,7 @@ import { ref, onMounted } from 'vue'
 // Reaktive Variablen oder Logik hier einfügen
 </script>
 
+
 <style scoped>
 .page-container {
   background-color: var(--bg-page);
@@ -113,7 +114,7 @@ import { ref, onMounted } from 'vue'
   color: var(--text-primary);
 }
 
-/* 2. WER WIR SIND (Estilo tarjeta con borde lateral morado como services-info) */
+/* 2. WER WIR SIND */
 .aboutus-content {
   background-color: var(--bg-page);
   border: 2px solid var(--shadow-brutal);
@@ -138,7 +139,7 @@ import { ref, onMounted } from 'vue'
   margin: 0;
 }
 
-/* 3. UNSERE MISSION (Bloque destacado con acento lima) */
+/* 3. UNSERE MISSION */
 .aboutus-mission {
   background-color: var(--bg-page);
   border: 2px solid var(--shadow-brutal);
@@ -163,7 +164,7 @@ import { ref, onMounted } from 'vue'
   margin: 0;
 }
 
-/* 4. WARUM WIR? (Grid de tarjetas con sombra morada y hover lima) */
+/* 4. WARUM WIR? */
 .aboutus-why h2 {
   font-size: 2rem;
   font-weight: 800;
@@ -206,7 +207,7 @@ import { ref, onMounted } from 'vue'
   margin: 0;
 }
 
-/* 5. COMMUNITY (Bloque morado igual al CTA de book-service) */
+/* 5. COMMUNITY */
 .aboutus-community {
   background-color: var(--accent-purple-deep);
   color: var(--text-on-dark);

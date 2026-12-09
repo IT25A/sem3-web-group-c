@@ -199,163 +199,14 @@
 
   <!-- 4. SERVICES SECTION -->
   <section class="services-section">
-    <div class="services-container">
-      <div class="services-left">
-        <p class="services-subtitle">MEHR ALS NUR ANSTEHEN</p>
-        <h2 class="services-headline">
-          Alles für die<br />
-          perfekte<br />
-          Queue.
-        </h2>
-        <p class="services-description">
-          Bestelle Essen, Regenschutz oder eine Powerbank direkt dazu. Dein
-          Queue-Pro nimmt alles vor Ort entgegen.
-        </p>
-        <button class="services-cta-btn">Service zusammenstellen</button>
-      </div>
-
-      <div class="services-grid">
-        <!-- Karte 1: Live Updates -->
-        <div class="service-card">
-          <div class="service-card-top">
-            <div class="service-icon-box icon-green">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <polyline points="9 12 11 14 15 10"></polyline>
-              </svg>
-            </div>
-            <span class="service-price">4,90 €</span>
-          </div>
-          <div class="service-card-body">
-            <h3 class="service-title">Live Updates</h3>
-            <p class="service-desc">
-              Foto- und Statusupdates alle 60 Minuten bis zur Platzübergabe.
-            </p>
-          </div>
-          <span class="service-tag">EINMALIG</span>
-        </div>
-
-        <!-- Karte 2: Regenschutz -->
-        <div class="service-card">
-          <div class="service-card-top">
-            <div class="service-icon-box icon-purple">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <span class="service-price">7,00 €</span>
-          </div>
-          <div class="service-card-body">
-            <h3 class="service-title">Regenschutz</h3>
-            <p class="service-desc">
-              Regenponcho und wasserdichte Sitzunterlage für wechselhaftes
-              Wetter.
-            </p>
-          </div>
-          <span class="service-tag">PRO SET</span>
-        </div>
-
-        <!-- Karte 3: Powerbank -->
-        <div class="service-card">
-          <div class="service-card-top">
-            <div class="service-icon-box icon-peach">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <span class="service-price">8,00 €</span>
-          </div>
-          <div class="service-card-body">
-            <h3 class="service-title">Powerbank</h3>
-            <p class="service-desc">
-              Voll geladene Leih-Powerbank inklusive Rückgabe nach der Übergabe.
-            </p>
-          </div>
-          <span class="service-tag">EINMALIG</span>
-        </div>
-
-        <!-- Karte 4: Snack Box -->
-        <div class="service-card">
-          <div class="service-card-top">
-            <div class="service-icon-box icon-lime">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
-                <path d="M7 2v20"></path>
-                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
-              </svg>
-            </div>
-            <span class="service-price">14,90 €</span>
-          </div>
-          <div class="service-card-body">
-            <h3 class="service-title">Snack Box</h3>
-            <p class="service-desc">
-              Wasser, Obst und zwei Snacks direkt an deinen Platz in der
-              Schlange.
-            </p>
-          </div>
-          <span class="service-tag">PRO BOX</span>
-        </div>
-      </div>
-    </div>
+   <Services_options :compact="true" :limit="4" services-route="/subpages/services#services-options" />
   </section>
 
-  <!-- 5. GEPRÜFT & BEWERTET / LINER SECTION -->
-  <section class="verified-liners-section">
-    <div class="liners-container">
-      <div class="liners-header">
-        <p class="liners-subtitle">GEPRÜFT &amp; BEWERTET</p>
-        <h2 class="liners-headline">Dein Platz ist in guten Händen.</h2>
-      </div>
-
-      <p v-if="linersError" class="feed-error">{{ linersError }}</p>
-      <p v-else-if="linersLoading">Lade Liner...</p>
-
-      <div v-else class="liners-grid">
-        <article v-for="liner in liners" :key="liner.id" class="liner-card">
-          <div class="liner-card-top">
-            <div class="liner-avatar" :class="`avatar-${liner.avatar_theme}`">
-              {{ liner.initials }}
-            </div>
-            <span v-if="liner.verified" class="verified-badge">
-              ✓ Verifiziert
-            </span>
-          </div>
-
-          <div class="liner-identity">
-            <h3 class="liner-name">{{ liner.name }}</h3>
-            <div class="liner-meta">
-              <span class="liner-city">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                {{ liner.city }}
-              </span>
-              <span class="liner-rating">
-                <span class="star" aria-hidden="true">★</span>
-                <strong>{{ Number(liner.rating).toFixed(1) }}</strong>
-              </span>
-            </div>
-          </div>
-
-          <p class="liner-bio">{{ liner.bio }}</p>
-
-          <div class="liner-card-footer">
-            <span class="liner-jobs">{{ liner.jobs_count }} Jobs</span>
-            <span class="liner-rate">{{
-              Number(liner.hourly_rate).toFixed(2).replace(".", ",")
-            }}
-              €/Std.</span>
-          </div>
-        </article>
-      </div>
-    </div>
+ <!-- REVIEWS -->
+  <section class="reviews">
+    <Reviews compact :limit="3" />
   </section>
+
 </template>
 
 <script setup lang="ts">
@@ -363,6 +214,8 @@ import { ref, onMounted } from "vue";
 import "@/assets/main.css";
 import buttonBookLiner from "@/components/ButtonBookLiner.vue";
 import countdown from "@/components/countdown.vue";
+import Reviews from "@/components/reviews.vue";
+import Services_options from "@/components/services_options.vue";
 
 interface ConcertEvent {
   id: number;
