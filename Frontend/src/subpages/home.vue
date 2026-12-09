@@ -303,59 +303,11 @@
     </div>
   </section>
 
-  <!-- 5. GEPRÜFT & BEWERTET / LINER SECTION -->
-  <section class="verified-liners-section">
-    <div class="liners-container">
-      <div class="liners-header">
-        <p class="liners-subtitle">GEPRÜFT &amp; BEWERTET</p>
-        <h2 class="liners-headline">Dein Platz ist in guten Händen.</h2>
-      </div>
-
-      <p v-if="linersError" class="feed-error">{{ linersError }}</p>
-      <p v-else-if="linersLoading">Lade Liner...</p>
-
-      <div v-else class="liners-grid">
-        <article v-for="liner in liners" :key="liner.id" class="liner-card">
-          <div class="liner-card-top">
-            <div class="liner-avatar" :class="`avatar-${liner.avatar_theme}`">
-              {{ liner.initials }}
-            </div>
-            <span v-if="liner.verified" class="verified-badge">
-              ✓ Verifiziert
-            </span>
-          </div>
-
-          <div class="liner-identity">
-            <h3 class="liner-name">{{ liner.name }}</h3>
-            <div class="liner-meta">
-              <span class="liner-city">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                {{ liner.city }}
-              </span>
-              <span class="liner-rating">
-                <span class="star" aria-hidden="true">★</span>
-                <strong>{{ Number(liner.rating).toFixed(1) }}</strong>
-              </span>
-            </div>
-          </div>
-
-          <p class="liner-bio">{{ liner.bio }}</p>
-
-          <div class="liner-card-footer">
-            <span class="liner-jobs">{{ liner.jobs_count }} Jobs</span>
-            <span class="liner-rate">{{
-              Number(liner.hourly_rate).toFixed(2).replace(".", ",")
-            }}
-              €/Std.</span>
-          </div>
-        </article>
-      </div>
-    </div>
+ <!-- REVIEWS -->
+  <section class="reviews">
+    <Reviews compact :limit="3" />
   </section>
+
 </template>
 
 <script setup lang="ts">
@@ -363,6 +315,7 @@ import { ref, onMounted } from "vue";
 import "@/assets/main.css";
 import buttonBookLiner from "@/components/ButtonBookLiner.vue";
 import countdown from "@/components/countdown.vue";
+import Reviews from "@/components/reviews.vue";
 
 interface ConcertEvent {
   id: number;
