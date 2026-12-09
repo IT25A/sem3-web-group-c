@@ -675,7 +675,32 @@ function getEventById(req, res) {
     dateLabel: formatEventDate(event.event_date),
   });
 }
+//Ruf alle Reviews ab, die in der Datenbank gespeichert sind
+function getAllReviews(req, res) {
+  const reviews = db
+    .prepare(
+      `
+      SELECT
+        r.id,
+        r.rating,
+        r.comment,
+        u.name AS author,
+        u.initials AS initials,
+        b.city AS city,
+        b.category AS category,
+        b.title AS venue,
+        rev.name AS liner
+      FROM reviews r
+      JOIN users u ON r.reviewer_id = u.id
+      JOIN users rev ON r.reviewee_id = rev.id
+      JOIN bookings b ON r.booking_id = b.id
+      ORDER BY r.id ASC
+    `,
+    )
+    .all();
 
+  res.status(200).json(reviews);
+}
 // ============================================================================
 // ROUTEN-REGISTRIERUNG
 // ============================================================================
@@ -691,6 +716,7 @@ app.post("/api/bookings", requireBasicAuth, createBooking);
 app.put("/api/bookings/:id", requireBasicAuth, updateBooking);
 app.delete("/api/bookings/:id", requireBasicAuth, deleteBooking);
 
+app.get("/api/reviews", getAllReviews);
 app.get("/api/users/:id/reviews", getReviewsForUser);
 app.post("/api/reviews", requireBasicAuth, createReview);
 

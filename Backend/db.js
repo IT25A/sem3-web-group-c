@@ -65,7 +65,7 @@ function initDatabase() {
       booking_id INTEGER NOT NULL,
       reviewer_id INTEGER NOT NULL,
       reviewee_id INTEGER NOT NULL,
-      rating INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
+      rating REAL NOT NULL CHECK (rating >= 1 AND rating <= 5),
       comment TEXT NOT NULL,
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE,
@@ -152,6 +152,133 @@ function seedInitialData() {
       17.0,
       "liner",
     );
+    // 2. Die 9 Kunden für die Reviews (IDs 4–12, alle mit role = 'customer')
+    insertUser.run(
+      "Lukas M.",
+      "lukas@example.de",
+      hashPassword("demo1234"),
+      "LM",
+      "lm",
+      1,
+      "Köln",
+      5.0,
+      "",
+      0,
+      15.0,
+      "customer",
+    );
+    insertUser.run(
+      "Hannah W.",
+      "hannah@example.de",
+      hashPassword("demo1234"),
+      "HW",
+      "hw",
+      1,
+      "Berlin",
+      5.0,
+      "",
+      0,
+      15.0,
+      "customer",
+    );
+    insertUser.run(
+      "Tim B.",
+      "tim@example.de",
+      hashPassword("demo1234"),
+      "TB",
+      "tb",
+      1,
+      "Hamburg",
+      5.0,
+      "",
+      0,
+      15.0,
+      "customer",
+    );
+    insertUser.run(
+      "Sophie K.",
+      "sophie@example.de",
+      hashPassword("demo1234"),
+      "SK",
+      "sk",
+      1,
+      "Berlin",
+      5.0,
+      "",
+      0,
+      15.0,
+      "customer",
+    );
+    insertUser.run(
+      "David R.",
+      "david@example.de",
+      hashPassword("demo1234"),
+      "DR",
+      "dr",
+      1,
+      "Köln",
+      5.0,
+      "",
+      0,
+      15.0,
+      "customer",
+    );
+    insertUser.run(
+      "Clara N.",
+      "clara@example.de",
+      hashPassword("demo1234"),
+      "CN",
+      "cn",
+      1,
+      "Berlin",
+      5.0,
+      "",
+      0,
+      15.0,
+      "customer",
+    );
+    insertUser.run(
+      "Maximilian F.",
+      "maximilian@example.de",
+      hashPassword("demo1234"),
+      "MF",
+      "mf",
+      1,
+      "Köln",
+      5.0,
+      "",
+      0,
+      15.0,
+      "customer",
+    );
+    insertUser.run(
+      "Lea S.",
+      "lea@example.de",
+      hashPassword("demo1234"),
+      "LS",
+      "ls",
+      1,
+      "Berlin",
+      5.0,
+      "",
+      0,
+      15.0,
+      "customer",
+    );
+    insertUser.run(
+      "Janis P.",
+      "janis@example.de",
+      hashPassword("demo1234"),
+      "JP",
+      "jp",
+      1,
+      "Hamburg",
+      5.0,
+      "",
+      0,
+      15.0,
+      "customer",
+    );
 
     // Zwei Beispiel-Aufträge, damit GET /api/bookings direkt Daten liefert
     const insertBooking = db.prepare(`
@@ -162,29 +289,121 @@ function seedInitialData() {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 
+    // Zusätzliche Buchungen (IDs 3–11), damit booking_id 3..11 in den 9 Reviews existiert
     insertBooking.run(
+      4,
       1,
-      null,
-      "VVK-Schlange vor der Uber Arena",
-      "Bitte ab 07:30 Uhr vorne anstellen, ich löse dich um 10:30 Uhr ab.",
-      "Berlin",
-      "Konzert",
-      "2026-12-15 07:30",
+      "Lanxess Arena",
+      "Warteschlange sichern für Konzert-Einlass.",
+      "Köln",
+      "Konzerte",
+      "2026-11-01 16:00",
       3,
-      54.0,
-      "open",
+      57.0,
+      "completed",
     );
 
     insertBooking.run(
-      3,
+      5,
       2,
-      "Bürgeramt Mitte – Wartemarke ziehen",
-      "Früh morgens vor Öffnung anstellen für spontane Terminvergabe.",
+      "Uber Arena",
+      "Einlass-Spot vor der Show halten.",
       "Berlin",
-      "Behörde",
-      "2026-12-10 07:00",
+      "Show",
+      "2026-11-03 17:00",
       2,
       36.0,
+      "completed",
+    );
+
+    insertBooking.run(
+      6,
+      3,
+      "Reeperbahn",
+      "Festival-Schlange am Eingang betreuen.",
+      "Hamburg",
+      "Festivals",
+      "2026-11-05 15:00",
+      3,
+      51.0,
+      "completed",
+    );
+
+    insertBooking.run(
+      7,
+      2,
+      "Velodrom",
+      "Erste Reihe beim Konzert sichern.",
+      "Berlin",
+      "Konzerte",
+      "2026-11-08 15:30",
+      3,
+      54.0,
+      "completed",
+    );
+
+    insertBooking.run(
+      8,
+      1,
+      "Tanzbrunnen",
+      "Open-Air Festival-Einlass abwarten.",
+      "Köln",
+      "Festivals",
+      "2026-11-10 14:00",
+      3,
+      57.0,
+      "completed",
+    );
+
+    insertBooking.run(
+      9,
+      3,
+      "Tempodrom",
+      "Platz am Einlass für Festival sichern.",
+      "Berlin",
+      "Festivals",
+      "2026-11-12 16:30",
+      2,
+      34.0,
+      "completed",
+    );
+
+    insertBooking.run(
+      10,
+      1,
+      "Palladium",
+      "Konzert-Warteschlange bei Regen halten.",
+      "Köln",
+      "Konzerte",
+      "2026-11-15 16:00",
+      3,
+      57.0,
+      "completed",
+    );
+
+    insertBooking.run(
+      11,
+      2,
+      "Waldbühne",
+      "Frühzeitigen Einlass zum Konzert sichern.",
+      "Berlin",
+      "Konzerte",
+      "2026-11-18 15:00",
+      3,
+      54.0,
+      "completed",
+    );
+
+    insertBooking.run(
+      12,
+      3,
+      "Stadtpark",
+      "Open-Air Festival-Schlange übernehmen.",
+      "Hamburg",
+      "Festivals",
+      "2026-11-20 14:30",
+      3,
+      51.0,
       "completed",
     );
 
@@ -193,13 +412,68 @@ function seedInitialData() {
       INSERT INTO reviews (booking_id, reviewer_id, reviewee_id, rating, comment)
       VALUES (?, ?, ?, ?, ?)
     `);
-
     insertReview.run(
-      2,
       3,
-      2,
+      4,
+      1,
+      5.0,
+      "Aylin hat mir den besten Platz in der Schlange gesichert! Sogar Powerbank und Decke dabei – super entspannt.",
+    );
+    insertReview.run(
+      4,
       5,
-      "Super zuverlässig! Mila war schon 15 Minuten vorher da und hat mich durchgehend informiert.",
+      2,
+      4.9,
+      "Super lieb und mega pünktlich! Dank Mila und ihren Live-Updates war die Wartezeit komplett gerettet.",
+    );
+    insertReview.run(
+      5,
+      6,
+      3,
+      4.8,
+      "Jonas war absolut verlässlich und hat mir stundenlang die Wartezeit gespart. Kennt die Eingänge in- und auswendig.",
+    );
+    insertReview.run(
+      6,
+      7,
+      2,
+      5.0,
+      "Erste Reihe ohne stundenlang in der Kälte zu stehen. Die Übergabe lief auf die Minute genau ab!",
+    );
+    insertReview.run(
+      7,
+      8,
+      1,
+      4.9,
+      "Mega unkomplizierte Kommunikation über die App. Würde ich beim nächsten großen Open-Air sofort wieder buchen.",
+    );
+    insertReview.run(
+      8,
+      9,
+      3,
+      5.0,
+      "Alles wie besprochen und mega freundlich. Hat uns direkt am richtigen Eingang in Empfang genommen.",
+    );
+    insertReview.run(
+      9,
+      10,
+      1,
+      4.9,
+      "Trotz Regen total gut gelaunt geblieben und den Spot gehalten. Absoluter Lebensretter nach der Arbeit!",
+    );
+    insertReview.run(
+      10,
+      11,
+      2,
+      5.0,
+      "Perfektes Timing und super sympathisch. Konnten dadurch ganz entspannt anreisen und hatten top Plätze.",
+    );
+    insertReview.run(
+      11,
+      12,
+      3,
+      4.8,
+      "Klare Empfehlung! Kein Stress beim Einlass und ständig kurze Updates per Chat.",
     );
     // Beispiel-Events für den Live Event Feed
     const insertEvent = db.prepare(`
