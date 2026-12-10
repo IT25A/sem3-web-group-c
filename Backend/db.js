@@ -413,63 +413,63 @@ function seedInitialData() {
       VALUES (?, ?, ?, ?, ?)
     `);
     insertReview.run(
-      3,
+      1,
       4,
       1,
       5.0,
       "Aylin hat mir den besten Platz in der Schlange gesichert! Sogar Powerbank und Decke dabei – super entspannt.",
     );
     insertReview.run(
-      4,
+      2,
       5,
       2,
       4.9,
       "Super lieb und mega pünktlich! Dank Mila und ihren Live-Updates war die Wartezeit komplett gerettet.",
     );
     insertReview.run(
-      5,
+      3,
       6,
       3,
       4.8,
       "Jonas war absolut verlässlich und hat mir stundenlang die Wartezeit gespart. Kennt die Eingänge in- und auswendig.",
     );
     insertReview.run(
-      6,
+      4,
       7,
       2,
       5.0,
       "Erste Reihe ohne stundenlang in der Kälte zu stehen. Die Übergabe lief auf die Minute genau ab!",
     );
     insertReview.run(
-      7,
+      5,
       8,
       1,
       4.9,
       "Mega unkomplizierte Kommunikation über die App. Würde ich beim nächsten großen Open-Air sofort wieder buchen.",
     );
     insertReview.run(
-      8,
+      6,
       9,
       3,
       5.0,
       "Alles wie besprochen und mega freundlich. Hat uns direkt am richtigen Eingang in Empfang genommen.",
     );
     insertReview.run(
-      9,
+      7,
       10,
       1,
       4.9,
       "Trotz Regen total gut gelaunt geblieben und den Spot gehalten. Absoluter Lebensretter nach der Arbeit!",
     );
     insertReview.run(
-      10,
+      8,
       11,
       2,
       5.0,
       "Perfektes Timing und super sympathisch. Konnten dadurch ganz entspannt anreisen und hatten top Plätze.",
     );
     insertReview.run(
-      11,
+      9,
       12,
       3,
       4.8,
