@@ -16,28 +16,56 @@
       <div class="navibar-right">
         <ul class="nav-Right">
           <li>
-            <ButtonBookLiner to="/subpages/login">Liner buchen</ButtonBookLiner>
+            <ButtonBookLiner to="/subpages/myprofile"
+              >Liner buchen</ButtonBookLiner
+            >
           </li>
           <li>
             <ButtonLogin>Login</ButtonLogin>
           </li>
           <li>
-            <button type="button" class="theme-toggle" @click="themeChange.toggleTheme"
-              :aria-label="isDark ? 'Zu Light Mode wechseln' : 'Zu Dark Mode wechseln'"
-              :title="isDark ? 'Light Mode aktivieren' : 'Dark Mode aktivieren'">
-
+            <button
+              type="button"
+              class="theme-toggle"
+              @click="themeChange.toggleTheme"
+              :aria-label="
+                isDark ? 'Zu Light Mode wechseln' : 'Zu Dark Mode wechseln'
+              "
+              :title="isDark ? 'Light Mode aktivieren' : 'Dark Mode aktivieren'"
+            >
               <!-- Grafiken vom System holen-->
               <!-- Sonne (wird im Dark-Mode angezeigt) -->
-              <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                v-if="isDark"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <circle cx="12" cy="12" r="4" />
                 <path
-                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
               </svg>
 
               <!-- Mond (wird im Light-Mode angezeigt) -->
-              <svg v-else xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                v-else
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
 
                 <!-- Alternativ: Grafiken hinterlegen:
@@ -49,19 +77,18 @@
           </li>
         </ul>
       </div>
-
     </nav>
   </div>
 </template>
 
 <script setup lang="ts">
-import ButtonBookLiner from './ButtonBookLiner.vue'
-import ButtonLogin from './ButtonLogin.vue';
-import { storeToRefs } from 'pinia';
-import { themeChangeStore } from '@/stores/themeStore.ts';
+import ButtonBookLiner from "./ButtonBookLiner.vue";
+import ButtonLogin from "./ButtonLogin.vue";
+import { storeToRefs } from "pinia";
+import { themeChangeStore } from "@/stores/themeStore.ts";
 
-const themeChange = themeChangeStore()
-const { isDark } = storeToRefs(themeChange)
+const themeChange = themeChangeStore();
+const { isDark } = storeToRefs(themeChange);
 
 // Reaktive Variablen oder Logik hier einfügen
 </script>
@@ -78,7 +105,6 @@ const { isDark } = storeToRefs(themeChange)
   position: fixed;
   top: 0;
   z-index: 1000;
-
 }
 
 .navibar-right {
@@ -138,7 +164,10 @@ const { isDark } = storeToRefs(themeChange)
   box-shadow: 4px 4px 0px var(--shadow-brutal);
 
   cursor: pointer;
-  transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease,
+    opacity 0.2s ease;
 }
 
 .theme-toggle:hover {
