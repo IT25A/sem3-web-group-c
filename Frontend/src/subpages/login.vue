@@ -4,7 +4,6 @@
       <div class="login-header">
         <span class="login-badge">Willkommen zurück</span>
         <h1>Einloggen</h1>
-        <p>Melde dich an, um deine Queue-Buchungen und Jobs zu verwalten.</p>
       </div>
 
       <form class="login-form" @submit.prevent="handleLogin">
@@ -32,7 +31,7 @@
       <div class="login-footer">
         <p>
           Noch kein Konto?
-          <RouterLink to="/register" class="register-link">Jetzt registrieren</RouterLink>
+          <RouterLink to="/subpages/registration" class="registration-link">Jetzt registrieren</RouterLink>
         </p>
       </div>
     </div>

@@ -8,6 +8,7 @@ import Jobs from "./subpages/jobs.vue";
 import FAQ from "./subpages/faq.vue";
 import Login from "./subpages/login.vue";
 import MyProfile from "./subpages/myprofile.vue";
+import Registration from "./subpages/registration.vue";
 
 const routes = [
   {
@@ -58,6 +59,11 @@ const routes = [
     path: "/subpages/myprofile",
     name: "myProfile",
     component: MyProfile,
+  },
+  {
+    path: "/subpages/registration",
+    name: "registration",
+    component: Registration,
   },
 ];
 

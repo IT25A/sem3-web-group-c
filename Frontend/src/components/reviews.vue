@@ -8,23 +8,10 @@
 
       <div v-if="!compact" class="reviews-toolbar">
         <div class="filter-bar">
-          <button
-            type="button"
-            class="filter-main-btn"
-            :class="{ 'has-active': activeFilterCount > 0 }"
-            @click="openFilterDrawer('menu')"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+          <button type="button" class="filter-main-btn" :class="{ 'has-active': activeFilterCount > 0 }"
+            @click="openFilterDrawer('menu')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="4" y1="6" x2="20" y2="6" />
               <circle cx="9" cy="6" r="2" />
               <line x1="4" y1="12" x2="20" y2="12" />
@@ -38,92 +25,40 @@
             </span>
           </button>
 
-          <button
-            type="button"
-            class="quick-filter-btn"
-            :class="{ active: !!selectedCategory }"
-            @click="openFilterDrawer('category')"
-          >
+          <button type="button" class="quick-filter-btn" :class="{ active: !!selectedCategory }"
+            @click="openFilterDrawer('category')">
             <span>{{ selectedCategory || "Kategorie" }}</span>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
 
-          <button
-            type="button"
-            class="quick-filter-btn"
-            :class="{ active: !!selectedCity }"
-            @click="openFilterDrawer('city')"
-          >
+          <button type="button" class="quick-filter-btn" :class="{ active: !!selectedCity }"
+            @click="openFilterDrawer('city')">
             <span>{{ selectedCity || "Stadt" }}</span>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
 
-          <button
-            type="button"
-            class="quick-filter-btn"
-            :class="{ active: !!selectedLiner }"
-            @click="openFilterDrawer('liner')"
-          >
+          <button type="button" class="quick-filter-btn" :class="{ active: !!selectedLiner }"
+            @click="openFilterDrawer('liner')">
             <span>{{ selectedLiner || "Liner" }}</span>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
 
-          <button
-            type="button"
-            class="quick-filter-btn"
-            :class="{ active: minRating > 0 }"
-            @click="openFilterDrawer('rating')"
-          >
+          <button type="button" class="quick-filter-btn" :class="{ active: minRating > 0 }"
+            @click="openFilterDrawer('rating')">
             <span>{{
               minRating > 0 ? `Ab ${minRating.toFixed(1)}` : "Bewertung"
             }}</span>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
@@ -139,23 +74,10 @@
             </select>
           </div>
 
-          <button
-            type="button"
-            class="write-review-btn"
-            @click="$emit('open-review-form')"
-          >
+          <button type="button" class="write-review-btn" @click="$emit('open-review-form')">
             <span>Bewertung schreiben</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="12" y1="5" x2="12" y2="19" />
               <line x1="5" y1="12" x2="19" y2="12" />
             </svg>
@@ -164,33 +86,17 @@
       </div>
 
       <div class="reviews-grid">
-        <article
-          v-for="(review, index) in visibleReviews"
-          :key="review.id"
-          class="review-card"
-          :class="`accent-${index % 3}`"
-        >
+        <article v-for="(review, index) in visibleReviews" :key="review.id" class="review-card"
+          :class="`accent-${index % 3}`">
           <div class="review-card-top">
-            <span
-              class="review-rating"
-              :aria-label="`${review.rating} von 5 Punkten`"
-            >
+            <span class="review-rating" :aria-label="`${review.rating} von 5 Punkten`">
               <span class="review-score">{{ review.rating.toFixed(1) }}</span> /
               5.0
             </span>
 
             <span v-if="review.verified" class="verified-badge">
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
               <span>Verifiziert</span>
@@ -198,17 +104,9 @@
           </div>
 
           <blockquote class="review-quote">
-            <svg
-              class="quote-svg"
-              width="28"
-              height="28"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
+            <svg class="quote-svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
-                d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v7c0 2.21-1.79 4-4 4v-2c1.1 0 2-.9 2-2v-3zm9 0h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v7c0 2.21-1.79 4-4 4v-2c1.1 0 2-.9 2-2v-3z"
-              />
+                d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v7c0 2.21-1.79 4-4 4v-2c1.1 0 2-.9 2-2v-3zm9 0h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v7c0 2.21-1.79 4-4 4v-2c1.1 0 2-.9 2-2v-3z" />
             </svg>
             <p>„{{ review.comment }}“</p>
           </blockquote>
@@ -233,17 +131,8 @@
       <div v-if="compact" class="load-more-wrapper">
         <RouterLink :to="reviewsRoute" class="load-more-btn">
           <span>Mehr Reviews lesen</span>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg>
@@ -252,20 +141,9 @@
 
       <div v-else-if="remainingCount > 0" class="load-more-wrapper">
         <button type="button" class="load-more-btn" @click="loadMore">
-          <span
-            >Weitere Bewertungen laden ({{ remainingCount }} verbleibend)</span
-          >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
+          <span>Weitere Bewertungen laden ({{ remainingCount }} verbleibend)</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="12" y1="5" x2="12" y2="19" />
             <polyline points="19 12 12 19 5 12" />
           </svg>
@@ -275,24 +153,10 @@
       <div v-if="drawerOpen" class="filter-backdrop" @click.self="closeDrawer">
         <aside class="filter-drawer" aria-label="Filteroptionen">
           <div class="drawer-header">
-            <button
-              v-if="drawerStep !== 'menu'"
-              type="button"
-              class="drawer-back-btn"
-              aria-label="Zurück"
-              @click="drawerStep = 'menu'"
-            >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+            <button v-if="drawerStep !== 'menu'" type="button" class="drawer-back-btn" aria-label="Zurück"
+              @click="drawerStep = 'menu'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6" />
               </svg>
             </button>
@@ -302,23 +166,9 @@
               {{ drawerTitle }}
             </span>
 
-            <button
-              type="button"
-              class="drawer-close-btn"
-              aria-label="Schließen"
-              @click="closeDrawer"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+            <button type="button" class="drawer-close-btn" aria-label="Schließen" @click="closeDrawer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="18" y1="6" x2="6" y2="18" />
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
@@ -326,115 +176,59 @@
           </div>
 
           <div v-if="drawerStep === 'menu'" class="drawer-list">
-            <button
-              type="button"
-              class="drawer-row"
-              @click="drawerStep = 'category'"
-            >
+            <button type="button" class="drawer-row" @click="drawerStep = 'category'">
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Kategorie</span>
                 <span class="drawer-row-value">{{
                   selectedCategory || "Alle"
                 }}</span>
               </span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
             </button>
 
-            <button
-              type="button"
-              class="drawer-row"
-              @click="drawerStep = 'city'"
-            >
+            <button type="button" class="drawer-row" @click="drawerStep = 'city'">
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Stadt</span>
                 <span class="drawer-row-value">{{
                   selectedCity || "Alle Städte"
                 }}</span>
               </span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
             </button>
 
-            <button
-              type="button"
-              class="drawer-row"
-              @click="drawerStep = 'venue'"
-            >
+            <button type="button" class="drawer-row" @click="drawerStep = 'venue'">
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Veranstaltungsort</span>
                 <span class="drawer-row-value">{{
                   selectedVenue || "Alle Orte"
                 }}</span>
               </span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
             </button>
 
-            <button
-              type="button"
-              class="drawer-row"
-              @click="drawerStep = 'liner'"
-            >
+            <button type="button" class="drawer-row" @click="drawerStep = 'liner'">
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Liner</span>
                 <span class="drawer-row-value">{{
                   selectedLiner || "Alle Liner"
                 }}</span>
               </span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
             </button>
 
-            <button
-              type="button"
-              class="drawer-row"
-              @click="drawerStep = 'rating'"
-            >
+            <button type="button" class="drawer-row" @click="drawerStep = 'rating'">
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Bewertung</span>
                 <span class="drawer-row-value">
@@ -445,17 +239,8 @@
                   }}
                 </span>
               </span>
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
             </button>
@@ -464,94 +249,51 @@
               <span class="drawer-row-main">
                 <span class="drawer-row-label">Nur verifizierte Buchungen</span>
               </span>
-              <input
-                v-model="onlyVerified"
-                type="checkbox"
-                class="drawer-checkbox"
-              />
+              <input v-model="onlyVerified" type="checkbox" class="drawer-checkbox" />
             </label>
           </div>
 
           <div v-else-if="drawerStep === 'category'" class="drawer-options">
-            <button
-              v-for="cat in categoryOptions"
-              :key="cat"
-              type="button"
-              class="drawer-option-btn"
-              :class="{
-                selected: selectedCategory === (cat === 'Alle' ? '' : cat),
-              }"
-              @click="pickCategory(cat === 'Alle' ? '' : cat)"
-            >
+            <button v-for="cat in categoryOptions" :key="cat" type="button" class="drawer-option-btn" :class="{
+              selected: selectedCategory === (cat === 'Alle' ? '' : cat),
+            }" @click="pickCategory(cat === 'Alle' ? '' : cat)">
               <span>{{ cat }}</span>
             </button>
           </div>
 
           <div v-else-if="drawerStep === 'city'" class="drawer-options">
-            <button
-              v-for="city in cityOptions"
-              :key="city"
-              type="button"
-              class="drawer-option-btn"
-              :class="{
-                selected: selectedCity === (city === 'Alle' ? '' : city),
-              }"
-              @click="pickCity(city === 'Alle' ? '' : city)"
-            >
+            <button v-for="city in cityOptions" :key="city" type="button" class="drawer-option-btn" :class="{
+              selected: selectedCity === (city === 'Alle' ? '' : city),
+            }" @click="pickCity(city === 'Alle' ? '' : city)">
               <span>{{ city }}</span>
             </button>
           </div>
 
           <div v-else-if="drawerStep === 'venue'" class="drawer-options">
-            <button
-              v-for="venue in venueOptions"
-              :key="venue"
-              type="button"
-              class="drawer-option-btn"
-              :class="{
-                selected: selectedVenue === (venue === 'Alle' ? '' : venue),
-              }"
-              @click="pickVenue(venue === 'Alle' ? '' : venue)"
-            >
+            <button v-for="venue in venueOptions" :key="venue" type="button" class="drawer-option-btn" :class="{
+              selected: selectedVenue === (venue === 'Alle' ? '' : venue),
+            }" @click="pickVenue(venue === 'Alle' ? '' : venue)">
               <span>{{ venue }}</span>
             </button>
           </div>
 
           <div v-else-if="drawerStep === 'liner'" class="drawer-options">
-            <button
-              v-for="liner in linerOptions"
-              :key="liner"
-              type="button"
-              class="drawer-option-btn"
-              :class="{
-                selected: selectedLiner === (liner === 'Alle' ? '' : liner),
-              }"
-              @click="pickLiner(liner === 'Alle' ? '' : liner)"
-            >
+            <button v-for="liner in linerOptions" :key="liner" type="button" class="drawer-option-btn" :class="{
+              selected: selectedLiner === (liner === 'Alle' ? '' : liner),
+            }" @click="pickLiner(liner === 'Alle' ? '' : liner)">
               <span>{{ liner }}</span>
             </button>
           </div>
 
           <div v-else-if="drawerStep === 'rating'" class="drawer-options">
-            <button
-              v-for="opt in ratingOptions"
-              :key="opt.value"
-              type="button"
-              class="drawer-option-btn"
-              :class="{ selected: minRating === opt.value }"
-              @click="pickRating(opt.value)"
-            >
+            <button v-for="opt in ratingOptions" :key="opt.value" type="button" class="drawer-option-btn"
+              :class="{ selected: minRating === opt.value }" @click="pickRating(opt.value)">
               <span>{{ opt.label }}</span>
             </button>
           </div>
 
           <div class="drawer-footer">
-            <button
-              v-if="activeFilterCount > 0"
-              type="button"
-              class="drawer-reset-btn"
-              @click="resetFilters"
-            >
+            <button v-if="activeFilterCount > 0" type="button" class="drawer-reset-btn" @click="resetFilters">
               Zurücksetzen
             </button>
             <button type="button" class="drawer-apply-btn" @click="closeDrawer">
@@ -855,7 +597,7 @@ function loadMore() {
 
 .filter-count-pill {
   background-color: var(--accent-purple-deep, #5b21b6);
-  color: #ffffff;
+  color: var(--btn-primary-bg);
   font-size: 11px;
   font-weight: 700;
   padding: 2px 7px;
