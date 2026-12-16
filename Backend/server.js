@@ -227,8 +227,85 @@ function getUserById(req, res) {
   res.status(200).json(user);
 }
 
+/**
+ * Aktualisiert das Profil des eingeloggten Nutzers.
+ * @param {import('express').Request} req - Enthält :id und optionale Felder (name, city, bio, hourly_rate).
+ * @param {import('express').Response} res - Sendet das aktualisierte Nutzerprofil.
+ */
+function updateUser(req, res) {
+  const userId = Number(req.params.id);
+
+  const user = db.prepare("SELECT * FROM users WHERE id = ?").get(userId);
+  if (!user) {
+    return res.status(404).json({ error: "Nutzer nicht gefunden." });
+  }
+
+  if (userId !== req.user.id) {
+    return res
+      .status(403)
+      .json({ error: "Du darfst nur dein eigenes Profil bearbeiten." });
+  }
+
+  const { name, city, bio, hourly_rate } = req.body;
+  const updatedName = name ? name.trim() : user.name;
+
+  // Initialen ggf. neu berechnen, falls der Name geändert wurde
+  const nameParts = updatedName.split(" ");
+  let updatedInitials = nameParts[0].charAt(0).toUpperCase();
+  if (nameParts.length > 1) {
+    updatedInitials += nameParts[nameParts.length - 1].charAt(0).toUpperCase();
+  }
+
+  const stmt = db.prepare(`
+    UPDATE users
+    SET name = ?, initials = ?, city = ?, bio = ?, hourly_rate = ?
+    WHERE id = ?
+  `);
+
+  stmt.run(
+    updatedName,
+    updatedInitials,
+    city ? city.trim() : user.city,
+    bio !== undefined ? bio : user.bio,
+    hourly_rate !== undefined ? Number(hourly_rate) : user.hourly_rate,
+    userId,
+  );
+
+  const updatedUser = db
+    .prepare(`
+      SELECT id, name, email, initials, avatar_theme, verified, city, rating, bio, jobs_count, hourly_rate, role
+      FROM users WHERE id = ?
+    `)
+    .get(userId);
+
+  res.status(200).json(updatedUser);
+}
+
+/**
+ * Löscht das Profil des eingeloggten Nutzers.
+ * @param {import('express').Request} req - Enthält :id als URL-Parameter.
+ * @param {import('express').Response} res - Bestätigungsmeldung oder Fehlercode.
+ */
+function deleteUser(req, res) {
+  const userId = Number(req.params.id);
+
+  const user = db.prepare("SELECT id FROM users WHERE id = ?").get(userId);
+  if (!user) {
+    return res.status(404).json({ error: "Nutzer nicht gefunden." });
+  }
+
+  if (userId !== req.user.id) {
+    return res
+      .status(403)
+      .json({ error: "Du darfst nur dein eigenes Profil löschen." });
+  }
+
+  db.prepare("DELETE FROM users WHERE id = ?").run(userId);
+  res.status(200).json({ message: "Nutzerprofil erfolgreich gelöscht." });
+}
+
 // ============================================================================
-// 2. AUFTRÄGE / BOOKINGS (5 Endpoints: CRUD + Filter + Pagination)
+// 2. AUFTRÄGE / BOOKINGS (7 Endpoints: CRUD + Filter + Pagination)
 // ============================================================================
 
 /**
@@ -479,7 +556,7 @@ function deleteBooking(req, res) {
 }
 
 // ============================================================================
-// 3. BEWERTUNGEN / REVIEWS (2 Endpoints)
+// 3. BEWERTUNGEN / REVIEWS (4 Endpoints)
 // ============================================================================
 
 /**
@@ -561,6 +638,96 @@ function createReview(req, res) {
     .get(Number(result.lastInsertRowid));
   res.status(201).json(createdReview);
 }
+
+/**
+ * Berechnet die Durchschnittsbewertung eines Nutzers neu und speichert sie.
+ */
+function recalculateUserRating(userId) {
+  const avgData = db
+    .prepare(
+      "SELECT AVG(rating) AS avgRating FROM reviews WHERE reviewee_id = ?",
+    )
+    .get(userId);
+
+  const newRating =
+    avgData && avgData.avgRating !== null
+      ? Math.round(avgData.avgRating * 10) / 10
+      : 0;
+
+  db.prepare("UPDATE users SET rating = ? WHERE id = ?").run(
+    newRating,
+    userId,
+  );
+}
+
+/**
+ * Aktualisiert eine bestehende Bewertung (nur durch den Verfasser erlaubt).
+ * @param {import('express').Request} req - Enthält :id sowie rating und/oder comment.
+ * @param {import('express').Response} res - Sendet die aktualisierte Bewertung.
+ */
+function updateReview(req, res) {
+  const reviewId = Number(req.params.id);
+
+  const review = db.prepare("SELECT * FROM reviews WHERE id = ?").get(reviewId);
+  if (!review) {
+    return res.status(404).json({ error: "Bewertung nicht gefunden." });
+  }
+
+  if (review.reviewer_id !== req.user.id) {
+    return res
+      .status(403)
+      .json({ error: "Du darfst nur deine eigenen Bewertungen bearbeiten." });
+  }
+
+  const { rating, comment } = req.body;
+  const updatedRating = rating !== undefined ? Number(rating) : review.rating;
+
+  if (updatedRating < 1 || updatedRating > 5) {
+    return res
+      .status(400)
+      .json({ error: "Die Bewertung muss zwischen 1 und 5 Sternen liegen." });
+  }
+
+  const updatedComment = comment !== undefined ? comment.trim() : review.comment;
+
+  db.prepare(
+    "UPDATE reviews SET rating = ?, comment = ? WHERE id = ?",
+  ).run(updatedRating, updatedComment, reviewId);
+
+  recalculateUserRating(review.reviewee_id);
+
+  const updatedReview = db
+    .prepare("SELECT * FROM reviews WHERE id = ?")
+    .get(reviewId);
+  res.status(200).json(updatedReview);
+}
+
+/**
+ * Löscht eine bestehende Bewertung (nur durch den Verfasser erlaubt).
+ * @param {import('express').Request} req - Enthält :id als URL-Parameter.
+ * @param {import('express').Response} res - Bestätigungsmeldung oder Fehlercode.
+ */
+function deleteReview(req, res) {
+  const reviewId = Number(req.params.id);
+
+  const review = db.prepare("SELECT * FROM reviews WHERE id = ?").get(reviewId);
+  if (!review) {
+    return res.status(404).json({ error: "Bewertung nicht gefunden." });
+  }
+
+  if (review.reviewer_id !== req.user.id) {
+    return res
+      .status(403)
+      .json({ error: "Du darfst nur deine eigenen Bewertungen löschen." });
+  }
+
+  db.prepare("DELETE FROM reviews WHERE id = ?").run(reviewId);
+  recalculateUserRating(review.reviewee_id);
+
+  res.status(200).json({ message: "Bewertung erfolgreich gelöscht." });
+}
+
+
 // ============================================================================
 // 4. EVENTS Filter, Pagination, Data Fetching
 // ============================================================================
@@ -709,6 +876,8 @@ app.post("/api/auth/register", registerUser);
 app.post("/api/auth/login", loginUser);
 app.get("/api/users", getAllUsers);
 app.get("/api/users/:id", getUserById);
+app.put("/api/users/:id", requireBasicAuth, updateUser);
+app.delete("/api/users/:id", requireBasicAuth, deleteUser);
 
 app.get("/api/bookings", getAllBookings);
 app.get("/api/bookings/:id", getBookingById);
@@ -719,6 +888,8 @@ app.delete("/api/bookings/:id", requireBasicAuth, deleteBooking);
 app.get("/api/reviews", getAllReviews);
 app.get("/api/users/:id/reviews", getReviewsForUser);
 app.post("/api/reviews", requireBasicAuth, createReview);
+app.put("/api/reviews/:id", requireBasicAuth, updateReview);
+app.delete("/api/reviews/:id", requireBasicAuth, deleteReview);
 
 app.get("/api/events", getAllEvents);
 app.get("/api/events/:id", getEventById);
