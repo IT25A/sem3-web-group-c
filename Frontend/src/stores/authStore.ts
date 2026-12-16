@@ -11,6 +11,16 @@ export interface UserProfile {
     hourly_rate: number;
 }
 
+// Hilfsfunktion damit setSession bei Passwörtern mit Umlaut oder Sonderzeichen nicht abstürzt
+function encodeBase64Utf8(value: string): string {
+    const bytes = new TextEncoder().encode(value);
+    let binary = '';
+    for (const byte of bytes) {
+        binary += String.fromCharCode(byte);
+    }
+    return btoa(binary);
+}
+
 export const useAuthStore = defineStore('auth', () => {
     // 1. Beim Laden vorhandene Daten aus dem localStorage holen
     const savedUser = localStorage.getItem('bbl_user');
@@ -46,7 +56,7 @@ export const useAuthStore = defineStore('auth', () => {
     function setSession(user: UserProfile, email: string, password: string) {
         currentUser.value = user;
         // Erzeugt aus "aylin@example.de:demo1234" den Base64-String für Basic Auth
-        authHeader.value = 'Basic ' + btoa(`${email}:${password}`);
+        authHeader.value = 'Basic ' + encodeBase64Utf8(`${email}:${password}`);
     }
 
     function logout() {

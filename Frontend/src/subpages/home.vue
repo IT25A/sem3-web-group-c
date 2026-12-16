@@ -13,12 +13,8 @@
           wartet schon auf dich – Snacks, Updates und gute Sicht inklusive
         </p>
         <div class="btnhook">
-          <buttonBookLiner>
-            <span>Liner buchen</span>
-          </buttonBookLiner>
-          <buttonBookLiner>
-            <span>Wie es funktioniert</span>
-          </buttonBookLiner>
+          <ButtonBookLiner to="/subpages/myprofile">Liner buchen</ButtonBookLiner>
+          <ButtonChangePage @click="scrollToSection('how-it-works')">Wie es funktioniert</ButtonChangePage>
         </div>
         <div class="sellpoint">
           <p>⏳ 48h stornierbar</p>
@@ -26,14 +22,11 @@
           <p>🔒 Sicher bezahlt</p>
         </div>
       </div>
-
       <div class="right">
         <h2 class="TheWeeknd">The Weeknd</h2>
         <h3 class="countdown-title">Countdown bis Einlass</h3>
         <countdown />
-        <buttonBookLiner>
-          <span>SERVICE BUCHEN</span>
-        </buttonBookLiner>
+        <ButtonBookLiner to="/subpages/myprofile">SERVICE BUCHEN</ButtonBookLiner>
       </div>
     </div>
   </section>
@@ -42,7 +35,7 @@
   <section class="howitworks-section">
     <div class="page-container">
       <div class="how-it-works-text">
-        <p class="subtitle">Wie es funktioniert</p>
+        <p id="how-it-works" class="subtitle">Wie es funktioniert</p>
         <h2 class="section-headline">
           DREI SCHRITTE <br />
           <span class="highlight">NULL WARTEZEITEN</span>
@@ -126,7 +119,7 @@
             <p class="date">{{ event.dateLabel }}</p>
           </div>
           <div class="card-actions">
-            <button type="button" class="book-btn">Buchen</button>
+            <ButtonBookLiner to="/subpages/myprofile">Buchen</ButtonBookLiner>
             <button type="button" class="secondary-btn" @click="openEventDetail(event.id)">
               Details
             </button>
@@ -188,7 +181,7 @@
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="book-btn">Buchen</button>
+          <ButtonBookLiner to="/subpages/myprofile">Buchen</ButtonBookLiner>
           <button type="button" class="secondary-btn" @click="selectedEvent = null">
             Schließen
           </button>
@@ -199,10 +192,10 @@
 
   <!-- 4. SERVICES SECTION -->
   <section class="services-section">
-   <Services_options :compact="true" :limit="4" services-route="/subpages/services#services-options" />
+    <Services_options :compact="true" :limit="4" services-route="/subpages/services#services-options" />
   </section>
 
- <!-- REVIEWS -->
+  <!-- REVIEWS -->
   <section class="reviews">
     <Reviews compact :limit="3" />
   </section>
@@ -212,7 +205,8 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 import "@/assets/main.css";
-import buttonBookLiner from "@/components/ButtonBookLiner.vue";
+import ButtonBookLiner from "@/components/ButtonBookLiner.vue";
+import ButtonChangePage from "@/components/ButtonChangePage.vue";
 import countdown from "@/components/countdown.vue";
 import Reviews from "@/components/reviews.vue";
 import Services_options from "@/components/services_options.vue";
@@ -260,6 +254,13 @@ const genre = ref("");
 const liners = ref<LinerUser[]>([]);
 const linersLoading = ref(false);
 const linersError = ref<string | null>(null);
+
+const scrollToSection = (id: string) => {
+  const element = document.getElementById(id);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+};
 
 /**
  * Lädt Events mit Pagination und 3 Filtern über GET /api/events.
@@ -1330,5 +1331,9 @@ span {
   .services-headline {
     font-size: 38px;
   }
+}
+
+#how-it-works {
+  scroll-margin-top: 100px;
 }
 </style>

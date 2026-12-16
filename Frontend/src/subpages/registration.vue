@@ -29,11 +29,16 @@
                         required />
                 </div>
 
-                <!-- Platzhalter für Fehlermeldungen -->
+                <div class="form-group">
+                    <label for="city">Stadt</label>
+                    <input id="city" v-model="city" type="text" placeholder="z. B. Berlin, Köln, Hamburg" required />
+                </div>
+
+
                 <p v-if="errorMessage" class="error-msg">{{ errorMessage }}</p>
 
-                <button type="submit" class="submit-btn">
-                    Konto erstellen
+                <button type="submit" class="submit-btn" :disabled="isLoading">
+                    {{ isLoading ? 'Konto wird erstellt...' : 'Konto erstellen' }}
                 </button>
             </form>
 
@@ -49,16 +54,68 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '@/stores/authStore'; // <-- Pfad ggf. an euren Store-Ordner anpassen
+
+const REGISTER_URL = 'http://localhost:3000/api/auth/register'; // <-- Ggf. an eure Backend-Route anpassen
+
+const router = useRouter();
+const authStore = useAuthStore();
 
 const name = ref('');
 const email = ref('');
+const city = ref('');
 const password = ref('');
 const confirmPassword = ref('');
 const errorMessage = ref('');
+const isLoading = ref(false);
 
-const handleRegistration = () => {
-    // Logik folgt später :)
-    console.log('Registrierung:', { name: name.value, email: email.value });
+const handleRegistration = async () => {
+    errorMessage.value = '';
+
+    if (password.value !== confirmPassword.value) {
+        errorMessage.value = 'Die Passwörter stimmen nicht überein.';
+        return;
+    }
+
+    if (password.value.length < 6) {
+        errorMessage.value = 'Das Passwort muss mindestens 6 Zeichen lang sein.';
+        return;
+    }
+
+    isLoading.value = true;
+
+    try {
+        const response = await fetch(REGISTER_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                name: name.value.trim(),
+                email: email.value.trim(),
+                city: city.value.trim(),
+                password: password.value
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            errorMessage.value = data.error || data.message || 'Registrierung fehlgeschlagen.';
+            return;
+        }
+
+        // Direkt nach der Registrierung im Store & localStorage einloggen
+        const userProfile = data.user || data;
+        authStore.setSession(userProfile, email.value.trim(), password.value);
+
+        router.push('/subpages/login');
+    } catch (err) {
+        errorMessage.value = 'Server nicht erreichbar. Läuft das Backend auf Port 3000?';
+    } finally {
+        isLoading.value = false;
+    }
 };
 </script>
 

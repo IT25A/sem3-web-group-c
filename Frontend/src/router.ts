@@ -9,6 +9,7 @@ import FAQ from "./subpages/faq.vue";
 import Login from "./subpages/login.vue";
 import MyProfile from "./subpages/myprofile.vue";
 import Registration from "./subpages/registration.vue";
+import { useAuthStore } from "./stores/authStore";
 
 const routes = [
   {
@@ -85,6 +86,14 @@ const router = createRouter({
 
     return { top: 0 };
   },
+});
+
+router.beforeEach((to) => {
+  const authStore = useAuthStore();
+
+  if (to.path === '/subpages/myprofile' && !authStore.currentUser) {
+    return '/subpages/login';
+  }
 });
 
 export default router;

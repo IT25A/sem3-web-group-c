@@ -1,4 +1,8 @@
 <template>
+  <button class="logout-btn" type="button" @click="handleLogout">
+    Ausloggen
+  </button>
+
   <section class="meine-seite" aria-labelledby="ms-title">
     <header class="ms-head">
       <p class="ms-kicker">Mein Konto</p>
@@ -24,14 +28,8 @@
     </dl>
 
     <div class="ms-tabs" role="group" aria-label="Buchungen filtern">
-      <button
-        v-for="f in filters"
-        :key="f.key"
-        type="button"
-        class="ms-tab"
-        :aria-pressed="activeFilter === f.key"
-        @click="activeFilter = f.key"
-      >
+      <button v-for="f in filters" :key="f.key" type="button" class="ms-tab" :aria-pressed="activeFilter === f.key"
+        @click="activeFilter = f.key">
         {{ f.label }}
       </button>
     </div>
@@ -50,11 +48,7 @@
             <p class="ms-when">{{ longDate(b.eventDate) }}</p>
 
             <div class="ms-liner">
-              <span
-                class="ms-avatar"
-                :class="`av-${b.liner.avatar}`"
-                aria-hidden="true"
-              >
+              <span class="ms-avatar" :class="`av-${b.liner.avatar}`" aria-hidden="true">
                 {{ b.liner.name[0] }}
               </span>
               <span>
@@ -81,42 +75,22 @@
 
             <template v-if="b.status === 'gebucht'">
               <template v-if="canCancel(b)">
-                <button
-                  v-if="confirmId !== b.id"
-                  type="button"
-                  class="ms-btn ghost"
-                  @click="confirmId = b.id"
-                >
+                <button v-if="confirmId !== b.id" type="button" class="ms-btn ghost" @click="confirmId = b.id">
                   Stornieren ({{ hoursUntilEvent(b) }} Std bis Event)
                 </button>
-                <div
-                  v-else
-                  class="ms-confirm"
-                  role="alertdialog"
-                  aria-label="Stornierung bestätigen"
-                >
+                <div v-else class="ms-confirm" role="alertdialog" aria-label="Stornierung bestätigen">
                   <p>Wirklich stornieren?</p>
                   <div>
-                    <button
-                      type="button"
-                      class="ms-btn"
-                      @click="cancelBooking(b)"
-                    >
+                    <button type="button" class="ms-btn" @click="cancelBooking(b)">
                       Ja, stornieren
                     </button>
-                    <button
-                      type="button"
-                      class="ms-btn ghost"
-                      @click="confirmId = null"
-                    >
+                    <button type="button" class="ms-btn ghost" @click="confirmId = null">
                       Nein
                     </button>
                   </div>
                 </div>
               </template>
-              <span v-else class="ms-meta"
-                >Stornierfrist (&lt; 48 Std) abgelaufen</span
-              >
+              <span v-else class="ms-meta">Stornierfrist (&lt; 48 Std) abgelaufen</span>
             </template>
           </div>
         </article>
@@ -131,6 +105,16 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from "vue";
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '@/stores/authStore';
+
+const router = useRouter();
+const authStore = useAuthStore();
+
+const handleLogout = () => {
+  authStore.logout(); // Löscht User & Auth-Header im Store + localStorage
+  router.push('/subpages/home'); // Leitet zur Login-Seite weiter
+};
 
 // ==========================================
 // 1. TYPEN
@@ -715,5 +699,33 @@ h1 {
   .ms-confirm div {
     justify-content: flex-start;
   }
+}
+
+.logout-btn {
+  position: absolute;
+  top: 5.5rem;
+  right: 1.5rem;
+
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-weight: 700;
+  font-family: sans-serif;
+  padding: 12px 24px;
+  border: 2px solid var(--shadow-brutal);
+  border-radius: 9999px;
+  /* Macht die Form pillenartig */
+
+  box-shadow: 4px 4px 0px var(--shadow-brutal);
+
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+/* Klick-Effekt: Der Button drückt sich nach unten */
+.logout-btn:active {
+  box-shadow: 0px 0px 0px var(--shadow-brutal);
+  transform: translate(4px, 4px);
 }
 </style>
