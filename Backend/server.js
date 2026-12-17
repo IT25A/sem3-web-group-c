@@ -272,10 +272,12 @@ function updateUser(req, res) {
   );
 
   const updatedUser = db
-    .prepare(`
+    .prepare(
+      `
       SELECT id, name, email, initials, avatar_theme, verified, city, rating, bio, jobs_count, hourly_rate, role
       FROM users WHERE id = ?
-    `)
+    `,
+    )
     .get(userId);
 
   res.status(200).json(updatedUser);
@@ -309,76 +311,6 @@ function deleteUser(req, res) {
 // ============================================================================
 
 /**
- * Ruft Aufträge mit komplexem Filter (city, category, status, maxPrice) und Pagination ab.
- * @param {import('express').Request} req - Query-Parameter: city, category, status, maxPrice, page, limit.
- * @param {import('express').Response} res - Gefilterte Aufträge inkl. Pagination-Metadaten.
- * @returns {void}
- */
-function getAllBookings(req, res) {
-  const { city, category, status, maxPrice } = req.query;
-  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-  const limit = Math.max(1, parseInt(req.query.limit, 10) || 6);
-  const offset = (page - 1) * limit;
-
-  const conditions = [];
-  const params = [];
-
-  if (city) {
-    conditions.push("LOWER(b.city) = LOWER(?)");
-    params.push(city);
-  }
-
-  if (category) {
-    conditions.push("LOWER(b.category) = LOWER(?)");
-    params.push(category);
-  }
-
-  if (status) {
-    conditions.push("LOWER(b.status) = LOWER(?)");
-    params.push(status);
-  }
-
-  if (maxPrice) {
-    conditions.push("b.offered_price <= ?");
-    params.push(Number(maxPrice));
-  }
-
-  let whereClause = "";
-  if (conditions.length > 0) {
-    whereClause = "WHERE " + conditions.join(" AND ");
-  }
-
-  const countQuery = `SELECT COUNT(*) AS total FROM bookings b ${whereClause}`;
-  const totalItems = db.prepare(countQuery).get(...params).total;
-  const totalPages = Math.ceil(totalItems / limit);
-
-  const dataQuery = `
-    SELECT
-      b.*,
-      c.name AS customer_name,
-      w.name AS waiter_name
-    FROM bookings b
-    JOIN users c ON b.customer_id = c.id
-    LEFT JOIN users w ON b.waiter_id = w.id
-    ${whereClause}
-    ORDER BY b.id DESC
-    LIMIT ? OFFSET ?
-  `;
-
-  const bookings = db.prepare(dataQuery).all(...params, limit, offset);
-
-  res.status(200).json({
-    data: bookings,
-    pagination: {
-      page,
-      limit,
-      totalItems,
-      totalPages,
-    },
-  });
-}
-
-/**
  * Ruft einen einzelnen Auftrag anhand seiner ID ab.
  * @param {import('express').Request} req - Enthält :id als URL-Parameter.
  * @param {import('express').Response} res - Auftragsdetails oder 404.
@@ -391,10 +323,17 @@ function getBookingById(req, res) {
     SELECT
       b.*,
       c.name AS customer_name,
-      w.name AS waiter_name
+      w.name AS waiter_name,
+      w.rating AS liner_rating,
+      w.verified AS liner_verified,
+      w.avatar_theme AS liner_avatar,
+      e.artist AS event_artist,
+      e.venue AS event_venue,
+      e.event_date AS event_date
     FROM bookings b
     JOIN users c ON b.customer_id = c.id
     LEFT JOIN users w ON b.waiter_id = w.id
+    LEFT JOIN events e ON b.event_id = e.id
     WHERE b.id = ?
   `,
     )
@@ -406,7 +345,6 @@ function getBookingById(req, res) {
 
   res.status(200).json(booking);
 }
-
 /**
  * Erstellt einen neuen Ansteh-Auftrag für den eingeloggten Nutzer.
  * @param {import('express').Request} req - Enthält Auftragsdaten im Body und req.user aus Basic-Auth.
@@ -420,46 +358,122 @@ function createBooking(req, res) {
     city,
     category,
     date,
+    start_time,
     duration_hours,
     offered_price,
+    event_id,
+    waiter_id,
   } = req.body;
 
-  if (
-    !title ||
-    !description ||
-    !city ||
-    !category ||
-    !date ||
-    !duration_hours ||
-    !offered_price
-  ) {
-    return res
-      .status(400)
-      .json({ error: "Bitte alle Auftragsfelder vollständig ausfüllen." });
+  let linkedEvent = null;
+  if (event_id !== undefined && event_id !== null && event_id !== "") {
+    linkedEvent = db
+      .prepare("SELECT * FROM events WHERE id = ?")
+      .get(Number(event_id));
+    if (!linkedEvent) {
+      return res
+        .status(404)
+        .json({ error: "Ausgewähltes Event nicht gefunden." });
+    }
   }
+
+  let assignedWaiterId = null;
+  if (waiter_id !== undefined && waiter_id !== null && waiter_id !== "") {
+    const liner = db
+      .prepare("SELECT id FROM users WHERE id = ?")
+      .get(Number(waiter_id));
+    if (!liner) {
+      return res
+        .status(404)
+        .json({ error: "Ausgewählter Liner nicht gefunden." });
+    }
+    if (liner.id === req.user.id) {
+      return res.status(400).json({
+        error: "Du kannst deinen eigenen Auftrag nicht als Liner buchen.",
+      });
+    }
+    assignedWaiterId = liner.id;
+  }
+
+  const finalTitle =
+    (title && String(title).trim()) ||
+    (linkedEvent ? `${linkedEvent.artist} – ${linkedEvent.venue}` : "");
+  const finalCity =
+    (city && String(city).trim()) || (linkedEvent ? linkedEvent.city : "");
+  const finalDescription =
+    (description && String(description).trim()) ||
+    (linkedEvent
+      ? `Ansteh-Service für ${linkedEvent.venue}`
+      : "Ansteh-Auftrag");
+  const finalCategory =
+    (category && String(category).trim()) ||
+    (linkedEvent ? linkedEvent.genre : "Event");
+  const finalDate =
+    date || (linkedEvent ? linkedEvent.event_date : new Date().toISOString());
+  const finalStartTime = start_time ? String(start_time).trim() : null;
+  const finalDuration = duration_hours ? Number(duration_hours) : 3;
+  const finalPrice = offered_price !== undefined ? Number(offered_price) : NaN;
+
+  if (
+    !finalTitle ||
+    !finalCity ||
+    !finalDate ||
+    !finalDuration ||
+    Number.isNaN(finalPrice) ||
+    finalPrice <= 0
+  ) {
+    return res.status(400).json({
+      error: "Bitte Event/Titel, Stadt, Datum, Dauer und Preis angeben.",
+    });
+  }
+
+  const initialStatus = assignedWaiterId ? "booked" : "open";
 
   const stmt = db.prepare(`
     INSERT INTO bookings (
-      customer_id, waiter_id, title, description, city,
-      category, date, duration_hours, offered_price, status
+      customer_id, waiter_id, event_id, title, description, city,
+      category, date, start_time, duration_hours, offered_price, status
     )
-    VALUES (?, NULL, ?, ?, ?, ?, ?, ?, ?, 'open')
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   const result = stmt.run(
     req.user.id,
-    title.trim(),
-    description.trim(),
-    city.trim(),
-    category.trim(),
-    date,
-    Number(duration_hours),
-    Number(offered_price),
+    assignedWaiterId,
+    linkedEvent ? linkedEvent.id : null,
+    finalTitle,
+    finalDescription,
+    finalCity,
+    finalCategory,
+    finalDate,
+    finalStartTime,
+    finalDuration,
+    finalPrice,
+    initialStatus,
   );
 
   const createdBooking = db
-    .prepare("SELECT * FROM bookings WHERE id = ?")
+    .prepare(
+      `
+      SELECT
+        b.*,
+        c.name AS customer_name,
+        w.name AS waiter_name,
+        w.rating AS liner_rating,
+        w.verified AS liner_verified,
+        w.avatar_theme AS liner_avatar,
+        e.artist AS event_artist,
+        e.venue AS event_venue,
+        e.event_date AS event_date
+      FROM bookings b
+      JOIN users c ON b.customer_id = c.id
+      LEFT JOIN users w ON b.waiter_id = w.id
+      LEFT JOIN events e ON b.event_id = e.id
+      WHERE b.id = ?
+    `,
+    )
     .get(Number(result.lastInsertRowid));
+
   res.status(201).json(createdBooking);
 }
 
@@ -553,6 +567,103 @@ function deleteBooking(req, res) {
 
   db.prepare("DELETE FROM bookings WHERE id = ?").run(booking.id);
   res.status(200).json({ message: "Auftrag erfolgreich gelöscht." });
+}
+
+/**
+ * Ruft Aufträge mit Filter (city, category, status, maxPrice, customer_id, waiter_id, userId) und Pagination ab.
+ * @param {import('express').Request} req - Query-Parameter und Pagination.
+ * @param {import('express').Response} res - Gefilterte Aufträge inkl. Pagination-Metadaten.
+ * @returns {void}
+ */
+function getAllBookings(req, res) {
+  try {
+    const { city, category, status, maxPrice, customer_id, waiter_id, userId } =
+      req.query;
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.max(1, parseInt(req.query.limit, 10) || 6);
+    const offset = (page - 1) * limit;
+
+    const conditions = [];
+    const params = [];
+
+    if (city) {
+      conditions.push("LOWER(b.city) = LOWER(?)");
+      params.push(city);
+    }
+
+    if (category) {
+      conditions.push("LOWER(b.category) = LOWER(?)");
+      params.push(category);
+    }
+
+    if (status) {
+      conditions.push("LOWER(b.status) = LOWER(?)");
+      params.push(status);
+    }
+
+    if (maxPrice) {
+      conditions.push("b.offered_price <= ?");
+      params.push(Number(maxPrice));
+    }
+
+    if (customer_id) {
+      conditions.push("b.customer_id = ?");
+      params.push(Number(customer_id));
+    }
+
+    if (waiter_id) {
+      conditions.push("b.waiter_id = ?");
+      params.push(Number(waiter_id));
+    }
+
+    if (userId) {
+      conditions.push("(b.customer_id = ? OR b.waiter_id = ?)");
+      params.push(Number(userId), Number(userId));
+    }
+
+    let whereClause = "";
+    if (conditions.length > 0) {
+      whereClause = "WHERE " + conditions.join(" AND ");
+    }
+
+    const countQuery = `SELECT COUNT(*) AS total FROM bookings b ${whereClause}`;
+    const totalItems = db.prepare(countQuery).get(...params).total;
+    const totalPages = Math.ceil(totalItems / limit);
+
+    const dataQuery = `
+      SELECT
+        b.*,
+        c.name AS customer_name,
+        w.name AS waiter_name,
+        w.rating AS liner_rating,
+        w.verified AS liner_verified,
+        e.artist AS event_artist,
+        e.venue AS event_venue,
+        e.event_date AS event_date
+      FROM bookings b
+      JOIN users c ON b.customer_id = c.id
+      LEFT JOIN users w ON b.waiter_id = w.id
+      LEFT JOIN events e ON b.event_id = e.id
+      ${whereClause}
+      ORDER BY b.id DESC
+      LIMIT ? OFFSET ?
+    `;
+
+    const bookings = db.prepare(dataQuery).all(...params, limit, offset);
+
+    res.status(200).json({
+      data: bookings,
+      pagination: {
+        page,
+        limit,
+        totalItems,
+        totalPages,
+      },
+    });
+  } catch (err) {
+    console.error("Fehler in getAllBookings:", err);
+    res.status(500).json({ error: err.message || "Interner Serverfehler" });
+  }
 }
 
 // ============================================================================
@@ -654,10 +765,7 @@ function recalculateUserRating(userId) {
       ? Math.round(avgData.avgRating * 10) / 10
       : 0;
 
-  db.prepare("UPDATE users SET rating = ? WHERE id = ?").run(
-    newRating,
-    userId,
-  );
+  db.prepare("UPDATE users SET rating = ? WHERE id = ?").run(newRating, userId);
 }
 
 /**
@@ -688,11 +796,14 @@ function updateReview(req, res) {
       .json({ error: "Die Bewertung muss zwischen 1 und 5 Sternen liegen." });
   }
 
-  const updatedComment = comment !== undefined ? comment.trim() : review.comment;
+  const updatedComment =
+    comment !== undefined ? comment.trim() : review.comment;
 
-  db.prepare(
-    "UPDATE reviews SET rating = ?, comment = ? WHERE id = ?",
-  ).run(updatedRating, updatedComment, reviewId);
+  db.prepare("UPDATE reviews SET rating = ?, comment = ? WHERE id = ?").run(
+    updatedRating,
+    updatedComment,
+    reviewId,
+  );
 
   recalculateUserRating(review.reviewee_id);
 
@@ -726,7 +837,6 @@ function deleteReview(req, res) {
 
   res.status(200).json({ message: "Bewertung erfolgreich gelöscht." });
 }
-
 
 // ============================================================================
 // 4. EVENTS Filter, Pagination, Data Fetching

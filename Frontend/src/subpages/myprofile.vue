@@ -28,8 +28,14 @@
     </dl>
 
     <div class="ms-tabs" role="group" aria-label="Buchungen filtern">
-      <button v-for="f in filters" :key="f.key" type="button" class="ms-tab" :aria-pressed="activeFilter === f.key"
-        @click="activeFilter = f.key">
+      <button
+        v-for="f in filters"
+        :key="f.key"
+        type="button"
+        class="ms-tab"
+        :aria-pressed="activeFilter === f.key"
+        @click="activeFilter = f.key"
+      >
         {{ f.label }}
       </button>
     </div>
@@ -48,7 +54,11 @@
             <p class="ms-when">{{ longDate(b.eventDate) }}</p>
 
             <div class="ms-liner">
-              <span class="ms-avatar" :class="`av-${b.liner.avatar}`" aria-hidden="true">
+              <span
+                class="ms-avatar"
+                :class="`av-${b.liner.avatar}`"
+                aria-hidden="true"
+              >
                 {{ b.liner.name[0] }}
               </span>
               <span>
@@ -75,22 +85,42 @@
 
             <template v-if="b.status === 'gebucht'">
               <template v-if="canCancel(b)">
-                <button v-if="confirmId !== b.id" type="button" class="ms-btn ghost" @click="confirmId = b.id">
+                <button
+                  v-if="confirmId !== b.id"
+                  type="button"
+                  class="ms-btn ghost"
+                  @click="confirmId = b.id"
+                >
                   Stornieren ({{ hoursUntilEvent(b) }} Std bis Event)
                 </button>
-                <div v-else class="ms-confirm" role="alertdialog" aria-label="Stornierung bestätigen">
+                <div
+                  v-else
+                  class="ms-confirm"
+                  role="alertdialog"
+                  aria-label="Stornierung bestätigen"
+                >
                   <p>Wirklich stornieren?</p>
                   <div>
-                    <button type="button" class="ms-btn" @click="cancelBooking(b)">
+                    <button
+                      type="button"
+                      class="ms-btn"
+                      @click="cancelBooking(b)"
+                    >
                       Ja, stornieren
                     </button>
-                    <button type="button" class="ms-btn ghost" @click="confirmId = null">
+                    <button
+                      type="button"
+                      class="ms-btn ghost"
+                      @click="confirmId = null"
+                    >
                       Nein
                     </button>
                   </div>
                 </div>
               </template>
-              <span v-else class="ms-meta">Stornierfrist (&lt; 48 Std) abgelaufen</span>
+              <span v-else class="ms-meta"
+                >Stornierfrist (&lt; 48 Std) abgelaufen</span
+              >
             </template>
           </div>
         </article>
@@ -105,15 +135,15 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from "vue";
-import { useRouter } from 'vue-router';
-import { useAuthStore } from '@/stores/authStore';
+import { useRouter } from "vue-router";
+import { useAuthStore } from "@/stores/authStore";
 
 const router = useRouter();
 const authStore = useAuthStore();
 
 const handleLogout = () => {
   authStore.logout(); // Löscht User & Auth-Header im Store + localStorage
-  router.push('/subpages/home'); // Leitet zur Login-Seite weiter
+  router.push("/subpages/home"); // Leitet zur Login-Seite weiter
 };
 
 // ==========================================
@@ -155,72 +185,9 @@ const API_PARAMS = {
   userId: null as number | string | null, // TODO: später echte userId aus Login/Store einsetzen
 };
 
-// true = Musteransicht mit Demo-Daten; false = live über die API laden
-const USE_DEMO_FALLBACK = true;
-
 // Stornierfrist in Stunden vor dem Event (`eventDate`)
 const CANCEL_WINDOW_HOURS = 48;
-
-// ==========================================
-// 3. MUSTER-/DEMO-DATEN
-// ==========================================
-const DEMO_BOOKINGS: BookingEntry[] = [
-  {
-    id: 1,
-    eventName: "Beispiel-Band",
-    venue: "Arena Berlin",
-    eventDate: "2027-01-17T19:30:00",
-    bookedAt: new Date(Date.now() - 30 * 36e5).toISOString(),
-    price: 76,
-    status: "gebucht",
-    liner: { id: 1, name: "Mia K.", rating: 4.9, verified: true, avatar: "mk" },
-  },
-  {
-    id: 2,
-    eventName: "Sängerin Beispiel",
-    venue: "Olympiastadion Berlin",
-    eventDate: "2027-02-03T20:00:00",
-    bookedAt: new Date(Date.now() - 5 * 864e5).toISOString(),
-    price: 62,
-    status: "gebucht",
-    liner: {
-      id: 2,
-      name: "Jonas B.",
-      rating: 4.8,
-      verified: true,
-      avatar: "jr",
-    },
-  },
-  {
-    id: 3,
-    eventName: "Rockband Beispiel",
-    venue: "Messe Köln",
-    eventDate: "2026-11-28T19:00:00",
-    bookedAt: new Date(Date.now() - 20 * 864e5).toISOString(),
-    price: 58,
-    status: "erledigt",
-    liner: {
-      id: 3,
-      name: "Leyla S.",
-      rating: 5.0,
-      verified: true,
-      avatar: "as",
-    },
-  },
-  {
-    id: 4,
-    eventName: "DJ Beispiel",
-    venue: "Halle Hamburg",
-    eventDate: "2027-01-09T21:00:00",
-    bookedAt: new Date(Date.now() - 3 * 864e5).toISOString(),
-    price: 44,
-    status: "storniert",
-    liner: { id: 1, name: "Mia K.", rating: 4.9, verified: true, avatar: "mk" },
-  },
-];
-
-const bookings = ref<BookingEntry[]>([...DEMO_BOOKINGS]);
-
+const bookings = ref<BookingEntry[]>([]);
 const filters: Array<{ key: BookingStatus; label: string }> = [
   { key: "gebucht", label: "Anstehend" },
   { key: "erledigt", label: "Erledigt" },
@@ -247,9 +214,13 @@ let timer: ReturnType<typeof setInterval> | undefined;
 function buildBookingsUrl(): string {
   const url = new URL(`${API_BASE_URL}${API_ENDPOINTS.bookings}`);
   url.searchParams.set("limit", String(API_PARAMS.limit));
-
-  if (API_PARAMS.userId !== null && API_PARAMS.userId !== "") {
-    url.searchParams.set("userId", String(API_PARAMS.userId));
+  const currentUserId = authStore.currentUser?.id ?? API_PARAMS.userId;
+  if (
+    currentUserId !== null &&
+    currentUserId !== undefined &&
+    currentUserId !== ""
+  ) {
+    url.searchParams.set("userId", String(currentUserId));
   }
 
   return url.toString();
@@ -257,7 +228,8 @@ function buildBookingsUrl(): string {
 
 function getAuthHeaders(): Record<string, string> {
   const headers: Record<string, string> = {};
-  const authHeader = localStorage.getItem("authHeader");
+  const authHeader =
+    authStore.authHeader || localStorage.getItem("bbl_auth_header");
   if (authHeader) {
     headers.Authorization = authHeader;
   }
@@ -272,9 +244,9 @@ function mapApiStatus(rawStatus: unknown): BookingStatus {
 }
 
 function mapBookingFromApi(raw: Record<string, unknown>): BookingEntry {
-  const linerName = String(raw.linerName ?? raw.waiter_name ?? "Liner offen");
+  const linerName = String(raw.waiter_name ?? raw.linerName ?? "Liner offen");
   const avatarKey =
-    String(raw.linerAvatar ?? "") ||
+    String(raw.liner_avatar ?? raw.linerAvatar ?? "") ||
     linerName
       .split(" ")
       .map((part) => part[0] ?? "")
@@ -283,32 +255,51 @@ function mapBookingFromApi(raw: Record<string, unknown>): BookingEntry {
       .slice(0, 2) ||
     "as";
 
+  const eventName = String(
+    raw.event_artist ?? raw.title ?? raw.eventName ?? "Event",
+  );
+  const venue = String(
+    raw.event_venue ?? raw.city ?? raw.venue ?? "Location folgt",
+  );
+  const rawDate = String(
+    raw.event_date ?? raw.date ?? new Date().toISOString(),
+  );
+  const eventDate =
+    raw.start_time && !rawDate.includes("T")
+      ? `${rawDate}T${String(raw.start_time)}:00`
+      : rawDate;
+
+  let status = mapApiStatus(raw.status);
+  const eventTime = new Date(eventDate).getTime();
+  if (
+    status === "gebucht" &&
+    !Number.isNaN(eventTime) &&
+    eventTime < Date.now()
+  ) {
+    status = "erledigt";
+  }
+
   return {
     id: Number(raw.id ?? 0),
-    eventName: String(raw.eventName ?? raw.title ?? "Event"),
-    venue: String(raw.venue ?? raw.city ?? "Location folgt"),
-    eventDate: String(raw.eventDate ?? raw.date ?? new Date().toISOString()),
+    eventName,
+    venue,
+    eventDate,
     bookedAt: String(
       raw.bookedAt ?? raw.created_at ?? new Date().toISOString(),
     ),
-    price: Number(raw.price ?? raw.offered_price ?? 0),
-    status: mapApiStatus(raw.status),
+    price: Number(raw.offered_price ?? raw.price ?? 0),
+    status,
     liner: {
-      id: Number(raw.linerId ?? raw.waiter_id ?? 0),
+      id: Number(raw.waiter_id ?? raw.linerId ?? 0),
       name: linerName,
-      rating: Number(raw.linerRating ?? 4.9),
-      verified: Boolean(raw.linerVerified ?? raw.waiter_name),
+      rating: Number(raw.liner_rating ?? raw.linerRating ?? 5.0),
+      verified: Boolean(raw.liner_verified ?? raw.waiter_name),
       avatar: avatarKey,
     },
   };
 }
 
 async function loadBookingsFromApi(): Promise<void> {
-  if (USE_DEMO_FALLBACK) {
-    bookings.value = [...DEMO_BOOKINGS];
-    return;
-  }
-
   try {
     const res = await fetch(buildBookingsUrl(), {
       headers: getAuthHeaders(),
@@ -328,8 +319,8 @@ async function loadBookingsFromApi(): Promise<void> {
       mapBookingFromApi(item),
     );
   } catch (err) {
-    console.warn("API noch nicht aktiv, nutze Muster-Daten:", err);
-    bookings.value = [...DEMO_BOOKINGS];
+    console.error("Fehler beim Laden der Buchungen:", err);
+    bookings.value = [];
   }
 }
 
@@ -400,17 +391,15 @@ const longDate = (iso: string) =>
   " Uhr";
 
 async function cancelBooking(booking: BookingEntry): Promise<void> {
-  if (!USE_DEMO_FALLBACK) {
-    const res = await fetch(
-      `${API_BASE_URL}${API_ENDPOINTS.cancelBooking(booking.id)}`,
-      {
-        method: "DELETE", // TODO: später ggf. auf PATCH/POST anpassen
-        headers: getAuthHeaders(),
-      },
-    );
-    if (!res.ok) {
-      return;
-    }
+  const res = await fetch(
+    `${API_BASE_URL}${API_ENDPOINTS.cancelBooking(booking.id)}`,
+    {
+      method: "DELETE", // TODO: später ggf. auf PATCH/POST anpassen
+      headers: getAuthHeaders(),
+    },
+  );
+  if (!res.ok) {
+    return;
   }
 
   booking.status = "storniert";
