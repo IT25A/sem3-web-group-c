@@ -54,7 +54,7 @@
         </div>
       </div>
 
-      <!-- Paso 2 (ahí mismo): Resumen + elección sencilla de pago + botón corto -->
+      <!-- Schritt 2: Zusammenfassung + Zahlungsmethode -->
       <div v-else-if="isReviewing && !isConfirmed" class="card confirm-box">
         <span class="step-tag">ZAHLUNG & ABSCHLUSS</span>
         <h2>Fast fertig</h2>
@@ -105,7 +105,7 @@
         </div>
       </div>
 
-      <!-- Paso 3 (ahí mismo): Confirmación visible en la misma vista -->
+      <!-- Schritt 3: Bestätigung -->
       <div v-else class="card success-box">
         <span class="step-tag success">ERLEDIGT</span>
         <h2>Buchung erfasst</h2>
@@ -126,7 +126,7 @@
         </button>
       </div>
 
-      <!-- Columna lateral: resumen en vivo -->
+      <!-- Rechte Spalte -->
       <aside class="card summary">
         <h2>Deine Auswahl</h2>
 
@@ -169,7 +169,6 @@
       </aside>
     </div>
 
-    <!-- Aviso abajito por si dudan entre paquetes -->
     <div class="unsure-box">
       <p>
         Unsicher, welches Paket zu dir passt? Schau dir die genauen Vorteile auf unserer Services-Seite an.
