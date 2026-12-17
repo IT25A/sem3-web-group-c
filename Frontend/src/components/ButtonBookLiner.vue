@@ -17,7 +17,7 @@ const authStore = useAuthStore();
 
 const bookingClick = () => {
   if (authStore.currentUser) {
-    router.push('/subpages/myprofile');
+    router.push(props.to || '/subpages/bookliner');
   } else {
     router.push('/subpages/login');
   }

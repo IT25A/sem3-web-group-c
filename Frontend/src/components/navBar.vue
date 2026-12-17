@@ -16,7 +16,7 @@
       <div class="navibar-right">
         <ul class="nav-Right">
           <li>
-            <ButtonBookLiner to="/subpages/myprofile">Liner buchen</ButtonBookLiner>
+            <ButtonBookLiner to="/subpages/bookliner">Liner buchen</ButtonBookLiner>
 
           </li>
           <li>
