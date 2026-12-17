@@ -32,9 +32,7 @@ Kopiere zunächst die URL des Repositories.
 
 **Option B – Über das Terminal:**
 ```bash
-git clone <DEINE-REPOSITORY-URL>
-cd sem3-web-group-c
-code .
+git clone <DIE-REPOSITORY-URL>
 ```
 
 </details>
