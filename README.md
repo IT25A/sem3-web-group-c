@@ -1,20 +1,27 @@
 # ByeByeLine
-Webanwendung zur Buchung von Ansteh-Service („Linern“) für Events.
-Offizielle Vue-Dokumentation:
-https://vuejs.org/guide/introduction.html
+Webanwendung zur Buchung von Ansteh-Service („Linern“) für Events.  
+Offizielle Vue-Dokumentation: https://vuejs.org/guide/introduction.html
 
-
-## Projektstruktur
+<details open>
+<summary><strong>Projektstruktur</strong></summary>
 
 - `Backend/` – REST-API (Express, better-sqlite3, Basic Auth)
 - `Frontend/` – Web-App (Vue 3, Vite, Pinia, Vue Router)
 
-### Voraussetzungen
+</details>
+
+<details open>
+<summary><strong>Voraussetzungen</strong></summary>
 
 - [Node.js](https://nodejs.org/) (inkl. `npm`)
+- [Git](https://git-scm.com/)
+- Eine IDE, z. B. [Visual Studio Code](https://code.visualstudio.com/)
 - Zwei geöffnete Terminal-Fenster (für Backend und Frontend)
 
-#### 1. Repository klonen & in der IDE öffnen
+</details>
+
+<details open>
+<summary><strong>1. Repository klonen &amp; in der IDE öffnen</strong></summary>
 
 Kopiere zunächst die URL des Repositories.
 
@@ -28,21 +35,36 @@ Kopiere zunächst die URL des Repositories.
 git clone <DEINE-REPOSITORY-URL>
 cd sem3-web-group-c
 code .
+```
 
-## Anwendung starten
+</details>
+
+<details open>
+<summary><strong>2. Anwendung starten – Terminal 1 (Backend)</strong></summary>
 
 Öffne **zwei getrennte Terminals** im Hauptverzeichnis des Projekts (`sem3-web-group-c`).
-
-##### 2.Terminal – Backend starten
 
 ```bash
 cd Backend
 npm install
 npm run dev
+```
 
-###### 3. Terminal – Frontend starten
+Das Backend läuft anschließend unter: `http://localhost:3000`
+
+</details>
+
+<details open>
+<summary><strong>3. Anwendung starten – Terminal 2 (Frontend)</strong></summary>
+
+Klicke in VS Code auf das **`+`-Symbol** im Terminal-Bereich, um ein zweites Terminal zu öffnen:
 
 ```bash
-cd Frontend          
+cd Frontend
 npm install
 npm run dev
+```
+
+Das Frontend läuft anschließend unter: `http://localhost:5173`
+
+</details>
