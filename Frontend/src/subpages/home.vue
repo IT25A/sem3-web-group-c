@@ -79,7 +79,11 @@
       </div>
 
       <div class="how-it-works-image">
-        <img src="@/assets/concert.png" alt="Ein belebtes Konzert" class="concert-image" />
+        <img
+          src="@/assets/concert.png"
+          alt="Ein belebtes Konzert"
+          class="concert-image"
+        />
       </div>
     </div>
   </section>
@@ -102,9 +106,24 @@
 
       <!-- 3 Filter (GET /api/events?search=...&city=...&genre=...) -->
       <form class="feed-filters" @submit.prevent="applyFilters">
-        <input v-model="search" type="text" placeholder="Artist oder Venue suchen..." class="filter-input" />
-        <input v-model="city" type="text" placeholder="Stadt (z. B. Berlin)" class="filter-input" />
-        <input v-model="genre" type="text" placeholder="Genre (z. B. Pop)" class="filter-input" />
+        <input
+          v-model="search"
+          type="text"
+          placeholder="Artist oder Venue suchen..."
+          class="filter-input"
+        />
+        <input
+          v-model="city"
+          type="text"
+          placeholder="Stadt (z. B. Berlin)"
+          class="filter-input"
+        />
+        <input
+          v-model="genre"
+          type="text"
+          placeholder="Genre (z. B. Pop)"
+          class="filter-input"
+        />
         <button type="submit" class="book-btn">Filtern</button>
         <button type="button" class="secondary-btn" @click="resetFilters">
           Zurücksetzen
@@ -118,7 +137,12 @@
       </p>
 
       <div v-else class="cards-container">
-        <div v-for="(event, index) in events" :key="event.id" class="event-card" :class="`bg-${event.theme}`">
+        <div
+          v-for="(event, index) in events"
+          :key="event.id"
+          class="event-card"
+          :class="`bg-${event.theme}`"
+        >
           <div class="provider-badge">{{ event.genre }}</div>
           <div class="card-content">
             <p class="venue">{{ event.venue }} · {{ event.city }}</p>
@@ -127,7 +151,11 @@
           </div>
           <div class="card-actions">
             <button type="button" class="book-btn">Buchen</button>
-            <button type="button" class="secondary-btn" @click="openEventDetail(event.id)">
+            <button
+              type="button"
+              class="secondary-btn"
+              @click="openEventDetail(event.id)"
+            >
               Details
             </button>
           </div>
@@ -139,24 +167,43 @@
 
       <!-- Pagination -->
       <div class="feed-pagination">
-        <button type="button" class="secondary-btn" :disabled="page <= 1" @click="changePage(-1)">
+        <button
+          type="button"
+          class="secondary-btn"
+          :disabled="page <= 1"
+          @click="changePage(-1)"
+        >
           Zurück
         </button>
         <span class="page-info">Seite {{ page }} von {{ totalPages }}</span>
-        <button type="button" class="secondary-btn" :disabled="page >= totalPages" @click="changePage(1)">
+        <button
+          type="button"
+          class="secondary-btn"
+          :disabled="page >= totalPages"
+          @click="changePage(1)"
+        >
           Weiter
         </button>
       </div>
     </div>
 
     <!-- Popup-Fenster für Event-Details (GET /api/events/:id) -->
-    <div v-if="selectedEvent" class="modal-backdrop" @click.self="selectedEvent = null">
+    <div
+      v-if="selectedEvent"
+      class="modal-backdrop"
+      @click.self="selectedEvent = null"
+    >
       <div class="modal-card" role="dialog" aria-modal="true">
         <div class="modal-top">
           <span class="provider-badge modal-badge">{{
             selectedEvent.genre
           }}</span>
-          <button type="button" class="modal-close-icon" aria-label="Popup schließen" @click="selectedEvent = null">
+          <button
+            type="button"
+            class="modal-close-icon"
+            aria-label="Popup schließen"
+            @click="selectedEvent = null"
+          >
             ×
           </button>
         </div>
@@ -169,9 +216,11 @@
         <div class="modal-info-list">
           <div class="modal-info-row">
             <span class="modal-label">Datum</span>
-            <strong>{{ selectedEvent.dateLabel }} ({{
-              selectedEvent.event_date
-            }})</strong>
+            <strong
+              >{{ selectedEvent.dateLabel }} ({{
+                selectedEvent.event_date
+              }})</strong
+            >
           </div>
           <div class="modal-info-row">
             <span class="modal-label">Location</span>
@@ -189,7 +238,11 @@
 
         <div class="modal-actions">
           <button type="button" class="book-btn">Buchen</button>
-          <button type="button" class="secondary-btn" @click="selectedEvent = null">
+          <button
+            type="button"
+            class="secondary-btn"
+            @click="selectedEvent = null"
+          >
             Schließen
           </button>
         </div>
@@ -199,14 +252,17 @@
 
   <!-- 4. SERVICES SECTION -->
   <section class="services-section">
-   <Services_options :compact="true" :limit="4" services-route="/subpages/services#services-options" />
+    <Services_options
+      :compact="true"
+      :limit="4"
+      services-route="/subpages/services#services-options"
+    />
   </section>
 
- <!-- REVIEWS -->
+  <!-- REVIEWS -->
   <section class="reviews">
     <Reviews compact :limit="3" />
   </section>
-
 </template>
 
 <script setup lang="ts">
@@ -240,7 +296,7 @@ interface LinerUser {
   jobs_count: number;
   hourly_rate: number;
 }
-
+//Adresse aus Express Servers
 const API_BASE = "http://localhost:3000";
 
 const events = ref<ConcertEvent[]>([]);
