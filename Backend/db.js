@@ -45,16 +45,19 @@ function initDatabase() {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       customer_id INTEGER NOT NULL,
       waiter_id INTEGER,
+      event_id INTEGER,
       title TEXT NOT NULL,
       description TEXT NOT NULL,
       city TEXT NOT NULL,
       category TEXT NOT NULL,
+      start_time TEXT,
       date TEXT NOT NULL,
       duration_hours INTEGER NOT NULL,
       offered_price REAL NOT NULL,
       status TEXT NOT NULL DEFAULT 'open',
       FOREIGN KEY (customer_id) REFERENCES users(id) ON DELETE CASCADE,
-      FOREIGN KEY (waiter_id) REFERENCES users(id) ON DELETE SET NULL
+      FOREIGN KEY (waiter_id) REFERENCES users(id) ON DELETE SET NULL,
+      FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE SET NULL
     )
   `);
 

@@ -3,7 +3,8 @@
     <span class="badge">BYEBYELINE · BUCHUNG</span>
     <h1>Liner buchen</h1>
     <p class="subtitle">
-      Wähle dein Event und das passende Zeitpaket. Kostenlose Stornierung bis 48 Std. vorher.
+      Wähle dein Event und das passende Zeitpaket. Kostenlose Stornierung bis 48
+      Std. vorher.
     </p>
 
     <div class="layout">
@@ -16,7 +17,10 @@
           <select v-model="selectedEventId">
             <option disabled value="">Event auswählen...</option>
             <option v-for="event in events" :key="event.id" :value="event.id">
-              {{ event.title }} – {{ event.date }}
+              {{ event.artist }} – {{ event.venue }} ({{
+                event.dateLabel || event.event_date
+              }}
+              )
             </option>
           </select>
         </label>
@@ -24,6 +28,16 @@
         <label class="field">
           <span>Gewünschte Startzeit</span>
           <input type="time" v-model="arrivalTime" />
+        </label>
+
+        <label class="field">
+          <span>Liner auswählen</span>
+          <select v-model="selectedLinerId">
+            <option disabled value="">Liner auswählen...</option>
+            <option v-for="liner in liners" :key="liner.id" :value="liner.id">
+              {{ liner.name }}
+            </option>
+          </select>
         </label>
 
         <h2>2. Zeitpaket wählen</h2>
@@ -38,7 +52,9 @@
           >
             <div class="pkg-top">
               <strong>{{ pkg.name }}</strong>
-              <span class="pkg-price">{{ pkg.price.toFixed(2).replace('.', ',') }} €</span>
+              <span class="pkg-price"
+                >{{ pkg.price.toFixed(2).replace(".", ",") }} €</span
+              >
             </div>
             <span class="pkg-duration">{{ pkg.duration }}</span>
           </button>
@@ -46,10 +62,18 @@
 
         <div v-if="services.length" class="services">
           <p class="label">Zusatzleistungen</p>
-          <label v-for="service in services" :key="service.id" class="check-item">
-            <input type="checkbox" :value="service.id" v-model="selectedServiceIds" />
+          <label
+            v-for="service in services"
+            :key="service.id"
+            class="check-item"
+          >
+            <input
+              type="checkbox"
+              :value="service.id"
+              v-model="selectedServiceIds"
+            />
             <span>{{ service.name }}</span>
-            <strong>+{{ service.price.toFixed(2).replace('.', ',') }} €</strong>
+            <strong>+{{ service.price.toFixed(2).replace(".", ",") }} €</strong>
           </label>
         </div>
       </div>
@@ -63,17 +87,33 @@
         </p>
 
         <div class="review-list">
-          <p><strong>Event:</strong> {{ selectedEvent?.title }} ({{ selectedEvent?.date }})</p>
+          <p>
+            <strong>Event:</strong> {{ selectedEvent?.artist }} –
+            {{ selectedEvent?.venue }} ({{ selectedEvent?.date }})
+          </p>
           <p><strong>Startzeit:</strong> {{ arrivalTime }} Uhr</p>
           <p>
-            <strong>Paket:</strong> {{ selectedPackage?.name }} – {{ selectedPackage?.duration }}
-            ({{ selectedPackage?.price.toFixed(2).replace('.', ',') }} €)
+            <strong>Paket:</strong> {{ selectedPackage?.name }} –
+            {{ selectedPackage?.duration }} ({{
+              selectedPackage?.price.toFixed(2).replace(".", ",")
+            }}
+            €)
           </p>
           <p v-if="selectedServices.length">
             <strong>Extras:</strong>
-            {{ selectedServices.map((s) => `${s.name} (+${s.price.toFixed(2).replace('.', ',')} €)`).join(', ') }}
+            {{
+              selectedServices
+                .map(
+                  (s) =>
+                    `${s.name} (+${s.price.toFixed(2).replace(".", ",")} €)`,
+                )
+                .join(", ")
+            }}
           </p>
-          <p><strong>Gesamt:</strong> {{ totalPrice.toFixed(2).replace('.', ',') }} € (inkl. MwSt.)</p>
+          <p>
+            <strong>Gesamt:</strong>
+            {{ totalPrice.toFixed(2).replace(".", ",") }} € (inkl. MwSt.)
+          </p>
         </div>
 
         <div class="payment-box">
@@ -91,7 +131,8 @@
             </button>
           </div>
           <p class="payment-hint">
-            Hinweis: Zahlungsabwicklung erfolgt im Frontend-Entwurf ohne echte Abbuchung.
+            Hinweis: Zahlungsabwicklung erfolgt im Frontend-Entwurf ohne echte
+            Abbuchung.
           </p>
         </div>
 
@@ -99,7 +140,11 @@
           <button type="button" class="btn" @click="confirmBooking">
             Jetzt buchen
           </button>
-          <button type="button" class="btn-secondary" @click="isReviewing = false">
+          <button
+            type="button"
+            class="btn-secondary"
+            @click="isReviewing = false"
+          >
             Zurück
           </button>
         </div>
@@ -110,14 +155,28 @@
         <span class="step-tag success">ERLEDIGT</span>
         <h2>Buchung erfasst</h2>
         <p class="confirm-lead">
-          Deine Auswahl für <strong>{{ selectedEvent?.title }}</strong> am
-          <strong>{{ selectedEvent?.date }}</strong> ab <strong>{{ arrivalTime }} Uhr</strong> ist vorgemerkt.
+          Deine Auswahl für
+          <strong
+            >{{ selectedEvent?.artist }} – {{ selectedEvent?.venue }}</strong
+          >
+          am
+          <strong>{{
+            selectedEvent?.dateLabel || selectedEvent?.event_date
+          }}</strong>
+          ab <strong>{{ arrivalTime }} Uhr</strong> ist vorgemerkt.
         </p>
 
         <div class="review-list">
-          <p><strong>Paket:</strong> {{ selectedPackage?.name }} ({{ selectedPackage?.duration }})</p>
+          <p>
+            <strong>Paket:</strong> {{ selectedPackage?.name }} ({{
+              selectedPackage?.duration
+            }})
+          </p>
           <p><strong>Zahlungsart:</strong> {{ selectedPayment?.label }}</p>
-          <p><strong>Gesamt:</strong> {{ totalPrice.toFixed(2).replace('.', ',') }} € (inkl. MwSt.)</p>
+          <p>
+            <strong>Gesamt:</strong>
+            {{ totalPrice.toFixed(2).replace(".", ",") }} € (inkl. MwSt.)
+          </p>
           <p><strong>Storno:</strong> Kostenlos bis 48 Std. vorher</p>
         </div>
 
@@ -131,8 +190,17 @@
         <h2>Deine Auswahl</h2>
 
         <div v-if="selectedEvent" class="details">
-          <p><strong>Event:</strong> {{ selectedEvent.title }}</p>
-          <p><strong>Datum:</strong> {{ selectedEvent.date }}</p>
+          <p>
+            <strong>Event:</strong> {{ selectedEvent.artist }} –
+            {{ selectedEvent.venue }}
+          </p>
+          <p v-if="selectedLiner">
+            <strong>Liner:</strong> {{ selectedLiner.name }}
+          </p>
+          <p>
+            <strong>Datum:</strong>
+            {{ selectedEvent.dateLabel || selectedEvent.event_date }}
+          </p>
           <p><strong>Startzeit:</strong> {{ arrivalTime }} Uhr</p>
         </div>
         <p v-else class="placeholder">Noch kein Event ausgewählt.</p>
@@ -140,19 +208,22 @@
         <div v-if="selectedPackage" class="details">
           <p><strong>Paket:</strong> {{ selectedPackage.name }}</p>
           <p><strong>Rahmen:</strong> {{ selectedPackage.duration }}</p>
-          <p><strong>Paketpreis:</strong> {{ selectedPackage.price.toFixed(2).replace('.', ',') }} €</p>
+          <p>
+            <strong>Paketpreis:</strong>
+            {{ selectedPackage.price.toFixed(2).replace(".", ",") }} €
+          </p>
         </div>
         <p v-else class="placeholder">Noch kein Paket gewählt.</p>
 
         <div v-if="selectedServices.length" class="details">
           <p v-for="s in selectedServices" :key="s.id">
-            + {{ s.name }} ({{ s.price.toFixed(2).replace('.', ',') }} €)
+            + {{ s.name }} ({{ s.price.toFixed(2).replace(".", ",") }} €)
           </p>
         </div>
 
         <div class="total">
           <span>Gesamt (inkl. MwSt.)</span>
-          <strong>{{ totalPrice.toFixed(2).replace('.', ',') }} €</strong>
+          <strong>{{ totalPrice.toFixed(2).replace(".", ",") }} €</strong>
         </div>
 
         <p class="cancel-note">Kostenlose Stornierung bis 48 Std. vorher.</p>
@@ -171,7 +242,8 @@
 
     <div class="unsure-box">
       <p>
-        Unsicher, welches Paket zu dir passt? Schau dir die genauen Vorteile auf unserer Services-Seite an.
+        Unsicher, welches Paket zu dir passt? Schau dir die genauen Vorteile auf
+        unserer Services-Seite an.
       </p>
       <RouterLink to="/subpages/services" class="unsure-link">
         Mehr zu unseren Services →
@@ -181,106 +253,184 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import { RouterLink } from 'vue-router'
+import { ref, computed, onMounted } from "vue";
+import { RouterLink } from "vue-router";
+import { useAuthStore } from "@/stores/authStore";
 
-const events = ref([
-  {
-    id: 'evt-1',
-    title: 'Rock am Ring – Hauptbühne',
-    date: '12.06.2026',
-  },
-  {
-    id: 'evt-2',
-    title: 'Elektro Sommer Festival',
-    date: '27.06.2026',
-  },
-  {
-    id: 'evt-3',
-    title: 'Indie Live Session',
-    date: '15.07.2026',
-  },
-])
+const authStore = useAuthStore();
+const API_BASE_URL = "http://localhost:3000";
 
-const services = ref([])
+const events = ref([]);
+const liners = ref([]);
+const selectedEventId = ref("");
+const selectedLinerId = ref("");
+const arrivalTime = ref("10:00");
+const isSubmitting = ref(false);
+const bookingError = ref("");
+const services = ref([]);
+const selectedServiceIds = ref([]);
 
 const packages = ref([
   {
-    id: 'quick-spot',
-    name: 'Quick Spot',
-    duration: 'Bis zu 2 Stunden',
+    id: "quick-spot",
+    name: "Quick Spot",
+    duration: "Bis zu 2 Stunden",
     price: 19.9,
   },
   {
-    id: 'fan-pass',
-    name: 'Fan-Pass',
-    duration: 'Bis zu 5 Stunden',
+    id: "fan-pass",
+    name: "Fan-Pass",
+    duration: "Bis zu 5 Stunden",
     price: 39.9,
   },
   {
-    id: 'first-row-pro',
-    name: 'First-Row Pro',
-    duration: 'Bis zu 9 Stunden',
+    id: "first-row-pro",
+    name: "First-Row Pro",
+    duration: "Bis zu 9 Stunden",
     price: 69.9,
   },
-])
+]);
 
 const paymentMethods = ref([
-  { id: 'card', label: 'Karte' },
-  { id: 'paypal', label: 'PayPal' },
-  { id: 'klarna', label: 'Klarna / Sofort' },
-])
+  { id: "card", label: "Karte" },
+  { id: "paypal", label: "PayPal" },
+  { id: "klarna", label: "Klarna / Sofort" },
+]);
 
-const selectedEventId = ref('evt-1')
-const arrivalTime = ref('10:00')
-const selectedPackageId = ref('fan-pass')
-const selectedServiceIds = ref([])
-const selectedPaymentId = ref('card')
+const selectedPackageId = ref("fan-pass");
+const selectedPaymentId = ref("card");
+const isReviewing = ref(false);
+const isConfirmed = ref(false);
 
-const isReviewing = ref(false)
-const isConfirmed = ref(false)
+const selectedEvent = computed(
+  () => events.value.find((e) => e.id === selectedEventId.value) || null,
+);
 
-const selectedEvent = computed(() =>
-  events.value.find((e) => e.id === selectedEventId.value) || null
-)
+const selectedLiner = computed(
+  () => liners.value.find((l) => l.id === selectedLinerId.value) || null,
+);
 
-const selectedPackage = computed(() =>
-  packages.value.find((p) => p.id === selectedPackageId.value) || null
-)
+const selectedPackage = computed(
+  () => packages.value.find((p) => p.id === selectedPackageId.value) || null,
+);
 
 const selectedServices = computed(() =>
-  services.value.filter((s) => selectedServiceIds.value.includes(s.id))
-)
+  services.value.filter((s) => selectedServiceIds.value.includes(s.id)),
+);
 
-const selectedPayment = computed(() =>
-  paymentMethods.value.find((m) => m.id === selectedPaymentId.value) || paymentMethods.value[0]
-)
+const selectedPayment = computed(
+  () =>
+    paymentMethods.value.find((m) => m.id === selectedPaymentId.value) ||
+    paymentMethods.value[0],
+);
 
 const servicesTotal = computed(() =>
-  selectedServices.value.reduce((sum, s) => sum + (s.price || 0), 0)
-)
+  selectedServices.value.reduce((sum, s) => sum + (s.price || 0), 0),
+);
 
 const totalPrice = computed(() => {
-  const pkgCost = selectedPackage.value ? (selectedPackage.value.price || 0) : 0
-  return pkgCost + servicesTotal.value
-})
+  const pkgCost = selectedPackage.value ? selectedPackage.value.price || 0 : 0;
+  return pkgCost + servicesTotal.value;
+});
 
-const canContinue = computed(() => Boolean(selectedEvent.value && selectedPackage.value))
+const canContinue = computed(() =>
+  Boolean(selectedEvent.value && selectedPackage.value),
+);
 
 const goToReview = () => {
-  if (!canContinue.value) return
-  isReviewing.value = true
-  isConfirmed.value = false
-}
-
-const confirmBooking = () => {
-  isConfirmed.value = true
-}
+  if (!canContinue.value) return;
+  isReviewing.value = true;
+  isConfirmed.value = false;
+};
 
 const resetBookingFlow = () => {
-  isReviewing.value = false
-  isConfirmed.value = false
+  isReviewing.value = false;
+  isConfirmed.value = false;
+};
+
+async function loadBookingOptions() {
+  try {
+    const [eventsRes, linersRes] = await Promise.all([
+      fetch(`${API_BASE_URL}/api/events?limit=50`),
+      fetch(`${API_BASE_URL}/api/users?role=liner`),
+    ]);
+
+    if (eventsRes.ok) {
+      const eventsPayload = await eventsRes.json();
+      events.value = Array.isArray(eventsPayload)
+        ? eventsPayload
+        : eventsPayload.data || [];
+      if (events.value.length && !selectedEventId.value) {
+        selectedEventId.value = events.value[0].id;
+      }
+    }
+
+    if (linersRes.ok) {
+      const linersData = await linersRes.json();
+      liners.value = Array.isArray(linersData) ? linersData : [];
+      if (liners.value.length && !selectedLinerId.value) {
+        selectedLinerId.value = liners.value[0].id;
+      }
+    }
+  } catch (err) {
+    bookingError.value = "Events oder Liner konnten nicht geladen werden.";
+  }
 }
+
+onMounted(() => {
+  void loadBookingOptions();
+});
+function getAuthHeader() {
+  return authStore.authHeader || localStorage.getItem("bbl_auth_header") || "";
+}
+
+const confirmBooking = async () => {
+  if (!selectedEvent.value || !selectedPackage.value) return;
+
+  const authHeader = getAuthHeader();
+  if (!authHeader) {
+    bookingError.value =
+      "Bitte zuerst einloggen, um eine Buchung abzuschicken.";
+    return;
+  }
+
+  isSubmitting.value = true;
+  bookingError.value = "";
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/bookings`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: authHeader,
+      },
+      body: JSON.stringify({
+        event_id: selectedEvent.value.id,
+        waiter_id: selectedLinerId.value ? Number(selectedLinerId.value) : null,
+        title: `${selectedEvent.value.artist} – ${selectedEvent.value.venue}`,
+        description: `Paket: ${selectedPackage.value.name} (${selectedPackage.value.duration})`,
+        city: selectedEvent.value.city,
+        category: selectedEvent.value.genre || "Event",
+        date: selectedEvent.value.event_date,
+        start_time: arrivalTime.value,
+        duration_hours: 3,
+        offered_price: Number(totalPrice.value.toFixed(2)),
+      }),
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      bookingError.value = data.error || "Buchung fehlgeschlagen.";
+      return;
+    }
+
+    isConfirmed.value = true;
+  } catch (err) {
+    bookingError.value = "Netzwerkfehler beim Speichern der Buchung.";
+  } finally {
+    isSubmitting.value = false;
+  }
+};
 </script>
 
 <style scoped>
@@ -330,7 +480,10 @@ const resetBookingFlow = () => {
   border-radius: 18px;
   padding: 1.5rem;
   box-shadow: 5px 5px 0 var(--shadow-brutal);
-  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .card h2 {
@@ -406,7 +559,9 @@ const resetBookingFlow = () => {
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
 }
 
 .pay-pill:hover {
@@ -493,7 +648,10 @@ const resetBookingFlow = () => {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .pkg-option:hover {
@@ -619,7 +777,10 @@ const resetBookingFlow = () => {
   font-weight: 800;
   cursor: pointer;
   box-shadow: 4px 4px 0 var(--shadow-brutal);
-  transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.1s ease;
+  transition:
+    transform 0.1s ease,
+    background-color 0.15s ease,
+    box-shadow 0.1s ease;
 }
 
 .btn:hover:not(:disabled) {
