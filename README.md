@@ -42,7 +42,7 @@ code .
 <details open>
 <summary><strong>2. Anwendung starten – Terminal 1 (Backend)</strong></summary>
 
-Öffne **zwei getrennte Terminals** im Hauptverzeichnis des Projekts (`sem3-web-group-c`).
+Öffne **zwei getrennte Terminals** im Hauptverzeichnis des Projekts.
 
 ```bash
 cd Backend
@@ -50,7 +50,6 @@ npm install
 npm run dev
 ```
 
-Das Backend läuft anschließend unter: `http://localhost:3000`
 
 </details>
 
@@ -65,6 +64,6 @@ npm install
 npm run dev
 ```
 
-Das Frontend läuft anschließend unter: `http://localhost:5173`
+
 
 </details>
