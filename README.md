@@ -40,9 +40,10 @@ code .
 </details>
 
 <details open>
+Öffne **zwei getrennte Terminals** im Hauptverzeichnis des Projekts.
 <summary><strong>2. Anwendung starten – Terminal 1 (Backend)</strong></summary>
 
-Öffne **zwei getrennte Terminals** im Hauptverzeichnis des Projekts.
+
 
 ```bash
 cd Backend
