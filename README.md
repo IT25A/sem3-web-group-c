@@ -9,12 +9,12 @@ https://vuejs.org/guide/introduction.html
 - `Backend/` – REST-API (Express, better-sqlite3, Basic Auth)
 - `Frontend/` – Web-App (Vue 3, Vite, Pinia, Vue Router)
 
-## Voraussetzungen
+### Voraussetzungen
 
 - [Node.js](https://nodejs.org/) (inkl. `npm`)
 - Zwei geöffnete Terminal-Fenster (für Backend und Frontend)
 
-## 1. Repository klonen & in der IDE öffnen
+#### 1. Repository klonen & in der IDE öffnen
 
 Kopiere zunächst die URL des Repositories.
 
@@ -33,14 +33,14 @@ code .
 
 Öffne **zwei getrennte Terminals** im Hauptverzeichnis des Projekts (`sem3-web-group-c`).
 
-### 2.Terminal – Backend starten
+##### 2.Terminal – Backend starten
 
 ```bash
 cd Backend
 npm install
 npm run dev
 
-### 3. Terminal – Frontend starten
+###### 3. Terminal – Frontend starten
 
 ```bash
 cd Frontend          
