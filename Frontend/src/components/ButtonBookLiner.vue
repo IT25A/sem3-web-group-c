@@ -1,21 +1,25 @@
 <template>
-  <button class="liner-btn" @click="buttonClick">
+  <button class="liner-btn" @click="bookingClick">
     <slot />
   </button>
 </template>
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
+import { useAuthStore } from '@/stores/authStore';
 
 const props = defineProps<{
   to?: string;
 }>();
 
 const router = useRouter();
+const authStore = useAuthStore();
 
-const buttonClick = () => {
-  if (props.to) {
-    router.push({ path: props.to });
+const bookingClick = () => {
+  if (authStore.currentUser) {
+    router.push(props.to || '/subpages/bookliner');
+  } else {
+    router.push('/subpages/login');
   }
 };
 </script>

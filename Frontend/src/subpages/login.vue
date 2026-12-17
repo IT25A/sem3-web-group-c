@@ -4,7 +4,6 @@
       <div class="login-header">
         <span class="login-badge">Willkommen zurück</span>
         <h1>Einloggen</h1>
-        <p>Melde dich an, um deine Queue-Buchungen und Jobs zu verwalten.</p>
       </div>
 
       <form class="login-form" @submit.prevent="handleLogin">
@@ -16,23 +15,21 @@
         <div class="form-group">
           <div class="label-row">
             <label for="password">Passwort</label>
-            <a href="#" class="forgot-link">Passwort vergessen?</a>
           </div>
           <input id="password" v-model="password" type="password" placeholder="••••••••" required />
         </div>
 
-        <!-- Platzhalter für Fehlermeldungen morgen -->
         <p v-if="errorMessage" class="error-msg">{{ errorMessage }}</p>
 
-        <button type="submit" class="submit-btn">
-          Jetzt anmelden
+        <button type="submit" class="submit-btn" :disabled="isLoading">
+          {{ isLoading ? 'Wird angemeldet...' : 'Jetzt anmelden' }}
         </button>
       </form>
 
       <div class="login-footer">
         <p>
           Noch kein Konto?
-          <RouterLink to="/register" class="register-link">Jetzt registrieren</RouterLink>
+          <RouterLink to="/subpages/registration" class="registration-link">Jetzt registrieren</RouterLink>
         </p>
       </div>
     </div>
@@ -41,14 +38,55 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '@/stores/authStore';
+
+const LOGIN_URL = 'http://localhost:3000/api/auth/login'; // <-- Ggf. an eure Backend-Route anpassen
+
+const router = useRouter();
+const authStore = useAuthStore();
 
 const email = ref('');
 const password = ref('');
 const errorMessage = ref('');
+const isLoading = ref(false);
 
-const handleLogin = () => {
-  // Logik folgt morgen :)
-  console.log('Login-Versuch:', email.value);
+const handleLogin = async () => {
+  errorMessage.value = '';
+  isLoading.value = true;
+
+  try {
+    const response = await fetch(LOGIN_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        email: email.value.trim(),
+        password: password.value
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      errorMessage.value = data.error || data.message || 'E-Mail oder Passwort falsch.';
+      return;
+    }
+
+    // Falls euer Backend { user: {...} } oder direkt das User-Objekt zurückgibt:
+    const userProfile = data.user || data;
+
+    // Speichert User + Basic-Auth-Header automatisch im Pinia-Store & localStorage
+    authStore.setSession(userProfile, email.value.trim(), password.value);
+
+    // Weiterleitung auf die Startseite
+    router.push('/subpages/myprofile');
+  } catch (err) {
+    errorMessage.value = 'Server nicht erreichbar. Läuft das Backend auf Port 3000?';
+  } finally {
+    isLoading.value = false;
+  }
 };
 </script>
 

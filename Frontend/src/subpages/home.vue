@@ -13,12 +13,8 @@
           wartet schon auf dich – Snacks, Updates und gute Sicht inklusive
         </p>
         <div class="btnhook">
-          <buttonBookLiner>
-            <span>Liner buchen</span>
-          </buttonBookLiner>
-          <buttonBookLiner>
-            <span>Wie es funktioniert</span>
-          </buttonBookLiner>
+          <ButtonBookLiner to="/subpages/myprofile">Liner buchen</ButtonBookLiner>
+          <ButtonChangePage @click="scrollToSection('how-it-works')">Wie es funktioniert</ButtonChangePage>
         </div>
         <div class="sellpoint">
           <p>⏳ 48h stornierbar</p>
@@ -26,14 +22,11 @@
           <p>🔒 Sicher bezahlt</p>
         </div>
       </div>
-
       <div class="right">
         <h2 class="TheWeeknd">The Weeknd</h2>
         <h3 class="countdown-title">Countdown bis Einlass</h3>
         <countdown />
-        <buttonBookLiner>
-          <span>SERVICE BUCHEN</span>
-        </buttonBookLiner>
+        <ButtonBookLiner to="/subpages/myprofile">SERVICE BUCHEN</ButtonBookLiner>
       </div>
     </div>
   </section>
@@ -42,7 +35,7 @@
   <section class="howitworks-section">
     <div class="page-container">
       <div class="how-it-works-text">
-        <p class="subtitle">Wie es funktioniert</p>
+        <p id="how-it-works" class="subtitle">Wie es funktioniert</p>
         <h2 class="section-headline">
           DREI SCHRITTE <br />
           <span class="highlight">NULL WARTEZEITEN</span>
@@ -79,11 +72,7 @@
       </div>
 
       <div class="how-it-works-image">
-        <img
-          src="@/assets/concert.png"
-          alt="Ein belebtes Konzert"
-          class="concert-image"
-        />
+        <img src="@/assets/concert.png" alt="Ein belebtes Konzert" class="concert-image" />
       </div>
     </div>
   </section>
@@ -106,24 +95,9 @@
 
       <!-- 3 Filter (GET /api/events?search=...&city=...&genre=...) -->
       <form class="feed-filters" @submit.prevent="applyFilters">
-        <input
-          v-model="search"
-          type="text"
-          placeholder="Artist oder Venue suchen..."
-          class="filter-input"
-        />
-        <input
-          v-model="city"
-          type="text"
-          placeholder="Stadt (z. B. Berlin)"
-          class="filter-input"
-        />
-        <input
-          v-model="genre"
-          type="text"
-          placeholder="Genre (z. B. Pop)"
-          class="filter-input"
-        />
+        <input v-model="search" type="text" placeholder="Artist oder Venue suchen..." class="filter-input" />
+        <input v-model="city" type="text" placeholder="Stadt (z. B. Berlin)" class="filter-input" />
+        <input v-model="genre" type="text" placeholder="Genre (z. B. Pop)" class="filter-input" />
         <button type="submit" class="book-btn">Filtern</button>
         <button type="button" class="secondary-btn" @click="resetFilters">
           Zurücksetzen
@@ -137,12 +111,7 @@
       </p>
 
       <div v-else class="cards-container">
-        <div
-          v-for="(event, index) in events"
-          :key="event.id"
-          class="event-card"
-          :class="`bg-${event.theme}`"
-        >
+        <div v-for="(event, index) in events" :key="event.id" class="event-card" :class="`bg-${event.theme}`">
           <div class="provider-badge">{{ event.genre }}</div>
           <div class="card-content">
             <p class="venue">{{ event.venue }} · {{ event.city }}</p>
@@ -150,12 +119,8 @@
             <p class="date">{{ event.dateLabel }}</p>
           </div>
           <div class="card-actions">
-            <button type="button" class="book-btn">Buchen</button>
-            <button
-              type="button"
-              class="secondary-btn"
-              @click="openEventDetail(event.id)"
-            >
+            <ButtonBookLiner to="/subpages/myprofile">Buchen</ButtonBookLiner>
+            <button type="button" class="secondary-btn" @click="openEventDetail(event.id)">
               Details
             </button>
           </div>
@@ -167,43 +132,24 @@
 
       <!-- Pagination -->
       <div class="feed-pagination">
-        <button
-          type="button"
-          class="secondary-btn"
-          :disabled="page <= 1"
-          @click="changePage(-1)"
-        >
+        <button type="button" class="secondary-btn" :disabled="page <= 1" @click="changePage(-1)">
           Zurück
         </button>
         <span class="page-info">Seite {{ page }} von {{ totalPages }}</span>
-        <button
-          type="button"
-          class="secondary-btn"
-          :disabled="page >= totalPages"
-          @click="changePage(1)"
-        >
+        <button type="button" class="secondary-btn" :disabled="page >= totalPages" @click="changePage(1)">
           Weiter
         </button>
       </div>
     </div>
 
     <!-- Popup-Fenster für Event-Details (GET /api/events/:id) -->
-    <div
-      v-if="selectedEvent"
-      class="modal-backdrop"
-      @click.self="selectedEvent = null"
-    >
+    <div v-if="selectedEvent" class="modal-backdrop" @click.self="selectedEvent = null">
       <div class="modal-card" role="dialog" aria-modal="true">
         <div class="modal-top">
           <span class="provider-badge modal-badge">{{
             selectedEvent.genre
           }}</span>
-          <button
-            type="button"
-            class="modal-close-icon"
-            aria-label="Popup schließen"
-            @click="selectedEvent = null"
-          >
+          <button type="button" class="modal-close-icon" aria-label="Popup schließen" @click="selectedEvent = null">
             ×
           </button>
         </div>
@@ -216,11 +162,9 @@
         <div class="modal-info-list">
           <div class="modal-info-row">
             <span class="modal-label">Datum</span>
-            <strong
-              >{{ selectedEvent.dateLabel }} ({{
-                selectedEvent.event_date
-              }})</strong
-            >
+            <strong>{{ selectedEvent.dateLabel }} ({{
+              selectedEvent.event_date
+            }})</strong>
           </div>
           <div class="modal-info-row">
             <span class="modal-label">Location</span>
@@ -237,12 +181,8 @@
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="book-btn">Buchen</button>
-          <button
-            type="button"
-            class="secondary-btn"
-            @click="selectedEvent = null"
-          >
+          <ButtonBookLiner to="/subpages/myprofile">Buchen</ButtonBookLiner>
+          <button type="button" class="secondary-btn" @click="selectedEvent = null">
             Schließen
           </button>
         </div>
@@ -252,23 +192,21 @@
 
   <!-- 4. SERVICES SECTION -->
   <section class="services-section">
-    <Services_options
-      :compact="true"
-      :limit="4"
-      services-route="/subpages/services#services-options"
-    />
+    <Services_options :compact="true" :limit="4" services-route="/subpages/services#services-options" />
   </section>
 
   <!-- REVIEWS -->
   <section class="reviews">
     <Reviews compact :limit="3" />
   </section>
+
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 import "@/assets/main.css";
-import buttonBookLiner from "@/components/ButtonBookLiner.vue";
+import ButtonBookLiner from "@/components/ButtonBookLiner.vue";
+import ButtonChangePage from "@/components/ButtonChangePage.vue";
 import countdown from "@/components/countdown.vue";
 import Reviews from "@/components/reviews.vue";
 import Services_options from "@/components/services_options.vue";
@@ -296,7 +234,7 @@ interface LinerUser {
   jobs_count: number;
   hourly_rate: number;
 }
-//Adresse aus Express Servers
+
 const API_BASE = "http://localhost:3000";
 
 const events = ref<ConcertEvent[]>([]);
@@ -316,6 +254,13 @@ const genre = ref("");
 const liners = ref<LinerUser[]>([]);
 const linersLoading = ref(false);
 const linersError = ref<string | null>(null);
+
+const scrollToSection = (id: string) => {
+  const element = document.getElementById(id);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+};
 
 /**
  * Lädt Events mit Pagination und 3 Filtern über GET /api/events.
@@ -1386,5 +1331,9 @@ span {
   .services-headline {
     font-size: 38px;
   }
+}
+
+#how-it-works {
+  scroll-margin-top: 100px;
 }
 </style>

@@ -8,6 +8,9 @@ import Jobs from "./subpages/jobs.vue";
 import FAQ from "./subpages/faq.vue";
 import Login from "./subpages/login.vue";
 import MyProfile from "./subpages/myprofile.vue";
+import Registration from "./subpages/registration.vue";
+import { useAuthStore } from "./stores/authStore";
+import Bookliner from "./subpages/bookliner.vue";
 
 const routes = [
   {
@@ -59,6 +62,16 @@ const routes = [
     name: "myProfile",
     component: MyProfile,
   },
+  {
+    path: "/subpages/registration",
+    name: "registration",
+    component: Registration,
+  },
+  {
+    path: "/subpages/bookliner",
+    name: "linerBuchen",
+    component: Bookliner,
+  },
 ];
 
 const router = createRouter({
@@ -79,6 +92,14 @@ const router = createRouter({
 
     return { top: 0 };
   },
+});
+
+router.beforeEach((to) => {
+  const authStore = useAuthStore();
+
+  if (to.path === '/subpages/myprofile' && !authStore.currentUser) {
+    return '/subpages/login';
+  }
 });
 
 export default router;

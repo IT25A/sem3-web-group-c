@@ -60,7 +60,7 @@
 
       <!-- Pie de sección: En compact muestra botón hacia Services; en completo muestra el banner morado -->
       <div v-if="compact" class="compact-more-wrapper">
-        <RouterLink :to="servicesRoute" class="compact-more-btn">
+        <RouterLink to="/subpages/services" class="compact-more-btn">
           <span>Alle Services & Extras ansehen</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round" stroke-linejoin="round">
