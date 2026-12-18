@@ -56,14 +56,11 @@
 
 <style scoped>
 .page-container {
-  background-color: var(--bg-page);
-  color: var(--text-primary);
   min-height: 100vh;
-  padding: 4rem 1.5rem 6rem;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 2.5rem 1.5rem 5rem;
   display: flex;
   flex-direction: column;
-  gap: 4.5rem;
+  gap: 3.5rem;
 }
 
 .aboutus-header,
@@ -79,18 +76,19 @@
 /* 1. HEADER */
 .aboutus-header {
   text-align: center;
-  padding-top: 1.5rem;
+  padding-top: 0.5rem;
 }
 
 .aboutus-header h1 {
   display: inline-block;
   background-color: var(--icon-lime);
-  color: var(--text-primary);
-  font-size: 0.85rem;
+  color: var(--avatar-ink);
+  border: 2px solid var(--shadow-brutal);
+  font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  padding: 0.45rem 1rem;
+  padding: 0.4rem 1rem;
   border-radius: 999px;
   margin: 0 0 1.25rem;
 }
@@ -99,7 +97,6 @@
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 800;
   line-height: 1.1;
-  color: var(--text-primary);
   margin: 0 auto 1.25rem;
   max-width: 18ch;
 }
@@ -107,67 +104,64 @@
 .aboutus-header .header-content {
   max-width: 65ch;
   margin: 0 auto;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.65;
-  color: var(--text-primary);
+  color: var(--text-secondary);
 }
 
 /* 2. WER WIR SIND */
 .aboutus-content {
-  background-color: var(--bg-page);
+  background-color: var(--bg-surface);
   border: 2px solid var(--shadow-brutal);
   border-left: 6px solid var(--accent-purple-deep);
   border-radius: 20px;
-  padding: 2.5rem;
-  box-shadow: 6px 6px 0px var(--shadow-brutal);
+  padding: 2.25rem;
+  box-shadow: 6px 6px 0 var(--shadow-brutal);
 }
 
 .aboutus-content h2 {
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 800;
-  color: var(--text-primary);
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
 }
 
 .aboutus-content p {
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.65;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   max-width: 75ch;
   margin: 0;
 }
 
 /* 3. UNSERE MISSION */
 .aboutus-mission {
-  background-color: var(--bg-page);
+  background-color: var(--bg-surface);
   border: 2px solid var(--shadow-brutal);
   border-left: 6px solid var(--icon-lime);
   border-radius: 20px;
-  padding: 2.5rem;
-  box-shadow: 6px 6px 0px var(--accent-purple-deep);
+  padding: 2.25rem;
+  box-shadow: 6px 6px 0 var(--accent-purple-deep);
 }
 
 .aboutus-mission h2 {
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 800;
-  color: var(--text-primary);
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
 }
 
 .aboutus-mission p {
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.65;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   max-width: 75ch;
   margin: 0;
 }
 
 /* 4. WARUM WIR? */
 .aboutus-why h2 {
-  font-size: 2rem;
+  font-size: 1.9rem;
   font-weight: 800;
-  color: var(--text-primary);
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.5rem;
   text-align: center;
 }
 
@@ -178,28 +172,27 @@
 }
 
 .why-item {
-  background-color: var(--bg-page);
+  background-color: var(--bg-surface);
   border: 2px solid var(--shadow-brutal);
   border-radius: 20px;
-  padding: 2rem;
-  box-shadow: 5px 5px 0px var(--accent-purple-deep);
+  padding: 1.85rem;
+  box-shadow: 5px 5px 0 var(--accent-purple-deep);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .why-item:hover {
   transform: translateY(-4px);
-  box-shadow: 7px 7px 0px var(--icon-lime);
+  box-shadow: 7px 7px 0 var(--icon-lime);
 }
 
 .why-item h3 {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  color: var(--text-primary);
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.6rem;
 }
 
 .why-item p {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   line-height: 1.6;
   color: var(--text-secondary);
   margin: 0;
@@ -211,24 +204,22 @@
   color: var(--text-on-dark);
   border: 2px solid var(--shadow-brutal);
   border-radius: 24px;
-  padding: 3.25rem 2rem;
+  padding: 3rem 2rem;
   text-align: center;
-  box-shadow: 8px 8px 0px var(--shadow-brutal);
+  box-shadow: 8px 8px 0 var(--shadow-brutal);
 }
 
 .aboutus-community h2 {
-  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
   font-weight: 800;
-  color: var(--text-on-dark);
   margin: 0 0 1rem;
 }
 
 .aboutus-community p {
   max-width: 65ch;
   margin: 0 auto;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.65;
-  color: var(--text-on-dark);
 }
 
 /* RESPONSIVE */
@@ -240,7 +231,7 @@
   .aboutus-content,
   .aboutus-mission,
   .aboutus-community {
-    padding: 2rem 1.5rem;
+    padding: 1.85rem 1.4rem;
   }
 }
 </style>

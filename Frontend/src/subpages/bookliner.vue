@@ -8,7 +8,7 @@
     </p>
 
     <div class="layout">
-      <!-- Paso 1: Selección de evento, hora, paquete y extras -->
+      <!-- Schritt 1: Auswahl von Event, Startzeit, Liner, Paket & Zusatzoptionen -->
       <div v-if="!isReviewing && !isConfirmed" class="card">
         <h2>1. Event & Startzeit</h2>
 
@@ -19,8 +19,7 @@
             <option v-for="event in events" :key="event.id" :value="event.id">
               {{ event.artist }} – {{ event.venue }} ({{
                 event.dateLabel || event.event_date
-              }}
-              )
+              }})
             </option>
           </select>
         </label>
@@ -60,8 +59,8 @@
           </button>
         </div>
 
-        <div v-if="services.length" class="services">
-          <p class="label">Zusatzleistungen</p>
+        <div class="services">
+          <p class="label">Zusatzoptionen (optional)</p>
           <label
             v-for="service in services"
             :key="service.id"
@@ -89,7 +88,12 @@
         <div class="review-list">
           <p>
             <strong>Event:</strong> {{ selectedEvent?.artist }} –
-            {{ selectedEvent?.venue }} ({{ selectedEvent?.date }})
+            {{ selectedEvent?.venue }} ({{
+              selectedEvent?.dateLabel || selectedEvent?.event_date
+            }})
+          </p>
+          <p v-if="selectedLiner">
+            <strong>Liner:</strong> {{ selectedLiner.name }}
           </p>
           <p><strong>Startzeit:</strong> {{ arrivalTime }} Uhr</p>
           <p>
@@ -100,7 +104,7 @@
             €)
           </p>
           <p v-if="selectedServices.length">
-            <strong>Extras:</strong>
+            <strong>Zusatzoptionen:</strong>
             {{
               selectedServices
                 .map(
@@ -136,9 +140,16 @@
           </p>
         </div>
 
+        <p v-if="bookingError" class="error-note">{{ bookingError }}</p>
+
         <div class="confirm-actions">
-          <button type="button" class="btn" @click="confirmBooking">
-            Jetzt buchen
+          <button
+            type="button"
+            class="btn"
+            :disabled="isSubmitting"
+            @click="confirmBooking"
+          >
+            {{ isSubmitting ? "Wird gespeichert..." : "Jetzt buchen" }}
           </button>
           <button
             type="button"
@@ -171,6 +182,10 @@
             <strong>Paket:</strong> {{ selectedPackage?.name }} ({{
               selectedPackage?.duration
             }})
+          </p>
+          <p v-if="selectedServices.length">
+            <strong>Zusatzoptionen:</strong>
+            {{ selectedServices.map((s) => s.name).join(", ") }}
           </p>
           <p><strong>Zahlungsart:</strong> {{ selectedPayment?.label }}</p>
           <p>
@@ -267,7 +282,14 @@ const selectedLinerId = ref("");
 const arrivalTime = ref("10:00");
 const isSubmitting = ref(false);
 const bookingError = ref("");
-const services = ref([]);
+
+// Zusatzoptionen (nur Frontend, abgestimmt auf services_options.vue)
+const services = ref([
+  { id: "updates", name: "Live Updates", price: 4.9 },
+  { id: "rain", name: "Regenschutz", price: 7.0 },
+  { id: "powerbank", name: "Powerbank", price: 8.0 },
+  { id: "snackbox", name: "Snack Box", price: 14.9 },
+]);
 const selectedServiceIds = ref([]);
 
 const packages = ref([
@@ -339,11 +361,14 @@ const canContinue = computed(() =>
 
 const goToReview = () => {
   if (!canContinue.value) return;
+  bookingError.value = "";
   isReviewing.value = true;
   isConfirmed.value = false;
 };
 
 const resetBookingFlow = () => {
+  selectedServiceIds.value = [];
+  bookingError.value = "";
   isReviewing.value = false;
   isConfirmed.value = false;
 };
@@ -380,6 +405,7 @@ async function loadBookingOptions() {
 onMounted(() => {
   void loadBookingOptions();
 });
+
 function getAuthHeader() {
   return authStore.authHeader || localStorage.getItem("bbl_auth_header") || "";
 }
@@ -397,6 +423,10 @@ const confirmBooking = async () => {
   isSubmitting.value = true;
   bookingError.value = "";
 
+  const extrasText = selectedServices.value.length
+    ? ` | Zusatzoptionen: ${selectedServices.value.map((s) => s.name).join(", ")}`
+    : "";
+
   try {
     const res = await fetch(`${API_BASE_URL}/api/bookings`, {
       method: "POST",
@@ -408,7 +438,7 @@ const confirmBooking = async () => {
         event_id: selectedEvent.value.id,
         waiter_id: selectedLinerId.value ? Number(selectedLinerId.value) : null,
         title: `${selectedEvent.value.artist} – ${selectedEvent.value.venue}`,
-        description: `Paket: ${selectedPackage.value.name} (${selectedPackage.value.duration})`,
+        description: `Paket: ${selectedPackage.value.name} (${selectedPackage.value.duration})${extrasText}`,
         city: selectedEvent.value.city,
         category: selectedEvent.value.genre || "Event",
         date: selectedEvent.value.event_date,
@@ -438,7 +468,6 @@ const confirmBooking = async () => {
   max-width: 1050px;
   margin: 0 auto;
   padding: 2rem 1.25rem 4rem;
-  color: var(--text-primary);
 }
 
 .badge {
@@ -458,7 +487,6 @@ const confirmBooking = async () => {
   font-size: 2.1rem;
   font-weight: 800;
   margin: 0 0 0.45rem;
-  color: var(--text-primary);
 }
 
 .subtitle {
@@ -480,17 +508,12 @@ const confirmBooking = async () => {
   border-radius: 18px;
   padding: 1.5rem;
   box-shadow: 5px 5px 0 var(--shadow-brutal);
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
 }
 
 .card h2 {
   font-size: 1.15rem;
   font-weight: 800;
   margin: 1.5rem 0 0.85rem;
-  color: var(--text-primary);
 }
 
 .card h2:first-child {
@@ -555,13 +578,9 @@ const confirmBooking = async () => {
   border-radius: 999px;
   background-color: var(--bg-card-muted);
   color: var(--text-primary);
-  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    transform 0.15s ease;
 }
 
 .pay-pill:hover {
@@ -580,6 +599,13 @@ const confirmBooking = async () => {
   margin: 0.55rem 0 0;
 }
 
+.error-note {
+  color: #b91c1c;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 1rem 0 0;
+}
+
 .confirm-actions {
   display: flex;
   flex-wrap: wrap;
@@ -593,7 +619,6 @@ const confirmBooking = async () => {
   border-radius: 999px;
   background-color: var(--bg-card-muted);
   color: var(--text-primary);
-  font-family: inherit;
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
@@ -610,7 +635,6 @@ const confirmBooking = async () => {
   margin-bottom: 1rem;
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--text-primary);
 }
 
 .field input,
@@ -620,7 +644,6 @@ const confirmBooking = async () => {
   border-radius: 10px;
   background-color: var(--bg-card-muted);
   color: var(--text-primary);
-  font-family: inherit;
   font-size: 0.95rem;
 }
 
@@ -648,10 +671,7 @@ const confirmBooking = async () => {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  transition:
-    transform 0.15s ease,
-    background-color 0.15s ease,
-    box-shadow 0.15s ease;
+  transition: transform 0.15s ease;
 }
 
 .pkg-option:hover {
@@ -691,7 +711,6 @@ const confirmBooking = async () => {
   font-weight: 700;
   font-size: 0.92rem;
   margin: 0 0 0.65rem;
-  color: var(--text-primary);
 }
 
 .check-item {
@@ -703,7 +722,6 @@ const confirmBooking = async () => {
   border: 1.5px solid var(--border-subtle);
   border-radius: 10px;
   background-color: var(--bg-card-muted);
-  color: var(--text-primary);
   cursor: pointer;
 }
 
@@ -755,7 +773,6 @@ const confirmBooking = async () => {
   padding-top: 0.85rem;
   font-size: 1.1rem;
   font-weight: 800;
-  color: var(--text-primary);
 }
 
 .cancel-note {
@@ -772,15 +789,10 @@ const confirmBooking = async () => {
   border-radius: 999px;
   background-color: var(--accent-purple-deep);
   color: var(--text-on-dark);
-  font-family: inherit;
   font-size: 0.98rem;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 4px 4px 0 var(--shadow-brutal);
-  transition:
-    transform 0.1s ease,
-    background-color 0.15s ease,
-    box-shadow 0.1s ease;
 }
 
 .btn:hover:not(:disabled) {
