@@ -41,7 +41,7 @@ import { ref } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { useAuthStore } from '@/stores/authStore';
 
-const LOGIN_URL = 'http://localhost:3000/api/auth/login'; // <-- Ggf. an eure Backend-Route anpassen
+const LOGIN_URL = 'http://localhost:3000/api/auth/login';
 
 const router = useRouter();
 const route = useRoute();
@@ -52,6 +52,9 @@ const password = ref('');
 const errorMessage = ref('');
 const isLoading = ref(false);
 
+// Email und Passwort werden ans Backend gesendet 
+// Erfolg: speichern User und Basic-Auth-Header im Pinia-Store/ localStorage
+// Anschließende Weiterleitung auf Zielseite
 const handleLogin = async () => {
   errorMessage.value = '';
   isLoading.value = true;
@@ -75,14 +78,12 @@ const handleLogin = async () => {
       return;
     }
 
-    // Falls euer Backend { user: {...} } oder direkt das User-Objekt zurückgibt:
     const userProfile = data.user || data;
 
-    // Speichert User + Basic-Auth-Header automatisch im Pinia-Store & localStorage
     authStore.setSession(userProfile, email.value.trim(), password.value);
 
     const redirectTo = (route.query.redirect as string) || '/subpages/myprofile';
-router.push(redirectTo);
+    router.push(redirectTo);
 
   } catch (err) {
     errorMessage.value = 'Server nicht erreichbar. Läuft das Backend auf Port 3000?';
@@ -101,7 +102,6 @@ router.push(redirectTo);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .login-card {
@@ -177,17 +177,6 @@ router.push(redirectTo);
   color: var(--text-primary);
 }
 
-.forgot-link {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent-purple-deep);
-  text-decoration: none;
-}
-
-.forgot-link:hover {
-  text-decoration: underline;
-}
-
 .form-group input {
   width: 100%;
   box-sizing: border-box;
@@ -253,14 +242,13 @@ router.push(redirectTo);
   margin: 0;
 }
 
-.register-link {
+.registration-link {
   color: var(--accent-purple-deep);
-  font-weight: 800;
   text-decoration: none;
   margin-left: 0.25rem;
 }
 
-.register-link:hover {
+.registration-link:hover {
   text-decoration: underline;
 }
 

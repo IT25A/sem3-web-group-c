@@ -34,7 +34,6 @@
                     <input id="city" v-model="city" type="text" placeholder="z. B. Berlin, Köln, Hamburg" required />
                 </div>
 
-
                 <p v-if="errorMessage" class="error-msg">{{ errorMessage }}</p>
 
                 <button type="submit" class="submit-btn" :disabled="isLoading">
@@ -55,9 +54,9 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { useAuthStore } from '@/stores/authStore'; // <-- Pfad ggf. an euren Store-Ordner anpassen
+import { useAuthStore } from '@/stores/authStore';
 
-const REGISTER_URL = 'http://localhost:3000/api/auth/register'; // <-- Ggf. an eure Backend-Route anpassen
+const REGISTER_URL = 'http://localhost:3000/api/auth/register';
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -70,6 +69,11 @@ const confirmPassword = ref('');
 const errorMessage = ref('');
 const isLoading = ref(false);
 
+/*
+ Überprüft Passworteingabe (Mindestlänge und Übereinstimmmung)
+ Registrierungsdaten werden ans Backend gesendet + im User und Basic-Auth-Header im Pinia-Store/ localStorage gespeichert
+ Anschließende Weiterleitung auf Loginseite
+*/
 const handleRegistration = async () => {
     errorMessage.value = '';
 
@@ -78,8 +82,8 @@ const handleRegistration = async () => {
         return;
     }
 
-    if (password.value.length < 6) {
-        errorMessage.value = 'Das Passwort muss mindestens 6 Zeichen lang sein.';
+    if (password.value.length < 8) {
+        errorMessage.value = 'Das Passwort muss mindestens 8 Zeichen lang sein.';
         return;
     }
 
@@ -106,13 +110,12 @@ const handleRegistration = async () => {
             return;
         }
 
-        // Direkt nach der Registrierung im Store & localStorage einloggen
         const userProfile = data.user || data;
         authStore.setSession(userProfile, email.value.trim(), password.value);
 
         router.push('/subpages/login');
     } catch (err) {
-        errorMessage.value = 'Server nicht erreichbar. Läuft das Backend auf Port 3000?';
+        errorMessage.value = 'Server nicht erreichbar.';
     } finally {
         isLoading.value = false;
     }
@@ -128,7 +131,6 @@ const handleRegistration = async () => {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 .registration-card {
@@ -265,7 +267,6 @@ const handleRegistration = async () => {
 
 .login-link {
     color: var(--accent-purple-deep);
-    font-weight: 800;
     text-decoration: none;
     margin-left: 0.25rem;
 }

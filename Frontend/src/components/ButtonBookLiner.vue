@@ -15,14 +15,14 @@ const props = defineProps<{
 const router = useRouter();
 const authStore = useAuthStore();
 
+// Wenn eingelogt -> Weiterleitung auf buchen-Seite
+// Wenn nicht eingelogt -> Weiterleitung auf Login-Seite
 const bookingClick = () => {
-  const targetRoute = props.to || '/subpages/bookliner'; // Wohin es nach dem Login gehen soll
+  const targetRoute = props.to || '/subpages/bookliner';
 
   if (authStore.currentUser) {
-    // Schon eingeloggt -> direkt zur Buchen-Seite
     router.push(targetRoute);
   } else {
-    // Nicht eingeloggt -> zum Login, aber das Ziel merken!
     router.push({
       path: '/subpages/login',
       query: { redirect: targetRoute }
@@ -40,17 +40,13 @@ const bookingClick = () => {
   padding: 12px 24px;
   border: 2px solid var(--shadow-brutal);
   border-radius: 9999px;
-  /* Macht die Form pillenartig */
-
   box-shadow: 4px 4px 0px var(--shadow-brutal);
-
   cursor: pointer;
   transition:
     transform 0.1s ease,
     box-shadow 0.1s ease;
 }
 
-/* Klick-Effekt: Der Button drückt sich nach unten */
 .liner-btn:active {
   box-shadow: 0px 0px 0px var(--shadow-brutal);
   transform: translate(4px, 4px);

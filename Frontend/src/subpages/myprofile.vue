@@ -115,9 +115,11 @@ import { useAuthStore } from "@/stores/authStore";
 const router = useRouter();
 const authStore = useAuthStore();
 
+// Löschen User und Basic-Auth-Header aus Pinia-Store/ localStorage
+// Anschließende Weiterleitung auf Homepage
 const handleLogout = () => {
-  authStore.logout(); // Löscht User & Auth-Header im Store + localStorage
-  router.push("/subpages/home"); // Leitet zur Login-Seite weiter
+  authStore.logout();
+  router.push("/subpages/home");
 };
 
 const handleChange = () => {
@@ -195,6 +197,7 @@ function buildBookingsUrl(): string {
 
   return url.toString();
 }
+
 // Liefert den Authorization-Header für Basic Auth aus dem Auth-Store oder Fallback-weise aus dem localStorage.
 function getAuthHeaders(): Record<string, string> {
   const headers: Record<string, string> = {};
@@ -205,6 +208,7 @@ function getAuthHeaders(): Record<string, string> {
   }
   return headers;
 }
+
 //Wandelt einen Statuswert aus der API in den internen BookingStatus ("gebucht", "erledigt" oder "storniert") um.
 function mapApiStatus(rawStatus: unknown): BookingStatus {
   const value = String(rawStatus ?? "");
@@ -212,6 +216,7 @@ function mapApiStatus(rawStatus: unknown): BookingStatus {
   if (value === "cancelled" || value === "storniert") return "storniert";
   return "gebucht";
 }
+
 //Normalisiert ein rohes Buchungsobjekt aus dem Backend in das Frontend-Format BookingEntry und markiert vergangene Buchungen als erledigt.
 function mapBookingFromApi(raw: Record<string, unknown>): BookingEntry {
   const linerName = String(raw.waiter_name ?? raw.linerName ?? "Liner offen");
@@ -268,6 +273,7 @@ function mapBookingFromApi(raw: Record<string, unknown>): BookingEntry {
     },
   };
 }
+
 //lädt die Buchungen aus Backend
 async function loadBookingsFromApi(): Promise<void> {
   try {
@@ -304,15 +310,18 @@ onMounted(() => {
 onUnmounted(() => {
   if (timer) clearInterval(timer);
 });
+
 // Zählt, wie viele Buchungen aktuell den übergebenen Status besitzen.
 const count = (status: BookingStatus) =>
   bookings.value.filter((b) => b.status === status).length;
+
 // Berechnet reaktiv die Gesamtsumme aller aktuell als "gebucht" markierten Buchungen.
 const securedAmount = computed(() =>
   bookings.value
     .filter((b) => b.status === "gebucht")
     .reduce((sum, b) => sum + b.price, 0),
 );
+
 // Filtert die Buchungen nach dem aktiven Tab und sortiert sie chronologisch nach Event-Datum.
 const visibleBookings = computed(() =>
   bookings.value
@@ -322,9 +331,11 @@ const visibleBookings = computed(() =>
         new Date(a.eventDate).getTime() - new Date(b.eventDate).getTime(),
     ),
 );
+
 // Berechnet die verbleibenden vollen Stunden bis zum Event-Start (mindestens 0).
 const hoursUntilEvent = (b: BookingEntry) =>
   Math.max(0, Math.floor((new Date(b.eventDate).getTime() - now.value) / 36e5));
+
 // Prüft, ob für eine Buchung noch genügend Zeit bis zum Event verbleibt, um die Stornierfrist einzuhalten.
 const canCancel = (b: BookingEntry) =>
   hoursUntilEvent(b) >= CANCEL_WINDOW_HOURS;
@@ -344,6 +355,7 @@ const month = (iso: string) =>
   new Date(iso)
     .toLocaleDateString("de-DE", { month: "short" })
     .replace(".", "");
+
 // Formatiert ein ISO-Datum als ausgeschriebenes deutsches Datum inklusive Uhrzeit.
 const longDate = (iso: string) =>
   new Date(iso).toLocaleDateString("de-DE", {
@@ -358,6 +370,7 @@ const longDate = (iso: string) =>
     minute: "2-digit",
   }) +
   " Uhr";
+
 // Sendet eine DELETE-Anfrage zum Stornieren einer Buchung ans Backend und aktualisiert bei Erfolg Status und Bestätigungsdialog.
 async function cancelBooking(booking: BookingEntry): Promise<void> {
   const res = await fetch(

@@ -31,7 +31,6 @@
           <input id="city" v-model="form.city" type="text" required />
         </div>
 
-
         <p v-if="statusMessage" class="status-msg">{{ statusMessage }}</p>
         <p v-if="errorMessage" class="error-msg">{{ errorMessage }}</p>
 
@@ -82,7 +81,7 @@ function getAuthHeaders(): Record<string, string> {
   return headers;
 }
 
-// 1. READ: Aktuelle Profildaten beim Laden aus dem Backend holen
+// Aktuelle Profildaten beim Laden aus dem Backend holen (Read)
 onMounted(async () => {
   if (!authStore.currentUser) return;
 
@@ -106,7 +105,7 @@ onMounted(async () => {
   }
 });
 
-// 2. UPDATE: Änderungen speichern
+// Änderungen speichern (Update)
 const handleUpdateProfile = async () => {
   errorMessage.value = "";
   statusMessage.value = "";
@@ -144,7 +143,7 @@ const handleUpdateProfile = async () => {
   }
 };
 
-// 3. DELETE: Konto löschen
+// Konto löschen (Delete)
 const handleDeleteProfile = async () => {
   const confirmed = window.confirm(
     "Möchtest du dein Konto wirklich unwiderruflich löschen?",

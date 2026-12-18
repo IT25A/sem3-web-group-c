@@ -27,7 +27,7 @@
             <button type="button" class="theme-toggle" @click="themeChange.toggleTheme" :aria-label="isDark ? 'Zu Light Mode wechseln' : 'Zu Dark Mode wechseln'
               " :title="isDark ? 'Light Mode aktivieren' : 'Dark Mode aktivieren'">
               <!-- Grafiken vom System holen-->
-              <!-- Sonne (wird im Dark-Mode angezeigt) -->
+              <!-- Sonne (im Dark-Mode) -->
               <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="4" />
@@ -35,7 +35,7 @@
                   d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
               </svg>
 
-              <!-- Mond (wird im Light-Mode angezeigt) -->
+              <!-- Mond (im Light-Mode) -->
               <svg v-else xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
@@ -55,17 +55,13 @@ import { storeToRefs } from "pinia";
 import { themeChangeStore } from "@/stores/themeStore.ts";
 import { useAuthStore } from "@/stores/authStore.ts";
 
-
 const themeChange = themeChangeStore();
 const { isDark } = storeToRefs(themeChange);
 const authStore = useAuthStore();
 const { currentUser } = storeToRefs(authStore);
-
-// Reaktive Variablen oder Logik hier einfügen
 </script>
 
 <style scoped>
-/* Horizontale Navigationbar */
 .navbar {
   width: 100%;
   box-sizing: border-box;
@@ -127,13 +123,10 @@ const { currentUser } = storeToRefs(authStore);
   border: 2px solid var(--shadow-brutal);
   border-radius: 9999px;
   padding: 12px 24px;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   box-shadow: 4px 4px 0px var(--shadow-brutal);
-
   cursor: pointer;
   transition:
     transform 0.1s ease,
@@ -151,13 +144,6 @@ const { currentUser } = storeToRefs(authStore);
   transform: translate(1px, 1px);
   box-shadow: 1px 1px 0px var(--shadow-brutal);
 }
-
-/* Falls du eigene <img>-Dateien statt Inline-SVG nutzt: 
-.theme-icon {
-  width: 18px;
-  height: 18px;
-  display: block;
-}*/
 
 [data-theme="dark"] .theme-icon {
   filter: invert(1);
