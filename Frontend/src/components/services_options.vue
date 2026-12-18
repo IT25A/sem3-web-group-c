@@ -75,9 +75,7 @@
           <h3>Extras direkt zur Buchung hinzufügen?</h3>
           <p>Wähle deine gewünschten Add-ons und dein Queue-Pro kümmert sich um den Rest.</p>
         </div>
-        <button type="button" class="services-cta-btn" @click="$emit('configure-service')">
-          Service zusammenstellen
-        </button>
+        <ButtonBookLiner>Service zusammenstellen</ButtonBookLiner>
       </div>
     </div>
   </section>
@@ -85,6 +83,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import ButtonBookLiner from "./ButtonBookLiner.vue";
 
 interface Props {
   compact?: boolean
