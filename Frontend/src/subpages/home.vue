@@ -13,8 +13,7 @@
           wartet schon auf dich – Snacks, Updates und gute Sicht inklusive
         </p>
         <div class="btnhook">
-          <ButtonBookLiner to="/subpages/myprofile"
-            >Liner buchen</ButtonBookLiner
+          <ButtonBookLiner>Liner buchen</ButtonBookLiner
           >
           <ButtonChangePage @click="scrollToSection('how-it-works')"
             >Wie es funktioniert</ButtonChangePage
@@ -30,8 +29,7 @@
         <h2 class="TheWeeknd">The Weeknd</h2>
         <h3 class="countdown-title">Countdown bis Einlass</h3>
         <countdown />
-        <ButtonBookLiner to="/subpages/myprofile"
-          >SERVICE BUCHEN</ButtonBookLiner
+        <ButtonBookLiner>SERVICE BUCHEN</ButtonBookLiner
         >
       </div>
     </div>
@@ -149,7 +147,7 @@
             <p class="date">{{ event.dateLabel }}</p>
           </div>
           <div class="card-actions">
-            <ButtonBookLiner to="/subpages/myprofile">Buchen</ButtonBookLiner>
+            <ButtonBookLiner>Buchen</ButtonBookLiner>
             <button
               type="button"
               class="secondary-btn"
@@ -236,7 +234,7 @@
         </div>
 
         <div class="modal-actions">
-          <ButtonBookLiner to="/subpages/myprofile">Buchen</ButtonBookLiner>
+          <ButtonBookLiner>Buchen</ButtonBookLiner>
           <button
             type="button"
             class="secondary-btn"

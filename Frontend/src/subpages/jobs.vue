@@ -69,8 +69,8 @@
       </ul>
     </section>
     <div class="jobs-cta">
-      <ButtonBookLiner to="/subpages/contact"
-        >Jetzt Kontakt aufnehmen</ButtonBookLiner
+      <ButtonChangePage to="/subpages/contact"
+        >Jetzt Kontakt aufnehmen</ButtonChangePage
       >
     </div>
   </section>
@@ -271,7 +271,7 @@
 </style>
 
 <script setup lang="ts">
-import ButtonBookLiner from "@/components/ButtonBookLiner.vue";
+import ButtonChangePage from "@/components/ButtonChangePage.vue";
 /**
  * Beschreibt eine Voraussetzung oder ein Kriterium für Liner.
  */

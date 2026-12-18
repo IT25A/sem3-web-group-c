@@ -38,12 +38,13 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRouter, useRoute } from 'vue-router';
 import { useAuthStore } from '@/stores/authStore';
 
 const LOGIN_URL = 'http://localhost:3000/api/auth/login'; // <-- Ggf. an eure Backend-Route anpassen
 
 const router = useRouter();
+const route = useRoute();
 const authStore = useAuthStore();
 
 const email = ref('');
@@ -80,8 +81,9 @@ const handleLogin = async () => {
     // Speichert User + Basic-Auth-Header automatisch im Pinia-Store & localStorage
     authStore.setSession(userProfile, email.value.trim(), password.value);
 
-    // Weiterleitung auf die Startseite
-    router.push('/subpages/myprofile');
+    const redirectTo = (route.query.redirect as string) || '/subpages/myprofile';
+router.push(redirectTo);
+
   } catch (err) {
     errorMessage.value = 'Server nicht erreichbar. Läuft das Backend auf Port 3000?';
   } finally {

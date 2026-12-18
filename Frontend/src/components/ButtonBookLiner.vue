@@ -16,10 +16,17 @@ const router = useRouter();
 const authStore = useAuthStore();
 
 const bookingClick = () => {
+  const targetRoute = props.to || '/subpages/bookliner'; // Wohin es nach dem Login gehen soll
+
   if (authStore.currentUser) {
-    router.push(props.to || "/subpages/bookliner");
+    // Schon eingeloggt -> direkt zur Buchen-Seite
+    router.push(targetRoute);
   } else {
-    router.push("/subpages/login");
+    // Nicht eingeloggt -> zum Login, aber das Ziel merken!
+    router.push({
+      path: '/subpages/login',
+      query: { redirect: targetRoute }
+    });
   }
 };
 </script>

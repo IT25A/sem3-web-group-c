@@ -11,6 +11,7 @@ import MyProfile from "./subpages/myprofile.vue";
 import Registration from "./subpages/registration.vue";
 import { useAuthStore } from "./stores/authStore";
 import Bookliner from "./subpages/bookliner.vue";
+import ChangeProfile from "./subpages/changeprofile.vue";
 
 const routes = [
   {
@@ -61,6 +62,7 @@ const routes = [
     path: "/subpages/myprofile",
     name: "myProfile",
     component: MyProfile,
+    meta: { requiresAuth: true }
   },
   {
     path: "/subpages/registration",
@@ -71,6 +73,13 @@ const routes = [
     path: "/subpages/bookliner",
     name: "linerBuchen",
     component: Bookliner,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: "/subpages/changeprofile",
+    name: "changeProfile",
+    component: ChangeProfile,
+    meta: { requiresAuth: true }
   },
 ];
 
@@ -94,10 +103,12 @@ const router = createRouter({
   },
 });
 
+// Navigation guard überprüft die Authentifizierung des Benutzers, bevor er auf geschützte Routen zugreifen kann
+// Wenn der Benutzer nicht authentifiziert ist, wird er zur Login-Seite umgeleitet.
 router.beforeEach((to) => {
   const authStore = useAuthStore();
 
-  if (to.path === '/subpages/myprofile' && !authStore.currentUser) {
+  if (to.meta.requiresAuth && !authStore.currentUser) {
     return '/subpages/login';
   }
 });
