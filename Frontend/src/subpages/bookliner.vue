@@ -372,7 +372,7 @@ const resetBookingFlow = () => {
   isReviewing.value = false;
   isConfirmed.value = false;
 };
-
+// Lädt parallel verfügbare Events und Liner vom Backend und setzt initiale Standardauswahlen.
 async function loadBookingOptions() {
   try {
     const [eventsRes, linersRes] = await Promise.all([
@@ -405,11 +405,11 @@ async function loadBookingOptions() {
 onMounted(() => {
   void loadBookingOptions();
 });
-
+// Liest den Basic-Auth-Header aus dem Auth-Store oder alternativ aus dem localStorage aus.
 function getAuthHeader() {
   return authStore.authHeader || localStorage.getItem("bbl_auth_header") || "";
 }
-
+// Validiert Login und Auswahl, sendet die neue Buchung per POST an die API und verwaltet Lade- sowie Fehlerstatus.
 const confirmBooking = async () => {
   if (!selectedEvent.value || !selectedPackage.value) return;
 
