@@ -77,23 +77,14 @@
       </div>
 
       <div class="prices-package">
-        <div
-          v-for="pkg in packages"
-          :key="pkg.id"
-          class="package"
-          :class="{ featured: pkg.featured }"
-        >
+        <div v-for="pkg in packages" :key="pkg.id" class="package" :class="{ featured: pkg.featured }">
           <h2 class="package-title">{{ pkg.title }}</h2>
           <span class="duration">{{ pkg.durationLabel }}</span>
           <p class="package-description">{{ pkg.description }}</p>
           <span class="price">{{ pkg.priceLabel }}</span>
           <h3 class="benefits">Vorteile:</h3>
           <ul class="benefits-list">
-            <li
-              v-for="benefit in pkg.benefits"
-              :key="benefit"
-              class="benefits-item"
-            >
+            <li v-for="benefit in pkg.benefits" :key="benefit" class="benefits-item">
               {{ benefit }}
             </li>
           </ul>
@@ -299,7 +290,7 @@ function selectPackage(pkg: ServicePackage) {
   gap: 1.5rem;
 }
 
-.services-howdoes > h2 {
+.services-howdoes>h2 {
   font-size: 2rem;
   font-weight: 800;
   margin: 0;
@@ -612,6 +603,7 @@ function selectPackage(pkg: ServicePackage) {
 
 /* RESPONSIVE */
 @media (max-width: 860px) {
+
   .howdoes-steps,
   .prices-package {
     grid-template-columns: 1fr;

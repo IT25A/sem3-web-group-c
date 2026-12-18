@@ -39,12 +39,7 @@
       </p>
 
       <div class="req-grid">
-        <article
-          v-for="req in requirements"
-          :key="req.id"
-          class="req-card"
-          :class="`tone-${req.tone}`"
-        >
+        <article v-for="req in requirements" :key="req.id" class="req-card" :class="`tone-${req.tone}`">
           <span class="req-icon" aria-hidden="true">{{ req.icon }}</span>
           <h3>{{ req.title }}</h3>
           <p>{{ req.text }}</p>
@@ -69,9 +64,7 @@
       </ul>
     </section>
     <div class="jobs-cta">
-      <ButtonChangePage to="/subpages/contact"
-        >Jetzt Kontakt aufnehmen</ButtonChangePage
-      >
+      <ButtonChangePage to="/subpages/contact">Jetzt Kontakt aufnehmen</ButtonChangePage>
     </div>
   </section>
 </template>
@@ -247,6 +240,7 @@
   color: #d4d4dc;
   line-height: 1.55;
 }
+
 .jobs-cta {
   display: flex;
   justify-content: center;
@@ -263,6 +257,7 @@
 }
 
 @media (max-width: 640px) {
+
   .jobs-hero,
   .jobs-dark-banner {
     padding: 1.4rem;
