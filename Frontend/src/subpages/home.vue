@@ -13,8 +13,12 @@
           wartet schon auf dich – Snacks, Updates und gute Sicht inklusive
         </p>
         <div class="btnhook">
-          <ButtonBookLiner to="/subpages/myprofile">Liner buchen</ButtonBookLiner>
-          <ButtonChangePage @click="scrollToSection('how-it-works')">Wie es funktioniert</ButtonChangePage>
+          <ButtonBookLiner to="/subpages/myprofile"
+            >Liner buchen</ButtonBookLiner
+          >
+          <ButtonChangePage @click="scrollToSection('how-it-works')"
+            >Wie es funktioniert</ButtonChangePage
+          >
         </div>
         <div class="sellpoint">
           <p>⏳ 48h stornierbar</p>
@@ -26,7 +30,9 @@
         <h2 class="TheWeeknd">The Weeknd</h2>
         <h3 class="countdown-title">Countdown bis Einlass</h3>
         <countdown />
-        <ButtonBookLiner to="/subpages/myprofile">SERVICE BUCHEN</ButtonBookLiner>
+        <ButtonBookLiner to="/subpages/myprofile"
+          >SERVICE BUCHEN</ButtonBookLiner
+        >
       </div>
     </div>
   </section>
@@ -35,7 +41,7 @@
   <section class="howitworks-section">
     <div class="page-container">
       <div class="how-it-works-text">
-        <p id="how-it-works" class="subtitle">Wie es funktioniert</p>
+        <p id="how-it-works" class="live-feed-subtitle">Wie es funktioniert</p>
         <h2 class="section-headline">
           DREI SCHRITTE <br />
           <span class="highlight">NULL WARTEZEITEN</span>
@@ -72,7 +78,11 @@
       </div>
 
       <div class="how-it-works-image">
-        <img src="@/assets/concert.png" alt="Ein belebtes Konzert" class="concert-image" />
+        <img
+          src="@/assets/concert.png"
+          alt="Ein belebtes Konzert"
+          class="concert-image"
+        />
       </div>
     </div>
   </section>
@@ -95,9 +105,24 @@
 
       <!-- 3 Filter (GET /api/events?search=...&city=...&genre=...) -->
       <form class="feed-filters" @submit.prevent="applyFilters">
-        <input v-model="search" type="text" placeholder="Artist oder Venue suchen..." class="filter-input" />
-        <input v-model="city" type="text" placeholder="Stadt (z. B. Berlin)" class="filter-input" />
-        <input v-model="genre" type="text" placeholder="Genre (z. B. Pop)" class="filter-input" />
+        <input
+          v-model="search"
+          type="text"
+          placeholder="Artist oder Venue suchen..."
+          class="filter-input"
+        />
+        <input
+          v-model="city"
+          type="text"
+          placeholder="Stadt (z. B. Berlin)"
+          class="filter-input"
+        />
+        <input
+          v-model="genre"
+          type="text"
+          placeholder="Genre (z. B. Pop)"
+          class="filter-input"
+        />
         <button type="submit" class="book-btn">Filtern</button>
         <button type="button" class="secondary-btn" @click="resetFilters">
           Zurücksetzen
@@ -111,7 +136,12 @@
       </p>
 
       <div v-else class="cards-container">
-        <div v-for="(event, index) in events" :key="event.id" class="event-card" :class="`bg-${event.theme}`">
+        <div
+          v-for="(event, index) in events"
+          :key="event.id"
+          class="event-card"
+          :class="`bg-${event.theme}`"
+        >
           <div class="provider-badge">{{ event.genre }}</div>
           <div class="card-content">
             <p class="venue">{{ event.venue }} · {{ event.city }}</p>
@@ -120,7 +150,11 @@
           </div>
           <div class="card-actions">
             <ButtonBookLiner to="/subpages/myprofile">Buchen</ButtonBookLiner>
-            <button type="button" class="secondary-btn" @click="openEventDetail(event.id)">
+            <button
+              type="button"
+              class="secondary-btn"
+              @click="openEventDetail(event.id)"
+            >
               Details
             </button>
           </div>
@@ -132,24 +166,43 @@
 
       <!-- Pagination -->
       <div class="feed-pagination">
-        <button type="button" class="secondary-btn" :disabled="page <= 1" @click="changePage(-1)">
+        <button
+          type="button"
+          class="secondary-btn"
+          :disabled="page <= 1"
+          @click="changePage(-1)"
+        >
           Zurück
         </button>
         <span class="page-info">Seite {{ page }} von {{ totalPages }}</span>
-        <button type="button" class="secondary-btn" :disabled="page >= totalPages" @click="changePage(1)">
+        <button
+          type="button"
+          class="secondary-btn"
+          :disabled="page >= totalPages"
+          @click="changePage(1)"
+        >
           Weiter
         </button>
       </div>
     </div>
 
     <!-- Popup-Fenster für Event-Details (GET /api/events/:id) -->
-    <div v-if="selectedEvent" class="modal-backdrop" @click.self="selectedEvent = null">
+    <div
+      v-if="selectedEvent"
+      class="modal-backdrop"
+      @click.self="selectedEvent = null"
+    >
       <div class="modal-card" role="dialog" aria-modal="true">
         <div class="modal-top">
           <span class="provider-badge modal-badge">{{
             selectedEvent.genre
           }}</span>
-          <button type="button" class="modal-close-icon" aria-label="Popup schließen" @click="selectedEvent = null">
+          <button
+            type="button"
+            class="modal-close-icon"
+            aria-label="Popup schließen"
+            @click="selectedEvent = null"
+          >
             ×
           </button>
         </div>
@@ -162,9 +215,11 @@
         <div class="modal-info-list">
           <div class="modal-info-row">
             <span class="modal-label">Datum</span>
-            <strong>{{ selectedEvent.dateLabel }} ({{
-              selectedEvent.event_date
-            }})</strong>
+            <strong
+              >{{ selectedEvent.dateLabel }} ({{
+                selectedEvent.event_date
+              }})</strong
+            >
           </div>
           <div class="modal-info-row">
             <span class="modal-label">Location</span>
@@ -182,7 +237,11 @@
 
         <div class="modal-actions">
           <ButtonBookLiner to="/subpages/myprofile">Buchen</ButtonBookLiner>
-          <button type="button" class="secondary-btn" @click="selectedEvent = null">
+          <button
+            type="button"
+            class="secondary-btn"
+            @click="selectedEvent = null"
+          >
             Schließen
           </button>
         </div>
@@ -192,14 +251,17 @@
 
   <!-- 4. SERVICES SECTION -->
   <section class="services-section">
-    <Services_options :compact="true" :limit="4" services-route="/subpages/services#services-options" />
+    <Services_options
+      :compact="true"
+      :limit="4"
+      services-route="/subpages/services#services-options"
+    />
   </section>
 
   <!-- REVIEWS -->
   <section class="reviews">
     <Reviews compact :limit="3" />
   </section>
-
 </template>
 
 <script setup lang="ts">
@@ -258,7 +320,7 @@ const linersError = ref<string | null>(null);
 const scrollToSection = (id: string) => {
   const element = document.getElementById(id);
   if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
+    element.scrollIntoView({ behavior: "smooth" });
   }
 };
 
@@ -467,10 +529,9 @@ h3 {
 }
 
 .headline {
-  font-size: 32px;
+  font-size: 48px;
   margin-bottom: 16px;
   color: var(--text-primary);
-  font-family: "Playfair Display", serif;
 }
 
 .highlight {
@@ -539,10 +600,9 @@ span {
 }
 
 .section-headline {
-  font-size: 32px;
+  font-size: 48px;
   color: var(--text-primary);
   margin-top: 0;
-  font-family: "Playfair Display", serif;
 }
 
 .description {
@@ -650,7 +710,6 @@ span {
   font-weight: 800;
   color: var(--text-primary);
   margin: 0;
-  font-family: "Playfair Display", serif;
   line-height: 1;
 }
 
@@ -777,7 +836,7 @@ span {
 .book-btn {
   background-color: var(--btn-primary-bg);
   color: var(--btn-primary-text);
-  border: none;
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   padding: 12px 20px;
   font-size: 14px;
@@ -867,7 +926,6 @@ span {
 .modal-title {
   font-size: 28px;
   margin: 0;
-  font-family: "Playfair Display", serif;
 }
 
 .modal-venue {

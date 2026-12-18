@@ -5,8 +5,8 @@
 </template>
 
 <script setup lang="ts">
-import { useRouter } from 'vue-router';
-import { useAuthStore } from '@/stores/authStore';
+import { useRouter } from "vue-router";
+import { useAuthStore } from "@/stores/authStore";
 
 const props = defineProps<{
   to?: string;
@@ -17,9 +17,9 @@ const authStore = useAuthStore();
 
 const bookingClick = () => {
   if (authStore.currentUser) {
-    router.push(props.to || '/subpages/bookliner');
+    router.push(props.to || "/subpages/bookliner");
   } else {
-    router.push('/subpages/login');
+    router.push("/subpages/login");
   }
 };
 </script>

@@ -171,7 +171,7 @@ const packages: ServicePackage[] = [
     ],
   },
 ];
-
+// Funktion zum Speichern des ausgewählten Pakets im Local Storage
 function selectPackage(pkg: ServicePackage) {
   localStorage.setItem(
     "bbl_selected_package",
