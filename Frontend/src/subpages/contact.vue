@@ -35,7 +35,7 @@
       </article>
     </div>
 
-    <!-- Sección simple para trabajar con ustedes -->
+    
     <section class="card career-simple">
       <div>
         <h2>Arbeite mit uns</h2>
