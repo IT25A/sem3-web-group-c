@@ -7,10 +7,12 @@
       Profil ändern
     </button>
   </div>
+
+  <!-- Bookings Section -->
   <section class="meine-seite" aria-labelledby="ms-title">
     <header class="ms-head">
       <p class="ms-kicker">Mein Konto</p>
-      <h1 id="ms-title">Hallo {{ authStore.currentUser?.name || 'zurück' }}</h1>
+      <h1 id="ms-title">Hallo {{ authStore.currentUser?.name || "zurück" }}</h1>
       <p class="ms-sub">
         Deine Buchungen auf einen Blick: Event, dein Liner und das Datum.
       </p>
@@ -32,8 +34,14 @@
     </dl>
 
     <div class="ms-tabs" role="group" aria-label="Buchungen filtern">
-      <button v-for="f in filters" :key="f.key" type="button" class="ms-tab" :aria-pressed="activeFilter === f.key"
-        @click="activeFilter = f.key">
+      <button
+        v-for="f in filters"
+        :key="f.key"
+        type="button"
+        class="ms-tab"
+        :aria-pressed="activeFilter === f.key"
+        @click="activeFilter = f.key"
+      >
         {{ f.label }}
       </button>
     </div>
@@ -52,7 +60,11 @@
             <p class="ms-when">{{ longDate(b.eventDate) }}</p>
 
             <div class="ms-liner">
-              <span class="ms-avatar" :class="`av-${b.liner.avatar}`" aria-hidden="true">
+              <span
+                class="ms-avatar"
+                :class="`av-${b.liner.avatar}`"
+                aria-hidden="true"
+              >
                 {{ b.liner.name[0] }}
               </span>
               <span>
@@ -79,22 +91,42 @@
 
             <template v-if="b.status === 'gebucht'">
               <template v-if="canCancel(b)">
-                <button v-if="confirmId !== b.id" type="button" class="ms-btn ghost" @click="confirmId = b.id">
+                <button
+                  v-if="confirmId !== b.id"
+                  type="button"
+                  class="ms-btn ghost"
+                  @click="confirmId = b.id"
+                >
                   Stornieren ({{ hoursUntilEvent(b) }} Std bis Event)
                 </button>
-                <div v-else class="ms-confirm" role="alertdialog" aria-label="Stornierung bestätigen">
+                <div
+                  v-else
+                  class="ms-confirm"
+                  role="alertdialog"
+                  aria-label="Stornierung bestätigen"
+                >
                   <p>Wirklich stornieren?</p>
                   <div>
-                    <button type="button" class="ms-btn" @click="cancelBooking(b)">
+                    <button
+                      type="button"
+                      class="ms-btn"
+                      @click="cancelBooking(b)"
+                    >
                       Ja, stornieren
                     </button>
-                    <button type="button" class="ms-btn ghost" @click="confirmId = null">
+                    <button
+                      type="button"
+                      class="ms-btn ghost"
+                      @click="confirmId = null"
+                    >
                       Nein
                     </button>
                   </div>
                 </div>
               </template>
-              <span v-else class="ms-meta">Stornierfrist (&lt; 48 Std) abgelaufen</span>
+              <span v-else class="ms-meta">
+                Stornierfrist (&lt; 48 Std) abgelaufen
+              </span>
             </template>
           </div>
         </article>
@@ -104,6 +136,140 @@
     <p v-if="!visibleBookings.length" class="ms-empty">
       Keine Buchungen in dieser Ansicht.
     </p>
+  </section>
+
+  <!-- Reviews Section (Connected to existing backend endpoints) -->
+  <section class="ms-reviews" aria-labelledby="ms-reviews-title">
+    <header class="ms-reviews-head">
+      <p class="ms-kicker">Feedback</p>
+      <h2 id="ms-reviews-title">Meine Bewertungen</h2>
+      <p class="ms-sub">
+        Bearbeite oder lösche deine geschriebenen Bewertungen direkt hier.
+      </p>
+    </header>
+
+    <p v-if="reviewNotice" class="ms-review-notice" role="status">
+      {{ reviewNotice }}
+    </p>
+
+    <ul v-if="myReviews.length" class="ms-list">
+      <li v-for="rev in myReviews" :key="rev.id">
+        <article class="ms-card">
+          <div class="ms-date tone-purple">
+            <strong>{{ rev.rating.toFixed(1).replace(".", ",") }}</strong>
+            <span>Sterne</span>
+          </div>
+
+          <div class="ms-main">
+            <h2>{{ rev.eventName }}</h2>
+            <p class="ms-venue">{{ rev.venue }} · Liner: {{ rev.linerName }}</p>
+
+            <!-- Inline edit form -->
+            <div v-if="editingReviewId === rev.id" class="ms-review-edit">
+              <div
+                class="ms-rating-picker"
+                role="group"
+                aria-label="Bewertung ändern"
+              >
+                <button
+                  v-for="score in [1, 2, 3, 4, 5]"
+                  :key="score"
+                  type="button"
+                  class="ms-tab"
+                  :aria-pressed="editRating === score"
+                  :disabled="reviewSaving"
+                  @click="editRating = score"
+                >
+                  {{ score }} ★
+                </button>
+              </div>
+
+              <textarea
+                v-model.trim="editComment"
+                rows="3"
+                class="ms-textarea"
+                :disabled="reviewSaving"
+                placeholder="Kommentar bearbeiten..."
+              />
+
+              <div class="ms-confirm-actions">
+                <button
+                  type="button"
+                  class="ms-btn"
+                  :disabled="reviewSaving"
+                  @click="saveReviewEdit(rev.id)"
+                >
+                  {{ reviewSaving ? "Speichert..." : "Speichern" }}
+                </button>
+                <button
+                  type="button"
+                  class="ms-btn ghost"
+                  :disabled="reviewSaving"
+                  @click="cancelReviewEdit"
+                >
+                  Abbrechen
+                </button>
+              </div>
+            </div>
+
+            <p v-else class="ms-review-comment">„{{ rev.comment }}“</p>
+          </div>
+
+          <div class="ms-side">
+            <template v-if="editingReviewId !== rev.id">
+              <button
+                type="button"
+                class="ms-btn ghost"
+                :disabled="reviewSaving"
+                @click="startReviewEdit(rev)"
+              >
+                Bearbeiten
+              </button>
+
+              <!-- Two-click delete confirmation -->
+              <button
+                v-if="deleteConfirmId !== rev.id"
+                type="button"
+                class="ms-btn ghost ms-danger"
+                :disabled="reviewSaving"
+                @click="deleteConfirmId = rev.id"
+              >
+                Löschen
+              </button>
+
+              <div
+                v-else
+                class="ms-confirm"
+                role="alertdialog"
+                aria-label="Bewertung löschen bestätigen"
+              >
+                <p>Bewertung löschen?</p>
+                <div>
+                  <button
+                    type="button"
+                    class="ms-btn"
+                    :disabled="reviewSaving"
+                    @click="deleteReview(rev.id)"
+                  >
+                    {{ reviewSaving ? "Löscht..." : "Ja, löschen" }}
+                  </button>
+                  <button
+                    type="button"
+                    class="ms-btn ghost"
+                    :disabled="reviewSaving"
+                    @click="deleteConfirmId = null"
+                  >
+                    Nein
+                  </button>
+                </div>
+              </div>
+            </template>
+          </div>
+        </article>
+      </li>
+    </ul>
+
+    <p v-else class="ms-empty">Du hast noch keine Bewertungen verfasst.</p>
   </section>
 </template>
 
@@ -115,8 +281,7 @@ import { useAuthStore } from "@/stores/authStore";
 const router = useRouter();
 const authStore = useAuthStore();
 
-// Löschen User und Basic-Auth-Header aus Pinia-Store/ localStorage
-// Anschließende Weiterleitung auf Homepage
+// Clear user and Basic Auth header from Pinia/localStorage and redirect to home
 const handleLogout = () => {
   authStore.logout();
   router.push("/subpages/home");
@@ -125,6 +290,40 @@ const handleLogout = () => {
 const handleChange = () => {
   router.push("/subpages/changeprofile");
 };
+
+// ============================================================================
+// SHARED API CONFIG & AUTH
+// ============================================================================
+
+const API_BASE_URL = "http://localhost:3000";
+
+const API_ENDPOINTS = {
+  bookings: "/api/bookings",
+  cancelBooking: (id: number) => `/api/bookings/${id}`,
+  allReviews: "/api/reviews",
+  updateReview: (id: number) => `/api/reviews/${id}`,
+  deleteReview: (id: number) => `/api/reviews/${id}`,
+};
+
+const API_PARAMS = {
+  limit: 50,
+  userId: null as number | string | null,
+};
+
+// Returns Basic Auth header from Pinia store or localStorage fallback
+function getAuthHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {};
+  const authHeader =
+    authStore.authHeader || localStorage.getItem("bbl_auth_header");
+  if (authHeader) {
+    headers.Authorization = authHeader;
+  }
+  return headers;
+}
+
+// ============================================================================
+// BOOKINGS
+// ============================================================================
 
 interface LinerInfo {
   id: number;
@@ -147,19 +346,7 @@ interface BookingEntry {
   liner: LinerInfo;
 }
 
-const API_BASE_URL = "http://localhost:3000";
-
-const API_ENDPOINTS = {
-  bookings: "/api/bookings",
-  cancelBooking: (id: number) => `/api/bookings/${id}`,
-};
-
-const API_PARAMS = {
-  limit: 50,
-  userId: null as number | string | null,
-};
-
-// Stornierfrist in Stunden vor dem Event (`eventDate`)
+// Cancellation deadline in hours before the event (`eventDate`)
 const CANCEL_WINDOW_HOURS = 48;
 const bookings = ref<BookingEntry[]>([]);
 const filters: Array<{ key: BookingStatus; label: string }> = [
@@ -182,7 +369,7 @@ const confirmId = ref<number | null>(null);
 const now = ref<number>(Date.now());
 let timer: ReturnType<typeof setInterval> | undefined;
 
-//Baut die vollständige API-URL für den Buchungsabruf zusammen.
+// Builds the full API URL for fetching bookings
 function buildBookingsUrl(): string {
   const url = new URL(`${API_BASE_URL}${API_ENDPOINTS.bookings}`);
   url.searchParams.set("limit", String(API_PARAMS.limit));
@@ -198,18 +385,7 @@ function buildBookingsUrl(): string {
   return url.toString();
 }
 
-// Liefert den Authorization-Header für Basic Auth aus dem Auth-Store oder Fallback-weise aus dem localStorage.
-function getAuthHeaders(): Record<string, string> {
-  const headers: Record<string, string> = {};
-  const authHeader =
-    authStore.authHeader || localStorage.getItem("bbl_auth_header");
-  if (authHeader) {
-    headers.Authorization = authHeader;
-  }
-  return headers;
-}
-
-//Wandelt einen Statuswert aus der API in den internen BookingStatus ("gebucht", "erledigt" oder "storniert") um.
+// Maps backend status string to internal BookingStatus
 function mapApiStatus(rawStatus: unknown): BookingStatus {
   const value = String(rawStatus ?? "");
   if (value === "completed" || value === "erledigt") return "erledigt";
@@ -217,7 +393,7 @@ function mapApiStatus(rawStatus: unknown): BookingStatus {
   return "gebucht";
 }
 
-//Normalisiert ein rohes Buchungsobjekt aus dem Backend in das Frontend-Format BookingEntry und markiert vergangene Buchungen als erledigt.
+// Normalizes a raw booking object from the API into BookingEntry
 function mapBookingFromApi(raw: Record<string, unknown>): BookingEntry {
   const linerName = String(raw.waiter_name ?? raw.linerName ?? "Liner offen");
   const avatarKey =
@@ -274,14 +450,14 @@ function mapBookingFromApi(raw: Record<string, unknown>): BookingEntry {
   };
 }
 
-//lädt die Buchungen aus Backend
+// Loads bookings from the backend
 async function loadBookingsFromApi(): Promise<void> {
   try {
     const res = await fetch(buildBookingsUrl(), {
       headers: getAuthHeaders(),
     });
     if (!res.ok) {
-      throw new Error(`Fehler beim Laden (${res.status})`);
+      throw new Error(`Error loading (${res.status})`);
     }
 
     const payload = await res.json();
@@ -295,34 +471,23 @@ async function loadBookingsFromApi(): Promise<void> {
       mapBookingFromApi(item),
     );
   } catch (err) {
-    console.error("Fehler beim Laden der Buchungen:", err);
+    console.error("Failed to load bookings:", err);
     bookings.value = [];
   }
 }
 
-onMounted(() => {
-  timer = setInterval(() => {
-    now.value = Date.now();
-  }, 60_000);
-  void loadBookingsFromApi();
-});
-
-onUnmounted(() => {
-  if (timer) clearInterval(timer);
-});
-
-// Zählt, wie viele Buchungen aktuell den übergebenen Status besitzen.
+// Counts how many bookings currently have the given status
 const count = (status: BookingStatus) =>
   bookings.value.filter((b) => b.status === status).length;
 
-// Berechnet reaktiv die Gesamtsumme aller aktuell als "gebucht" markierten Buchungen.
+// Computes total secured amount for all active "gebucht" bookings
 const securedAmount = computed(() =>
   bookings.value
     .filter((b) => b.status === "gebucht")
     .reduce((sum, b) => sum + b.price, 0),
 );
 
-// Filtert die Buchungen nach dem aktiven Tab und sortiert sie chronologisch nach Event-Datum.
+// Filters bookings by active tab and sorts chronologically by event date
 const visibleBookings = computed(() =>
   bookings.value
     .filter((b) => b.status === activeFilter.value)
@@ -332,11 +497,11 @@ const visibleBookings = computed(() =>
     ),
 );
 
-// Berechnet die verbleibenden vollen Stunden bis zum Event-Start (mindestens 0).
+// Calculates full hours remaining until the event starts (minimum 0)
 const hoursUntilEvent = (b: BookingEntry) =>
   Math.max(0, Math.floor((new Date(b.eventDate).getTime() - now.value) / 36e5));
 
-// Prüft, ob für eine Buchung noch genügend Zeit bis zum Event verbleibt, um die Stornierfrist einzuhalten.
+// Checks whether a booking is still within the free cancellation window
 const canCancel = (b: BookingEntry) =>
   hoursUntilEvent(b) >= CANCEL_WINDOW_HOURS;
 
@@ -346,17 +511,17 @@ const euro = new Intl.NumberFormat("de-DE", {
   maximumFractionDigits: 0,
 });
 
-// Formatiert ein ISO-Datum als zweistellige Tageszahl im deutschen Format.
+// Formats an ISO date as a two-digit day number
 const day = (iso: string) =>
   new Date(iso).toLocaleDateString("de-DE", { day: "2-digit" });
 
-// Formatiert ein ISO-Datum als abgekürzten deutschen Monatsnamen ohne Punkt.
+// Formats an ISO date as a short German month abbreviation
 const month = (iso: string) =>
   new Date(iso)
     .toLocaleDateString("de-DE", { month: "short" })
     .replace(".", "");
 
-// Formatiert ein ISO-Datum als ausgeschriebenes deutsches Datum inklusive Uhrzeit.
+// Formats an ISO date as a full German date and time string
 const longDate = (iso: string) =>
   new Date(iso).toLocaleDateString("de-DE", {
     weekday: "long",
@@ -371,7 +536,7 @@ const longDate = (iso: string) =>
   }) +
   " Uhr";
 
-// Sendet eine DELETE-Anfrage zum Stornieren einer Buchung ans Backend und aktualisiert bei Erfolg Status und Bestätigungsdialog.
+// Sends a DELETE request to cancel a booking and updates local state
 async function cancelBooking(booking: BookingEntry): Promise<void> {
   const res = await fetch(
     `${API_BASE_URL}${API_ENDPOINTS.cancelBooking(booking.id)}`,
@@ -387,6 +552,189 @@ async function cancelBooking(booking: BookingEntry): Promise<void> {
   booking.status = "storniert";
   confirmId.value = null;
 }
+
+// ============================================================================
+// REVIEWS (Uses existing backend GET/PUT/DELETE without touching server.js)
+// ============================================================================
+
+interface ProfileReview {
+  id: number;
+  reviewerId: number | null;
+  author: string;
+  eventName: string;
+  venue: string;
+  linerName: string;
+  rating: number;
+  comment: string;
+}
+
+const myReviews = ref<ProfileReview[]>([]);
+const editingReviewId = ref<number | null>(null);
+const editRating = ref<number>(5);
+const editComment = ref<string>("");
+const deleteConfirmId = ref<number | null>(null);
+const reviewNotice = ref<string>("");
+const reviewSaving = ref<boolean>(false);
+
+// Loads reviews from GET /api/reviews and filters to the logged-in user
+async function loadMyReviews(): Promise<void> {
+  const currentUserId = authStore.currentUser?.id;
+  const currentUserName = (authStore.currentUser?.name ?? "")
+    .trim()
+    .toLowerCase();
+
+  if (!currentUserId && !currentUserName) {
+    myReviews.value = [];
+    return;
+  }
+
+  try {
+    const res = await fetch(`${API_BASE_URL}${API_ENDPOINTS.allReviews}`, {
+      headers: getAuthHeaders(),
+    });
+    if (!res.ok) return;
+
+    const rows = await res.json();
+    const list = Array.isArray(rows) ? rows : [];
+
+    const mapped: ProfileReview[] = list.map((raw: Record<string, unknown>) => ({
+      id: Number(raw.id ?? 0),
+      reviewerId:
+        raw.reviewer_id !== undefined && raw.reviewer_id !== null
+          ? Number(raw.reviewer_id)
+          : null,
+      author: String(raw.author ?? ""),
+      eventName: String(raw.venue ?? "Event"),
+      venue: String(raw.city ?? "Location"),
+      linerName: String(raw.liner ?? "Liner"),
+      rating: Number(raw.rating ?? 5),
+      comment: String(raw.comment ?? ""),
+    }));
+
+    // Prefer reviewer_id if present; otherwise fall back to matching author name
+    myReviews.value = mapped.filter((rev) => {
+      if (currentUserId !== undefined && rev.reviewerId !== null) {
+        return rev.reviewerId === Number(currentUserId);
+      }
+      return Boolean(
+        currentUserName && rev.author.trim().toLowerCase() === currentUserName,
+      );
+    });
+  } catch (err) {
+    console.error("Failed to load user reviews:", err);
+  }
+}
+
+// Opens inline edit mode with the review's current rating and comment
+function startReviewEdit(rev: ProfileReview) {
+  deleteConfirmId.value = null;
+  reviewNotice.value = "";
+  editingReviewId.value = rev.id;
+  editRating.value = Math.round(rev.rating) || 5;
+  editComment.value = rev.comment;
+}
+
+// Closes inline edit mode without saving
+function cancelReviewEdit() {
+  editingReviewId.value = null;
+}
+
+// Updates a review via PUT /api/reviews/:id (requires Basic Auth)
+async function saveReviewEdit(id: number): Promise<void> {
+  reviewSaving.value = true;
+  reviewNotice.value = "";
+
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}${API_ENDPOINTS.updateReview(id)}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          ...getAuthHeaders(),
+        },
+        body: JSON.stringify({
+          rating: Number(editRating.value),
+          comment: editComment.value,
+        }),
+      },
+    );
+
+    if (res.status === 403) {
+      reviewNotice.value = "Nur eigene Bewertungen können bearbeitet werden.";
+      return;
+    }
+
+    if (!res.ok) {
+      reviewNotice.value = "Bewertung konnte nicht aktualisiert werden.";
+      return;
+    }
+
+    const target = myReviews.value.find((r) => r.id === id);
+    if (target) {
+      target.rating = Number(editRating.value);
+      target.comment = editComment.value;
+    }
+
+    editingReviewId.value = null;
+    reviewNotice.value = "Bewertung aktualisiert.";
+  } catch {
+    reviewNotice.value = "Netzwerkfehler beim Aktualisieren.";
+  } finally {
+    reviewSaving.value = false;
+  }
+}
+
+// Deletes a review via DELETE /api/reviews/:id (requires Basic Auth)
+async function deleteReview(id: number): Promise<void> {
+  reviewSaving.value = true;
+  reviewNotice.value = "";
+
+  try {
+    const res = await fetch(
+      `${API_BASE_URL}${API_ENDPOINTS.deleteReview(id)}`,
+      {
+        method: "DELETE",
+        headers: getAuthHeaders(),
+      },
+    );
+
+    if (res.status === 403) {
+      reviewNotice.value = "Nur eigene Bewertungen können gelöscht werden.";
+      return;
+    }
+
+    if (!res.ok) {
+      reviewNotice.value = "Bewertung konnte nicht gelöscht werden.";
+      return;
+    }
+
+    myReviews.value = myReviews.value.filter((r) => r.id !== id);
+    if (editingReviewId.value === id) editingReviewId.value = null;
+    deleteConfirmId.value = null;
+    reviewNotice.value = "Bewertung gelöscht.";
+  } catch {
+    reviewNotice.value = "Netzwerkfehler beim Löschen.";
+  } finally {
+    reviewSaving.value = false;
+  }
+}
+
+// ============================================================================
+// LIFECYCLE
+// ============================================================================
+
+onMounted(() => {
+  timer = setInterval(() => {
+    now.value = Date.now();
+  }, 60_000);
+  void loadBookingsFromApi();
+  void loadMyReviews();
+});
+
+onUnmounted(() => {
+  if (timer) clearInterval(timer);
+});
 </script>
 
 <style scoped>
@@ -395,6 +743,18 @@ async function cancelBooking(booking: BookingEntry): Promise<void> {
   margin: 0 auto;
   padding: 2.5rem 1.25rem 4rem;
   color: var(--text-primary);
+}
+
+.ms-reviews {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+  color: var(--text-primary);
+}
+
+.ms-reviews-head h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
 }
 
 .ms-kicker {
@@ -460,7 +820,7 @@ h1 {
   cursor: pointer;
 }
 
-.ms-tab:hover {
+.ms-tab:hover:not(:disabled) {
   background: var(--bg-navbar-hover);
 }
 
@@ -631,9 +991,20 @@ h1 {
   border-color: var(--border-subtle);
 }
 
-.ms-btn:hover {
+.ms-btn.ms-danger {
+  background: var(--card-peach);
+  border-color: var(--shadow-brutal);
+}
+
+.ms-btn:hover:not(:disabled) {
   background: var(--bg-navbar-hover);
   color: var(--text-primary);
+}
+
+.ms-btn:disabled,
+.ms-tab:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .ms-confirm p {
@@ -645,6 +1016,45 @@ h1 {
   display: flex;
   gap: 0.5rem;
   justify-content: flex-end;
+}
+
+.ms-review-notice {
+  margin: 0 0 1rem;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--shadow-brutal);
+  border-radius: 12px;
+  background: var(--card-green);
+  font-weight: 700;
+}
+
+.ms-review-comment {
+  margin-top: 0.75rem !important;
+  color: var(--text-secondary);
+}
+
+.ms-review-edit {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.ms-rating-picker,
+.ms-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ms-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.85rem;
+  border: 2px solid var(--shadow-brutal);
+  border-radius: 12px;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: inherit;
+  resize: vertical;
 }
 
 .ms-empty {

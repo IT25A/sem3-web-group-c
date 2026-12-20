@@ -49,18 +49,18 @@
 </template>
 
 <script setup lang="ts">
-
-// Reaktive Variablen oder Logik hier einfügen
+// Add reactive variables or logic here
 </script>
-
 
 <style scoped>
 .page-container {
-  min-height: 100vh;
+  min-height: calc(100vh - 68px);
   padding: 2.5rem 1.5rem 5rem;
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
+  gap: 3rem;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
 }
 
 .aboutus-header,
@@ -69,7 +69,7 @@
 .aboutus-why,
 .aboutus-community {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1040px;
   margin: 0 auto;
 }
 
@@ -99,6 +99,7 @@
   line-height: 1.1;
   margin: 0 auto 1.25rem;
   max-width: 18ch;
+  color: var(--text-primary);
 }
 
 .aboutus-header .header-content {
@@ -123,6 +124,7 @@
   font-size: 1.65rem;
   font-weight: 800;
   margin: 0 0 0.85rem;
+  color: var(--text-primary);
 }
 
 .aboutus-content p {
@@ -135,7 +137,7 @@
 
 /* 3. UNSERE MISSION */
 .aboutus-mission {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-card-muted);
   border: 2px solid var(--shadow-brutal);
   border-left: 6px solid var(--icon-lime);
   border-radius: 20px;
@@ -143,10 +145,15 @@
   box-shadow: 6px 6px 0 var(--accent-purple-deep);
 }
 
+[data-theme="dark"] .aboutus-mission {
+  box-shadow: 6px 6px 0 var(--shadow-brutal);
+}
+
 .aboutus-mission h2 {
   font-size: 1.65rem;
   font-weight: 800;
   margin: 0 0 0.85rem;
+  color: var(--text-primary);
 }
 
 .aboutus-mission p {
@@ -163,6 +170,7 @@
   font-weight: 800;
   margin: 0 0 1.5rem;
   text-align: center;
+  color: var(--text-primary);
 }
 
 .why-grid {
@@ -180,6 +188,10 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+[data-theme="dark"] .why-item {
+  box-shadow: 5px 5px 0 var(--shadow-brutal);
+}
+
 .why-item:hover {
   transform: translateY(-4px);
   box-shadow: 7px 7px 0 var(--icon-lime);
@@ -189,6 +201,7 @@
   font-size: 1.15rem;
   font-weight: 800;
   margin: 0 0 0.6rem;
+  color: var(--text-primary);
 }
 
 .why-item p {
@@ -200,7 +213,7 @@
 
 /* 5. COMMUNITY */
 .aboutus-community {
-  background-color: var(--accent-purple-deep);
+  background-color: var(--bg-dark-box);
   color: var(--text-on-dark);
   border: 2px solid var(--shadow-brutal);
   border-radius: 24px;
@@ -213,6 +226,7 @@
   font-size: clamp(1.7rem, 3.5vw, 2.3rem);
   font-weight: 800;
   margin: 0 0 1rem;
+  color: var(--text-on-dark);
 }
 
 .aboutus-community p {
@@ -220,6 +234,7 @@
   margin: 0 auto;
   font-size: 1.05rem;
   line-height: 1.65;
+  color: var(--text-on-dark);
 }
 
 /* RESPONSIVE */
