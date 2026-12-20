@@ -1,252 +1,285 @@
 <template>
-  <div class="page-container">
-    <div class="aboutus-header">
-      <h1>Über BYEBYELINE</h1>
-      <p class="slogan">Warten war gestern!</p>
-      <p class="header-content">Warum wertvolle Zeit in Warteschlangen verbringen, wenn man sie auch anders nutzen kann?
-        BYEBYELINE übernimmt das Warten für dich, damit du dich auf das konzentrieren kannst, was wirklich zählt: dein
-        nächstes Event.</p>
-    </div>
-    <div class="aboutus-content">
-      <h2>Wer wir sind</h2>
-      <p>BYEBYELINE ist ein Unternehmen, das einen Warteservice für Konzerte und Events anbietet. Wir bringen Menschen
-        zusammen, die ihre Zeit sinnvoll nutzen möchten, und ein Team von Jobbern, das sich um das Anstehen kümmert.
-        Unser Ziel ist es, unseren Kunden einen zuverlässigen und unkomplizierten Service zu bieten.</p>
-    </div>
-    <div class="aboutus-mission">
-      <h2>Unsere Mission</h2>
-      <p>Wir glauben, dass jeder seine Freizeit so verbringen sollte, wie er möchte. Deshalb übernehmen wir das Anstehen
-        und schaffen gleichzeitig flexible Arbeitsmöglichkeiten für Menschen, die Teil unseres Teams werden möchten.</p>
-    </div>
-    <div class="aboutus-why">
-      <h2>Warum wir?</h2>
-      <div class="why-grid">
-        <div class="why-item">
-          <h3>Ein zuverlässiges Team</h3>
-          <p>Unsere Jobber werden sorgfältig ausgewählt und verifiziert.</p>
-        </div>
-        <div class="why-item">
-          <h3>Transparenz</h3>
-          <p>Bewertungen helfen unseren Kunden, sich ein Bild von unserem Service zu machen.</p>
-        </div>
-        <div class="why-item">
-          <h3>Sichere Bezahlung</h3>
-          <p>Die Zahlungsabwicklung erfolgt sicher und transparent.</p>
-        </div>
-        <div class="why-item">
-          <h3>Flexibilität</h3>
-          <p>Wir bieten eine unkomplizierte Buchung und eine Stornierungsmöglichkeit innerhalb von 48 Stunden.</p>
-        </div>
-      </div>
-    </div>
-    <div class="aboutus-community">
-      <h2>Werde Teil unserer Community</h2>
-      <p>Du möchtest Teil unseres Teams werden? Wir freuen uns auf motivierte Menschen, die unseren Kunden das Warten
-        abnehmen möchten. Oder möchtest du einfach mehr Zeit für dein nächstes Event haben? Dann buche unseren Service!
+  <section class="meine-seite" aria-labelledby="about-title">
+    <header class="ms-head">
+      <p class="ms-kicker">Über ByeByeLine</p>
+      <h1 id="about-title">Warten war gestern!</h1>
+      <p class="ms-sub">
+        Warum wertvolle Zeit in Warteschlangen verbringen, wenn man sie auch
+        anders nutzen kann? ByeByeLine übernimmt das Warten für dich, damit du
+        dich auf das konzentrieren kannst, was wirklich zählt: dein nächstes
+        Event.
       </p>
-    </div>
-  </div>
+    </header>
+
+    <ul class="ms-list">
+      <li>
+        <article class="ms-card">
+          <div class="ms-date tone-purple">
+            <strong>01</strong>
+            <span>Team</span>
+          </div>
+          <div class="ms-main">
+            <h2>Wer wir sind</h2>
+            <p class="ms-venue">
+              ByeByeLine ist ein Unternehmen, das einen Warteservice für Konzerte
+              und Events anbietet. Wir bringen Menschen zusammen, die ihre Zeit
+              sinnvoll nutzen möchten, und ein Team von Jobbern, das sich um das
+              Anstehen kümmert. Unser Ziel ist es, unseren Kunden einen
+              zuverlässigen und unkomplizierten Service zu bieten.
+            </p>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="ms-card">
+          <div class="ms-date tone-green">
+            <strong>02</strong>
+            <span>Ziel</span>
+          </div>
+          <div class="ms-main">
+            <h2>Unsere Mission</h2>
+            <p class="ms-venue">
+              Wir glauben, dass jeder seine Freizeit so verbringen sollte, wie er
+              möchte. Deshalb übernehmen wir das Anstehen und schaffen
+              gleichzeitig flexible Arbeitsmöglichkeiten für Menschen, die Teil
+              unseres Teams werden möchten.
+            </p>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <section class="ms-reviews" aria-labelledby="why-title">
+    <header class="ms-reviews-head">
+      <p class="ms-kicker">Vorteile</p>
+      <h2 id="why-title">Warum wir?</h2>
+      <p class="ms-sub">
+        Verlässliche Menschen, klare Abläufe und faire Bedingungen für beide
+        Seiten.
+      </p>
+    </header>
+
+    <ul class="ms-list">
+      <li v-for="item in whyItems" :key="item.id">
+        <article class="ms-card">
+          <div class="ms-date" :class="`tone-${item.tone}`">
+            <strong>0{{ item.id }}</strong>
+            <span>Fokus</span>
+          </div>
+          <div class="ms-main">
+            <h2>{{ item.title }}</h2>
+            <p class="ms-venue">{{ item.text }}</p>
+          </div>
+          <div class="ms-side">
+            <span class="ms-status" :class="`tone-${item.tone}`">
+              {{ item.badge }}
+            </span>
+          </div>
+        </article>
+      </li>
+    </ul>
+
+    <article class="ms-card about-community">
+      <div class="ms-main">
+        <p class="ms-kicker">Community</p>
+        <h2>Werde Teil unserer Community</h2>
+        <p class="ms-venue">
+          Du möchtest Teil unseres Teams werden? Wir freuen uns auf motivierte
+          Menschen, die unseren Kunden das Warten abnehmen möchten. Oder
+          möchtest du einfach mehr Zeit für dein nächstes Event haben? Dann buche
+          unseren Service!
+        </p>
+      </div>
+    </article>
+  </section>
 </template>
 
 <script setup lang="ts">
-// Add reactive variables or logic here
+interface WhyItem {
+  id: number;
+  badge: string;
+  title: string;
+  text: string;
+  tone: "green" | "purple" | "peach";
+}
+
+const whyItems: WhyItem[] = [
+  {
+    id: 1,
+    badge: "Geprüft",
+    title: "Ein zuverlässiges Team",
+    text: "Unsere Jobber werden sorgfältig ausgewählt und verifiziert.",
+    tone: "green",
+  },
+  {
+    id: 2,
+    badge: "Bewertungen",
+    title: "Transparenz",
+    text: "Bewertungen helfen unseren Kunden, sich ein Bild von unserem Service zu machen.",
+    tone: "purple",
+  },
+  {
+    id: 3,
+    badge: "Geschützt",
+    title: "Sichere Bezahlung",
+    text: "Die Zahlungsabwicklung erfolgt sicher und transparent.",
+    tone: "peach",
+  },
+  {
+    id: 4,
+    badge: "48 Std.",
+    title: "Flexibilität",
+    text: "Wir bieten eine unkomplizierte Buchung und eine Stornierungsmöglichkeit innerhalb von 48 Stunden.",
+    tone: "green",
+  },
+];
 </script>
 
 <style scoped>
-.page-container {
-  min-height: calc(100vh - 68px);
-  padding: 2.5rem 1.5rem 5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-  background-color: var(--bg-page);
+.meine-seite {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 2rem;
   color: var(--text-primary);
 }
 
-.aboutus-header,
-.aboutus-content,
-.aboutus-mission,
-.aboutus-why,
-.aboutus-community {
-  width: 100%;
-  max-width: 1040px;
+.ms-reviews {
+  max-width: 1000px;
   margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+  color: var(--text-primary);
 }
 
-/* 1. HEADER */
-.aboutus-header {
-  text-align: center;
-  padding-top: 0.5rem;
+.ms-reviews-head h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
 }
 
-.aboutus-header h1 {
-  display: inline-block;
-  background-color: var(--icon-lime);
-  color: var(--avatar-ink);
-  border: 2px solid var(--shadow-brutal);
-  font-size: 0.82rem;
-  font-weight: 800;
+.ms-kicker {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
-  margin: 0 0 1.25rem;
+  color: var(--text-secondary);
 }
 
-.aboutus-header .slogan {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  font-weight: 800;
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.1;
-  margin: 0 auto 1.25rem;
-  max-width: 18ch;
-  color: var(--text-primary);
 }
 
-.aboutus-header .header-content {
-  max-width: 65ch;
-  margin: 0 auto;
-  font-size: 1.05rem;
-  line-height: 1.65;
+.ms-sub {
+  margin: 0 0 1.75rem;
   color: var(--text-secondary);
 }
 
-/* 2. WER WIR SIND */
-.aboutus-content {
-  background-color: var(--bg-surface);
-  border: 2px solid var(--shadow-brutal);
-  border-left: 6px solid var(--accent-purple-deep);
-  border-radius: 20px;
-  padding: 2.25rem;
-  box-shadow: 6px 6px 0 var(--shadow-brutal);
-}
-
-.aboutus-content h2 {
-  font-size: 1.65rem;
-  font-weight: 800;
-  margin: 0 0 0.85rem;
-  color: var(--text-primary);
-}
-
-.aboutus-content p {
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
-  max-width: 75ch;
+.ms-list {
+  list-style: none;
   margin: 0;
-}
-
-/* 3. UNSERE MISSION */
-.aboutus-mission {
-  background-color: var(--bg-card-muted);
-  border: 2px solid var(--shadow-brutal);
-  border-left: 6px solid var(--icon-lime);
-  border-radius: 20px;
-  padding: 2.25rem;
-  box-shadow: 6px 6px 0 var(--accent-purple-deep);
-}
-
-[data-theme="dark"] .aboutus-mission {
-  box-shadow: 6px 6px 0 var(--shadow-brutal);
-}
-
-.aboutus-mission h2 {
-  font-size: 1.65rem;
-  font-weight: 800;
-  margin: 0 0 0.85rem;
-  color: var(--text-primary);
-}
-
-.aboutus-mission p {
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
-  max-width: 75ch;
-  margin: 0;
-}
-
-/* 4. WARUM WIR? */
-.aboutus-why h2 {
-  font-size: 1.9rem;
-  font-weight: 800;
-  margin: 0 0 1.5rem;
-  text-align: center;
-  color: var(--text-primary);
-}
-
-.why-grid {
+  padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
-.why-item {
-  background-color: var(--bg-surface);
+.ms-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.25rem;
+  align-items: start;
+  padding: 1.25rem;
+  background: var(--bg-surface);
   border: 2px solid var(--shadow-brutal);
-  border-radius: 20px;
-  padding: 1.85rem;
-  box-shadow: 5px 5px 0 var(--accent-purple-deep);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--shadow-brutal);
 }
 
-[data-theme="dark"] .why-item {
-  box-shadow: 5px 5px 0 var(--shadow-brutal);
-}
-
-.why-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 7px 7px 0 var(--icon-lime);
-}
-
-.why-item h3 {
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin: 0 0 0.6rem;
+.ms-date {
+  min-width: 72px;
+  padding: 0.7rem 0.5rem;
+  border-radius: 14px;
+  text-align: center;
   color: var(--text-primary);
 }
 
-.why-item p {
-  font-size: 0.96rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
+.ms-date strong {
+  display: block;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.ms-date span {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.ms-main h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.ms-main p {
   margin: 0;
 }
 
-/* 5. COMMUNITY */
-.aboutus-community {
-  background-color: var(--bg-dark-box);
-  color: var(--text-on-dark);
-  border: 2px solid var(--shadow-brutal);
-  border-radius: 24px;
-  padding: 3rem 2rem;
-  text-align: center;
-  box-shadow: 8px 8px 0 var(--shadow-brutal);
+.ms-venue {
+  color: var(--text-secondary);
 }
 
-.aboutus-community h2 {
-  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
-  font-weight: 800;
-  margin: 0 0 1rem;
+.ms-status {
+  display: inline-block;
+  padding: 0.15rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.tone-green {
+  background: var(--card-green);
+}
+
+.tone-purple {
+  background: var(--card-purple);
+}
+
+.tone-peach {
+  background: var(--card-peach);
+}
+
+.ms-side {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: end;
+  text-align: right;
+}
+
+.about-community {
+  margin-top: 1.5rem;
+  grid-template-columns: 1fr;
+  background: var(--bg-dark-box);
   color: var(--text-on-dark);
 }
 
-.aboutus-community p {
-  max-width: 65ch;
-  margin: 0 auto;
-  font-size: 1.05rem;
-  line-height: 1.65;
+.about-community .ms-kicker,
+.about-community .ms-venue {
   color: var(--text-on-dark);
 }
 
-/* RESPONSIVE */
-@media (max-width: 860px) {
-  .why-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 700px) {
+  .ms-card {
+    grid-template-columns: auto 1fr;
   }
 
-  .aboutus-content,
-  .aboutus-mission,
-  .aboutus-community {
-    padding: 1.85rem 1.4rem;
+  .ms-side {
+    grid-column: 1 / -1;
+    justify-items: start;
+    text-align: left;
   }
 }
 </style>

@@ -2,8 +2,8 @@
   <section class="services-section">
     <div class="services-container">
       <div class="services-header">
-        <h1>Unsere Services</h1>
-        <h2>Du feierst. Wir übernehmen das Warten</h2>
+        <span class="services-kicker">Unsere Services</span>
+        <h1>Du feierst. Wir übernehmen das Warten</h1>
       </div>
 
       <div class="services-info">
@@ -77,14 +77,23 @@
       </div>
 
       <div class="prices-package">
-        <div v-for="pkg in packages" :key="pkg.id" class="package" :class="{ featured: pkg.featured }">
+        <div
+          v-for="pkg in packages"
+          :key="pkg.id"
+          class="package"
+          :class="{ featured: pkg.featured }"
+        >
           <h2 class="package-title">{{ pkg.title }}</h2>
           <span class="duration">{{ pkg.durationLabel }}</span>
           <p class="package-description">{{ pkg.description }}</p>
           <span class="price">{{ pkg.priceLabel }}</span>
           <h3 class="benefits">Vorteile:</h3>
           <ul class="benefits-list">
-            <li v-for="benefit in pkg.benefits" :key="benefit" class="benefits-item">
+            <li
+              v-for="benefit in pkg.benefits"
+              :key="benefit"
+              class="benefits-item"
+            >
               {{ benefit }}
             </li>
           </ul>
@@ -162,7 +171,8 @@ const packages: ServicePackage[] = [
     ],
   },
 ];
-// Funktion zum Speichern des ausgewählten Pakets im Local Storage
+
+// Persists selected package in localStorage for booking handoff
 function selectPackage(pkg: ServicePackage) {
   localStorage.setItem(
     "bbl_selected_package",
@@ -179,122 +189,94 @@ function selectPackage(pkg: ServicePackage) {
 .services-section,
 .prices-section,
 .options-section {
-  background-color: var(--bg-page);
+  background: var(--bg-page);
   color: var(--text-primary);
-  padding: 4rem 1.5rem;
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-}
-
-.services-section {
-  min-height: 100vh;
-  padding-bottom: 3rem;
+  padding: 2.5rem 1.25rem 3.5rem;
 }
 
 .prices-section {
-  padding-top: 2rem;
-  padding-bottom: 6rem;
+  padding-top: 1.5rem;
+  padding-bottom: 4.5rem;
 }
 
 .services-container,
 .prices-container {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1000px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 4.5rem;
+  gap: 2.5rem;
 }
 
-.services-header,
-.services-info,
-.services-howdoes,
-.book-service,
-.prices-header,
-.prices-package {
-  width: 100%;
-  margin: 0 auto;
-}
-
-/* HEADER */
 .services-header {
-  text-align: center;
-  padding-top: 1.5rem;
+  text-align: left;
+  padding-top: 0.5rem;
+}
+
+.services-kicker,
+.badge-prices {
+  display: inline-block;
+  background: var(--icon-lime);
+  color: var(--avatar-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.22rem 0.75rem;
+  border: 2px solid var(--shadow-brutal);
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
 }
 
 .services-header h1 {
-  display: inline-block;
-  background-color: var(--icon-lime);
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 0.45rem 1rem;
-  border: 2px solid var(--shadow-brutal);
-  border-radius: 999px;
-  margin-bottom: 1.25rem;
-}
-
-.services-header h2 {
-  font-size: clamp(2.1rem, 5vw, 3.5rem);
-  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.1;
   color: var(--text-primary);
-  margin: 0 auto;
+  margin: 0;
   max-width: 18ch;
 }
 
-/* INFO SECTION */
 .services-info {
-  background-color: var(--bg-page);
+  background: var(--bg-surface);
   border: 2px solid var(--shadow-brutal);
   border-left: 6px solid var(--accent-purple-deep);
-  border-radius: 20px;
-  padding: 2.5rem;
-  box-shadow: 6px 6px 0 var(--shadow-brutal);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 4px 4px 0 var(--shadow-brutal);
 }
 
 .services-info h2 {
-  font-size: 1.75rem;
-  font-weight: 800;
-  margin-top: 0;
-  margin-bottom: 1rem;
+  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
   color: var(--text-primary);
 }
 
 .services-info p {
-  color: var(--text-primary);
-  font-size: 1.05rem;
-  line-height: 1.65;
-  max-width: 75ch;
-  margin-top: 0;
-  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 72ch;
+  margin: 0 0 0.85rem;
 }
 
 .services-info p:last-child {
   margin-bottom: 0;
-  color: var(--accent-purple-deep);
-  font-weight: 700;
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
-/* WIE FUNKTIONIERT ES */
 .services-howdoes {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.1rem;
 }
 
-.services-howdoes>h2 {
-  font-size: 2rem;
-  font-weight: 800;
+.services-howdoes > h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  line-height: 1.15;
   margin: 0;
-  text-align: center;
   color: var(--text-primary);
 }
 
@@ -302,17 +284,17 @@ function selectPackage(pkg: ServicePackage) {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .howdoes-steps::before {
   content: "";
   position: absolute;
-  top: 34px;
+  top: 30px;
   left: 12%;
   right: 12%;
-  height: 3px;
-  background: var(--shadow-brutal);
+  height: 2px;
+  background: var(--border-subtle);
   z-index: 0;
   pointer-events: none;
 }
@@ -320,34 +302,14 @@ function selectPackage(pkg: ServicePackage) {
 .howdoes-card {
   position: relative;
   z-index: 1;
-  background-color: var(--bg-surface);
+  background: var(--bg-surface);
   border: 2px solid var(--shadow-brutal);
-  border-radius: 22px;
-  padding: 1.75rem;
-  box-shadow: 6px 6px 0 var(--shadow-brutal);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 4px 4px 0 var(--shadow-brutal);
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-}
-
-.howdoes-card.step-0 {
-  box-shadow: 6px 6px 0 var(--icon-lime);
-}
-
-.howdoes-card.step-1 {
-  box-shadow: 6px 6px 0 var(--accent-purple-deep);
-}
-
-.howdoes-card.step-2 {
-  box-shadow: 6px 6px 0 var(--card-peach);
-}
-
-.howdoes-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 8px 8px 0 var(--shadow-brutal);
+  gap: 0.55rem;
 }
 
 .step-top {
@@ -361,127 +323,100 @@ function selectPackage(pkg: ServicePackage) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 48px;
-  height: 36px;
+  min-width: 46px;
+  height: 34px;
   padding: 0 0.65rem;
-  border-radius: 999px;
+  border-radius: 12px;
   border: 2px solid var(--shadow-brutal);
-  background-color: var(--icon-lime);
+  background: var(--card-green);
   color: var(--avatar-ink);
   font-size: 0.95rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
+  font-weight: 700;
 }
 
 .step-1 .step-num {
-  background-color: var(--accent-purple-deep);
-  color: var(--text-on-dark);
+  background: var(--card-purple);
 }
 
 .step-2 .step-num {
-  background-color: var(--card-peach);
-  color: var(--avatar-ink);
+  background: var(--card-peach);
 }
 
 .step-tag {
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.28rem 0.65rem;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
-  border: 1.5px solid var(--shadow-brutal);
-  background-color: var(--bg-pill);
-  color: var(--accent-purple-deep);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card-muted);
+  color: var(--text-primary);
 }
 
 .howdoes-card h3 {
-  font-size: 1.2rem;
-  font-weight: 800;
+  font-size: 1.15rem;
   line-height: 1.3;
   color: var(--text-primary);
-  margin: 0.15rem 0 0;
+  margin: 0.1rem 0 0;
 }
 
 .howdoes-card p {
   color: var(--text-secondary);
-  font-size: 0.98rem;
-  line-height: 1.6;
+  font-size: 0.94rem;
+  line-height: 1.55;
   margin: 0;
 }
 
-/* ENDE */
 .book-service {
-  background-color: var(--accent-purple-deep);
+  background: var(--bg-dark-box);
   color: var(--text-on-dark);
   border: 2px solid var(--shadow-brutal);
-  border-radius: 24px;
-  padding: 3.25rem 2rem;
-  text-align: center;
-  box-shadow: 8px 8px 0 var(--shadow-brutal);
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  text-align: left;
+  box-shadow: 4px 4px 0 var(--shadow-brutal);
 }
 
 .book-service h2 {
-  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
-  font-weight: 800;
-  margin-top: 0;
-  margin-bottom: 0.75rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+  margin: 0 0 0.45rem;
   color: var(--text-on-dark);
 }
 
 .book-service p {
   color: var(--text-on-dark);
-  font-size: 1.1rem;
-  margin-top: 0;
-  margin-bottom: 2rem;
+  opacity: 0.9;
+  font-size: 1rem;
+  margin: 0 0 1.25rem;
 }
 
 .book-service :deep(button),
 .book-service :deep(a) {
-  background-color: var(--icon-lime);
-  color: var(--text-primary);
-  font-weight: 800;
-  padding: 0.95rem 2rem;
+  background: var(--icon-lime);
+  color: var(--avatar-ink);
+  font-weight: 700;
+  padding: 0.75rem 1.4rem;
   border-radius: 12px;
   border: 2px solid var(--shadow-brutal);
   cursor: pointer;
-  transition: transform 0.2s ease;
 }
 
-.book-service :deep(button:hover),
-.book-service :deep(a:hover) {
-  transform: scale(1.03);
-}
-
-/* PRICES SECTION */
 .prices-container {
-  gap: 3rem;
+  gap: 1.75rem;
 }
 
 .prices-header {
-  text-align: center;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-
-.badge-prices {
-  display: inline-block;
-  background-color: var(--icon-lime);
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  padding: 0.45rem 1rem;
-  border: 2px solid var(--shadow-brutal);
-  border-radius: 999px;
+  align-items: flex-start;
+  gap: 0.45rem;
 }
 
 .prices-title {
-  font-size: clamp(1.9rem, 4vw, 2.8rem);
-  font-weight: 800;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
   line-height: 1.15;
   color: var(--text-primary);
   margin: 0;
@@ -489,45 +424,37 @@ function selectPackage(pkg: ServicePackage) {
 
 .prices-subtitle {
   color: var(--text-secondary);
-  font-size: 1.05rem;
-  line-height: 1.6;
-  max-width: 60ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 62ch;
   margin: 0;
 }
 
 .prices-package {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
   align-items: stretch;
 }
 
 .package {
-  background-color: var(--bg-page);
+  background: var(--bg-surface);
   border: 2px solid var(--shadow-brutal);
-  border-radius: 20px;
-  padding: 2rem;
-  box-shadow: 6px 6px 0 var(--shadow-brutal);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  border-radius: 18px;
+  padding: 1.35rem;
+  box-shadow: 4px 4px 0 var(--shadow-brutal);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .package.featured {
-  box-shadow: 6px 6px 0 var(--accent-purple-deep);
-}
-
-.package:hover {
-  transform: translateY(-4px);
-  box-shadow: 8px 8px 0 var(--accent-purple-deep);
+  background: var(--bg-card-muted);
 }
 
 .package-title {
-  font-size: 1.55rem;
-  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.2;
   color: var(--text-primary);
   margin: 0;
 }
@@ -535,39 +462,38 @@ function selectPackage(pkg: ServicePackage) {
 .duration {
   display: inline-block;
   align-self: flex-start;
-  background-color: var(--bg-pill);
-  color: var(--accent-purple-deep);
+  background: var(--card-purple);
+  color: var(--avatar-ink);
   border: 1.5px solid var(--shadow-brutal);
-  font-size: 0.85rem;
-  font-weight: 800;
-  padding: 0.3rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.22rem 0.7rem;
   border-radius: 999px;
 }
 
 .package-description {
   color: var(--text-secondary);
-  font-size: 0.98rem;
-  line-height: 1.55;
+  font-size: 0.94rem;
+  line-height: 1.5;
   margin: 0;
 }
 
 .price {
   display: block;
-  font-size: 1.75rem;
-  font-weight: 900;
+  font-size: 1.45rem;
+  font-weight: 700;
   color: var(--avatar-ink);
-  background-color: var(--icon-lime);
+  background: var(--icon-lime);
   border: 2px solid var(--shadow-brutal);
   border-radius: 12px;
-  padding: 0.65rem 1rem;
-  margin: 0.35rem 0;
+  padding: 0.55rem 0.85rem;
 }
 
 .benefits {
-  font-size: 1rem;
-  font-weight: 800;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: var(--text-primary);
-  margin: 0.25rem 0 0;
+  margin: 0.15rem 0 0;
 }
 
 .benefits-list {
@@ -576,14 +502,14 @@ function selectPackage(pkg: ServicePackage) {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.45rem;
 }
 
 .benefits-item {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
   line-height: 1.45;
-  padding-left: 1.4rem;
+  padding-left: 1.3rem;
   position: relative;
 }
 
@@ -592,18 +518,16 @@ function selectPackage(pkg: ServicePackage) {
   position: absolute;
   left: 0;
   top: 0;
-  color: var(--accent-purple-deep);
-  font-weight: 900;
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .package-btn {
   margin-top: auto;
-  padding-top: 0.5rem;
+  padding-top: 0.4rem;
 }
 
-/* RESPONSIVE */
 @media (max-width: 860px) {
-
   .howdoes-steps,
   .prices-package {
     grid-template-columns: 1fr;
@@ -616,7 +540,7 @@ function selectPackage(pkg: ServicePackage) {
   .services-info,
   .book-service,
   .package {
-    padding: 2rem 1.5rem;
+    padding: 1.25rem;
   }
 }
 </style>

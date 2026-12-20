@@ -35,7 +35,6 @@
       </article>
     </div>
 
-    
     <section class="card career-simple">
       <div>
         <h2>Arbeite mit uns</h2>
@@ -56,9 +55,9 @@ import { RouterLink } from 'vue-router'
 
 <style scoped>
 .contact-page {
-  max-width: 960px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
+  padding: 2.5rem 1.25rem 4rem;
   color: var(--text-primary);
 }
 
@@ -68,28 +67,29 @@ import { RouterLink } from 'vue-router'
 
 .badge {
   display: inline-block;
-  background-color: var(--icon-lime);
+  margin: 0 0 0.5rem;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--shadow-brutal);
+  background: var(--icon-lime);
   color: var(--avatar-ink);
   font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  padding: 0.35rem 0.85rem;
-  border: 2px solid var(--shadow-brutal);
-  border-radius: 999px;
-  margin-bottom: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .contact-page h1 {
-  font-size: 2.2rem;
-  font-weight: 800;
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
 }
 
 .subtitle {
-  color: var(--text-secondary);
   margin: 0;
-  font-size: 1rem;
   max-width: 60ch;
+  color: var(--text-secondary);
+  font-size: 1rem;
 }
 
 .channels-grid {
@@ -102,49 +102,53 @@ import { RouterLink } from 'vue-router'
 .card {
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-surface);
+  padding: 1.25rem;
+  background: var(--bg-surface);
   border: 2px solid var(--shadow-brutal);
   border-radius: 18px;
-  padding: 1.4rem;
-  box-shadow: 5px 5px 0 var(--shadow-brutal);
+  box-shadow: 4px 4px 0 var(--shadow-brutal);
 }
 
 .tag {
   align-self: flex-start;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--shadow-brutal);
-  background-color: var(--bg-card-muted);
   margin-bottom: 0.75rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card-muted);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .card h2 {
-  font-size: 1.15rem;
-  font-weight: 800;
   margin: 0 0 0.45rem;
+  font-size: 1.2rem;
 }
 
 .card p {
   margin: 0 0 1rem;
   color: var(--text-secondary);
-  font-size: 0.92rem;
-  line-height: 1.5;
+  font-size: 0.94rem;
+  line-height: 1.55;
 }
 
 .link-action,
 .meta {
   margin-top: auto;
-  font-size: 0.9rem;
-  font-weight: 800;
+  font-size: 0.92rem;
+  font-weight: 700;
 }
 
 .link-action {
   color: var(--accent-purple-deep);
   text-decoration: none;
+}
+
+[data-theme="dark"] .link-action {
+  color: var(--icon-lime);
 }
 
 .link-action:hover {
@@ -160,7 +164,7 @@ import { RouterLink } from 'vue-router'
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  background-color: var(--bg-card-muted);
+  background: var(--bg-card-muted);
 }
 
 .career-simple p {
@@ -170,6 +174,12 @@ import { RouterLink } from 'vue-router'
 .career-link {
   margin-top: 0;
   white-space: nowrap;
+}
+
+:is(.link-action):focus-visible {
+  outline: 3px solid var(--accent-purple);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 @media (max-width: 820px) {

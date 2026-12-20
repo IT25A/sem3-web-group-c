@@ -8,7 +8,6 @@
     </p>
 
     <div class="layout">
-      <!-- Schritt 1: Auswahl von Event, Startzeit, Liner, Paket & Zusatzoptionen -->
       <div v-if="!isReviewing && !isConfirmed" class="card">
         <h2>1. Event & Startzeit</h2>
 
@@ -77,7 +76,6 @@
         </div>
       </div>
 
-      <!-- Schritt 2: Zusammenfassung + Zahlungsmethode -->
       <div v-else-if="isReviewing && !isConfirmed" class="card confirm-box">
         <span class="step-tag">ZAHLUNG & ABSCHLUSS</span>
         <h2>Fast fertig</h2>
@@ -161,7 +159,6 @@
         </div>
       </div>
 
-      <!-- Schritt 3: Bestätigung -->
       <div v-else class="card success-box">
         <span class="step-tag success">ERLEDIGT</span>
         <h2>Buchung erfasst</h2>
@@ -200,7 +197,6 @@
         </button>
       </div>
 
-      <!-- Rechte Spalte -->
       <aside class="card summary">
         <h2>Deine Auswahl</h2>
 
@@ -283,7 +279,7 @@ const arrivalTime = ref("10:00");
 const isSubmitting = ref(false);
 const bookingError = ref("");
 
-// Zusatzoptionen (nur Frontend, abgestimmt auf services_options.vue)
+// Optional add-ons aligned with services_options.vue
 const services = ref([
   { id: "updates", name: "Live Updates", price: 4.9 },
   { id: "rain", name: "Regenschutz", price: 7.0 },
@@ -372,7 +368,8 @@ const resetBookingFlow = () => {
   isReviewing.value = false;
   isConfirmed.value = false;
 };
-// Lädt parallel verfügbare Events und Liner vom Backend und setzt initiale Standardauswahlen.
+
+// Loads available events and liners in parallel and sets default selections
 async function loadBookingOptions() {
   try {
     const [eventsRes, linersRes] = await Promise.all([
@@ -397,7 +394,7 @@ async function loadBookingOptions() {
         selectedLinerId.value = liners.value[0].id;
       }
     }
-  } catch (err) {
+  } catch {
     bookingError.value = "Events oder Liner konnten nicht geladen werden.";
   }
 }
@@ -405,11 +402,13 @@ async function loadBookingOptions() {
 onMounted(() => {
   void loadBookingOptions();
 });
-// Liest den Basic-Auth-Header aus dem Auth-Store oder alternativ aus dem localStorage aus.
+
+// Reads Basic Auth header from Pinia store or localStorage fallback
 function getAuthHeader() {
   return authStore.authHeader || localStorage.getItem("bbl_auth_header") || "";
 }
-// Validiert Login und Auswahl, sendet die neue Buchung per POST an die API und verwaltet Lade- sowie Fehlerstatus.
+
+// Validates auth and selection, then submits the booking via POST
 const confirmBooking = async () => {
   if (!selectedEvent.value || !selectedPackage.value) return;
 
@@ -455,7 +454,7 @@ const confirmBooking = async () => {
     }
 
     isConfirmed.value = true;
-  } catch (err) {
+  } catch {
     bookingError.value = "Netzwerkfehler beim Speichern der Buchung.";
   } finally {
     isSubmitting.value = false;
@@ -465,55 +464,58 @@ const confirmBooking = async () => {
 
 <style scoped>
 .liner-buchen {
-  max-width: 1050px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
+  padding: 2.5rem 1.25rem 4rem;
+  color: var(--text-primary);
 }
 
 .badge {
   display: inline-block;
-  background-color: var(--icon-lime);
+  margin: 0 0 0.45rem;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--shadow-brutal);
+  background: var(--icon-lime);
   color: var(--avatar-ink);
   font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  padding: 0.35rem 0.85rem;
-  border: 2px solid var(--shadow-brutal);
-  border-radius: 999px;
-  margin-bottom: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .liner-buchen h1 {
-  font-size: 2.1rem;
-  font-weight: 800;
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .subtitle {
+  margin: 0 0 1.75rem;
+  max-width: 68ch;
   color: var(--text-secondary);
-  margin: 0 0 2rem;
-  font-size: 1rem;
 }
 
 .layout {
   display: grid;
-  grid-template-columns: 1fr 350px;
-  gap: 1.75rem;
+  grid-template-columns: 1fr 340px;
+  gap: 1.25rem;
   align-items: start;
 }
 
 .card {
-  background-color: var(--bg-surface);
+  padding: 1.25rem;
+  background: var(--bg-surface);
   border: 2px solid var(--shadow-brutal);
   border-radius: 18px;
-  padding: 1.5rem;
-  box-shadow: 5px 5px 0 var(--shadow-brutal);
+  box-shadow: 4px 4px 0 var(--shadow-brutal);
 }
 
 .card h2 {
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin: 1.5rem 0 0.85rem;
+  margin: 1.35rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .card h2:first-child {
@@ -522,136 +524,155 @@ const confirmBooking = async () => {
 
 .step-tag {
   display: inline-block;
-  background-color: var(--bg-pill);
-  color: var(--accent-purple-deep);
-  border: 1.5px solid var(--shadow-brutal);
+  margin-bottom: 0.55rem;
+  padding: 0.18rem 0.75rem;
   border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  padding: 0.25rem 0.7rem;
-  margin-bottom: 0.6rem;
+  border: 1.5px solid var(--shadow-brutal);
+  background: var(--card-purple);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .step-tag.success {
-  background-color: var(--icon-lime);
-  color: var(--avatar-ink);
+  background: var(--card-green);
 }
 
 .confirm-lead {
+  margin: 0 0 1rem;
   color: var(--text-secondary);
-  font-size: 0.96rem;
   line-height: 1.55;
-  margin: 0 0 1.1rem;
 }
 
 .review-list {
-  background-color: var(--bg-card-muted);
-  border: 1.5px solid var(--border-subtle);
-  border-radius: 12px;
   padding: 1rem;
-  font-size: 0.94rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card-muted);
   color: var(--text-secondary);
+  font-size: 0.94rem;
 }
 
 .review-list p {
-  margin: 0.4rem 0;
+  margin: 0.35rem 0;
 }
 
 .review-list strong {
   color: var(--text-primary);
+  font-weight: 700;
 }
 
 .payment-box {
-  margin-top: 1.15rem;
+  margin-top: 1.1rem;
 }
 
 .payment-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .pay-pill {
-  padding: 0.55rem 1rem;
-  border: 2px solid var(--shadow-brutal);
+  min-height: 40px;
+  padding: 0.45rem 1rem;
   border-radius: 999px;
-  background-color: var(--bg-card-muted);
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface);
   color: var(--text-primary);
+  font: inherit;
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .pay-pill:hover {
-  background-color: var(--bg-pill);
+  background: var(--bg-navbar-hover);
 }
 
 .pay-pill.active {
-  background-color: var(--icon-lime);
-  color: var(--avatar-ink);
-  box-shadow: 2px 2px 0 var(--shadow-brutal);
+  background: var(--text-primary);
+  color: var(--bg-page);
+  border-color: var(--text-primary);
 }
 
 .payment-hint {
-  font-size: 0.8rem;
-  color: var(--text-muted);
   margin: 0.55rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
 }
 
 .error-note {
-  color: #b91c1c;
-  font-size: 0.9rem;
-  font-weight: 700;
   margin: 1rem 0 0;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  border: 2px solid var(--shadow-brutal);
+  background: var(--card-peach);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .confirm-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
+  gap: 0.6rem;
+  margin-top: 1.15rem;
+}
+
+.confirm-actions .btn {
+  flex: 1 1 200px;
+  width: auto;
+  margin-top: 0;
 }
 
 .btn-secondary {
-  padding: 0.75rem 1.15rem;
-  border: 2px solid var(--shadow-brutal);
-  border-radius: 999px;
-  background-color: var(--bg-card-muted);
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 12px;
+  border: 2px solid var(--border-subtle);
+  background: transparent;
   color: var(--text-primary);
+  font: inherit;
   font-size: 0.92rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .btn-secondary:hover {
-  background-color: var(--bg-pill);
+  background: var(--bg-navbar-hover);
+}
+
+.success-box .btn-secondary {
+  margin-top: 1rem;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 1rem;
+  gap: 0.35rem;
+  margin-bottom: 0.95rem;
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .field input,
 .field select {
   padding: 0.7rem 0.85rem;
+  border-radius: 12px;
   border: 2px solid var(--shadow-brutal);
-  border-radius: 10px;
-  background-color: var(--bg-card-muted);
+  background: var(--bg-page);
   color: var(--text-primary);
+  font: inherit;
   font-size: 0.95rem;
 }
 
-.field input:focus,
-.field select:focus {
-  outline: none;
-  border-color: var(--accent-purple-deep);
-  box-shadow: 3px 3px 0 var(--accent-purple-deep);
+.field input:focus-visible,
+.field select:focus-visible,
+:is(.btn, .btn-secondary, .pay-pill, .pkg-option):focus-visible {
+  outline: 3px solid var(--accent-purple);
+  outline-offset: 2px;
 }
 
 .packages-grid {
@@ -661,26 +682,25 @@ const confirmBooking = async () => {
 }
 
 .pkg-option {
-  text-align: left;
   padding: 0.9rem;
+  border-radius: 14px;
   border: 2px solid var(--shadow-brutal);
-  border-radius: 12px;
-  background-color: var(--bg-card-muted);
+  background: var(--bg-surface);
   color: var(--text-primary);
+  font: inherit;
+  text-align: left;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  transition: transform 0.15s ease;
+  gap: 0.3rem;
 }
 
 .pkg-option:hover {
-  transform: translateY(-2px);
-  background-color: var(--bg-pill);
+  background: var(--bg-card-muted);
 }
 
 .pkg-option.active {
-  background-color: var(--card-purple);
+  background: var(--card-purple);
   box-shadow: 3px 3px 0 var(--shadow-brutal);
 }
 
@@ -692,25 +712,24 @@ const confirmBooking = async () => {
   font-size: 0.95rem;
 }
 
+.pkg-top strong,
 .pkg-price {
-  font-weight: 800;
-  color: var(--accent-purple-deep);
-  white-space: nowrap;
+  font-weight: 700;
 }
 
 .pkg-duration {
-  font-size: 0.82rem;
   color: var(--text-secondary);
+  font-size: 0.82rem;
 }
 
 .services {
-  margin-top: 1.5rem;
+  margin-top: 1.35rem;
 }
 
 .label {
-  font-weight: 700;
+  margin: 0 0 0.6rem;
   font-size: 0.92rem;
-  margin: 0 0 0.65rem;
+  font-weight: 700;
 }
 
 .check-item {
@@ -719,104 +738,104 @@ const confirmBooking = async () => {
   gap: 0.65rem;
   padding: 0.7rem 0.85rem;
   margin-bottom: 0.55rem;
+  border-radius: 12px;
   border: 1.5px solid var(--border-subtle);
-  border-radius: 10px;
-  background-color: var(--bg-card-muted);
+  background: var(--bg-card-muted);
   cursor: pointer;
 }
 
 .check-item input[type="checkbox"] {
-  accent-color: var(--accent-purple-deep);
+  accent-color: var(--accent-purple);
   width: 16px;
   height: 16px;
 }
 
 .check-item strong {
   margin-left: auto;
-  color: var(--accent-purple-deep);
+  font-weight: 700;
 }
 
 .summary {
-  background-color: var(--bg-card-muted);
+  background: var(--bg-card-muted);
   position: sticky;
   top: 84px;
 }
 
 .details {
   border-top: 1.5px solid var(--border-subtle);
-  padding-top: 0.75rem;
-  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  margin-top: 0.7rem;
   font-size: 0.92rem;
   color: var(--text-secondary);
 }
 
 .details p {
-  margin: 0.3rem 0;
+  margin: 0.25rem 0;
 }
 
 .details strong {
   color: var(--text-primary);
+  font-weight: 700;
 }
 
 .placeholder {
+  margin: 0.45rem 0;
   color: var(--text-muted);
   font-size: 0.9rem;
-  margin: 0.45rem 0;
 }
 
 .total {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 2px solid var(--shadow-brutal);
   margin-top: 1rem;
-  padding-top: 0.85rem;
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--shadow-brutal);
   font-size: 1.1rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .cancel-note {
-  font-size: 0.82rem;
+  margin: 0.55rem 0 0;
   color: var(--text-secondary);
-  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
 }
 
 .btn {
   width: 100%;
-  margin-top: 1.1rem;
-  padding: 0.85rem 1rem;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 12px;
   border: 2px solid var(--shadow-brutal);
-  border-radius: 999px;
-  background-color: var(--accent-purple-deep);
-  color: var(--text-on-dark);
-  font-size: 0.98rem;
-  font-weight: 800;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: 4px 4px 0 var(--shadow-brutal);
+  box-shadow: 3px 3px 0 var(--shadow-brutal);
 }
 
 .btn:hover:not(:disabled) {
-  background-color: var(--accent-purple);
-}
-
-.btn:active:not(:disabled) {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 var(--shadow-brutal);
+  background: var(--bg-navbar-hover);
+  color: var(--text-primary);
 }
 
 .btn:disabled {
-  background-color: var(--bg-navbar);
+  background: var(--bg-surface);
   color: var(--text-muted);
+  border-color: var(--border-subtle);
   box-shadow: none;
   cursor: not-allowed;
 }
 
 .unsure-box {
-  margin-top: 1.75rem;
-  padding: 1.1rem 1.35rem;
-  background-color: var(--bg-card-muted);
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 18px;
   border: 2px solid var(--shadow-brutal);
-  border-radius: 16px;
+  background: var(--bg-surface);
   box-shadow: 4px 4px 0 var(--shadow-brutal);
   display: flex;
   flex-wrap: wrap;
@@ -827,20 +846,16 @@ const confirmBooking = async () => {
 
 .unsure-box p {
   margin: 0;
-  font-size: 0.94rem;
   color: var(--text-secondary);
+  font-size: 0.94rem;
 }
 
 .unsure-link {
-  font-weight: 800;
+  color: var(--text-primary);
   font-size: 0.92rem;
-  color: var(--accent-purple-deep);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.unsure-link:hover {
+  font-weight: 700;
   text-decoration: underline;
+  white-space: nowrap;
 }
 
 @media (max-width: 860px) {
